@@ -109,3 +109,12 @@ WHO? | Students who have already used informal channels once. Pragmatic and open
 It's well known that Los Andes University's parking lots are limited, all potential users (specially students), have to make long lines and wait tens of minutes for being able to park inside the only parking lot that this institution has. One of the biggest problems is not knowing when a parking lot is free, if they are full or what's the approximate time in line time for getting a place to park.
 
 Knowing the actual situation, if the potential users of the parking lot could get real time information about the parking lot state, statistics about it or even make a reservation, lots of problems related with it could be solved.
+
+##Situations
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | The student arrives at the university by car and begins looking for an available space in the parking lot.
+HOW? | Upon arrival, he drives around looking for available parking, seeing a very long line for the university lot, he considers off-campus alternatives but finds most of them full. Consequently, he wastes a great deal of time searching and begins to feel stressed.
+WHY? | You do not know the availability of spaces in advance and have to go there to find one. Furthermore, the number of available spaces appears to be limited during peak hours.
+WHO? | Student arriving by car, professors, and other parking lot users.
