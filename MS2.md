@@ -38,8 +38,7 @@ The existing marketplaces do not provide the required alternatives to find the s
 
 ---
 
-Transcripcion de la entrevista
-
+[Transcripción de la entrevista](https://github.com/Andres-acg-source/Moviles/wiki/Transcripcion-Entrevista-Bartering---Second%E2%80%90Hand-Course-Materials-Marketplace)
 
 Interview summary
 
