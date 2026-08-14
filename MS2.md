@@ -54,11 +54,12 @@ R1 | Industrial Design | 7th | $400.000 to $1.000.000 | Physical store near camp
 
 ---
 
-## Interview Transcript
 
-[Transcripción de la entrevista][(https://github.com/Andres-acg-source/Moviles/wiki/Transcripcion-Entrevista-Bartering---Second%E2%80%90Hand-Course-Materials-Marketplace)](https://github.com/Andres-acg-source/Moviles/blob/main/Interviews/Interview%20Rodrigo.pdf)
+## Interview 
 
-## Interview summary
+[Transcripción de la entrevista](https://github.com/Andres-acg-source/Moviles/blob/main/Interviews/Interview%20Rodrigo.pdf)
+
+Summary
 
 The respondent is a 7th-semester Industrial Design student who spends $400.000 to $1.000.000 COP per semester on materials, buying at the same nearby store everyone in her program uses without comparing prices.
 
