@@ -72,7 +72,7 @@ She rated effort and findability at 5 and trust at only 2, and asked for the abi
 
 ## Situations
 
-Question | Insight Derived from Data Analysis
+Question | Insight Derived from Data Analysis-Looking for a parking spot upon arriving at the university
 -- | --
 WHAT? | During finals week she empties the contents of a finished course into a plastic box under her desk: markers, rulers, an almost unused set of carving tools. Materials from third semester are still in there, unopened. Nothing is thrown away, nothing is sold, nothing is decided.
 HOW? | The gesture is fast and exhausted, done at the worst moment of the term. She is explicit that it is not a choice but the absence of one: she puts things there because she has no energy left for anything else. There is no frustration in how she tells it, only a flat sense of postponement she revisits every time she opens the box looking for something else.
