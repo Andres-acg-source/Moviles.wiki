@@ -110,7 +110,11 @@ It's well known that Los Andes University's parking lots are limited, all potent
 
 Knowing the actual situation, if the potential users of the parking lot could get real time information about the parking lot state, statistics about it or even make a reservation, lots of problems related with it could be solved.
 
-##Situations
+## Interview structure
+
+## Interview Summary
+
+## Situations
 
 Question | Insight Derived from Data Analysis
 -- | --
