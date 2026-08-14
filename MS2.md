@@ -27,7 +27,7 @@ WHO? | University students, young adults, and friends who rely on each other for
 
 # 2. Bartering / Second-Hand Course Materials Marketplace
 
-# Problem
+Problem
 
 In the university communities there is usually a waste of resources, (i.e.) the academic materials required for the courses. Since frequently, these are bought for a class and once the course is over, they are never used again and instead they are kept and forgotten or thrown away.
 
@@ -38,10 +38,10 @@ The existing marketplaces do not provide the required alternatives to find the s
 
 ---
 
-# Transcripcion de la entrevista
+Transcripcion de la entrevista
 
 
-## Interview summary
+Interview summary
 
 The respondent is a 7th-semester Industrial Design student who spends between $400.000 and $1.000.000 COP per semester on course materials, and comes to campus five days a week. Her purchasing behaviour is driven by default rather than comparison: she buys at the same store near campus that everyone in her program uses, and has never compared prices elsewhere.
 
@@ -57,7 +57,7 @@ Her ratings placed effort (5) and findability (5) far above trust (2), and her r
 
 ---
 
-## Insights
+Insights
 
 Respondent | What do you study? | Semester | Spending per semester | Where do you get materials? | What happened to last course's materials? | Effort | Trust | Timing | Findability | Price | Social cost | How often do you buy or sell second-hand? | What did you do with leftover materials, and why? | Hardest part about finding a cheaper option | One feature you'd use most
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
