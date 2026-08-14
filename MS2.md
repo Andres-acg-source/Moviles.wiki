@@ -105,20 +105,20 @@ WHO? | Students who have already used informal channels once. Pragmatic and open
 # 3. Parking lots
 
 ## Problem
-
-It's well known that Los Andes University's parking lots are limited, all potential users (specially students), have to make long lines and wait tens of minutes for being able to park inside the only parking lot that this institution has. One of the biggest problems is not knowing when a parking lot is free, if they are full or what's the approximate time in line time for getting a place to park.
-
+It's well known that Los Andes University's parking lots are limited, all potential users (specially students), have to make long lines and wait tens of minutes for being able to park inside the only parking lot that this institution has. One of the biggest problems is not knowing when a parking lot is free, if they are full or what's the approximate time in line for getting a place to park.
 Knowing the actual situation, if the potential users of the parking lot could get real time information about the parking lot state, statistics about it or even make a reservation, lots of problems related with it could be solved.
 
-## Interview structure
+---
 
-Question | Name| What do you study? | Semester | How often do you drive here? | How difficult is it to find parking? | How long does it take you to find a spot? | How often do you run into problems? | Have you ever been late because of looking for parking? | How much stress does it cause?| Have you used off-site parking lots? | How much do you pay for off-site parking?| Can you tell beforehand if there is space? | Would knowing the availability be helpful? | Would being able to reserve a spot be helpful?
--- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- 
-Synthesized Response | Nicol| Economy | 6th | Approximately 3-5 times a week| It is quite difficult | Usually 10 - 20 minutes | About twice a week | Yes, sometimes | A fair amount of stress | Yes, when there is no space available | It depends on the duration; $12,000–$17,000 | No | Yes, it would be quite useful | Yes, that would be a great option 
+## Interview 1
 
-## Interview Summary
+### Interview structure
 
-## Situations
+Question | Name | What do you study? | Semester | How often do you drive here? | How difficult is it to find parking? | How long does it take you to find a spot? | How often do you run into problems? | Have you ever been late because of looking for parking? | How much stress does it cause? | Have you used off-site parking lots? | How much do you pay for off-site parking? | Can you tell beforehand if there is space? | Would knowing the availability be helpful? | Would being able to reserve a spot be helpful?
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+Synthesized Response | Nicol | Economy | 6th | Approximately 3-5 times a week | It is quite difficult | Usually 10 - 20 minutes | About twice a week | Yes, sometimes | A fair amount of stress | Yes, when there is no space available | It depends on the duration; $12,000–$17,000 | No | Yes, it would be quite useful | Yes, that would be a great option
+
+### Situations
 
 Question | Insight Derived from Data Analysis
 -- | --
@@ -133,3 +133,60 @@ WHAT? | The student arrives late to class after having been looking for a parkin
 HOW? | He enters the university worried and stressed because class has already started, he is potentially missing explanations and quizzes, and might even face reprimands for arriving late.
 WHY? | Searching for a parking spot delayed him despite his early arrival because the process took longer than expected and he lacked information on parking availability that would have enabled him to make better decisions about where to park.
 WHO? | Primarily university students, as well as professors who use the parking lots.
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | When there is no space on campus, the student is forced to use paid off-site parking lots.
+HOW? | She drives out to nearby private lots and pays between $12,000 and $17,000 depending on how long she stays, absorbing an extra cost she had not planned for that day.
+WHY? | The campus lot fills up during peak hours and there is no way to know it in advance, so paying for external parking becomes the only fallback option.
+WHO? | Students who commute by car on a limited budget, as well as other campus drivers facing the same shortage.
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | The student runs into the parking problem repeatedly, about twice a week.
+HOW? | Even knowing it is likely, she still drives in and gambles on finding a spot, losing 10 to 20 minutes each time she does.
+WHY? | There is no reliable way to check availability beforehand, so she cannot plan an alternative and simply absorbs the recurring loss of time.
+WHO? | Regular car-commuting students, professors, and other frequent parking lot users.
+
+---
+
+## Interview 2
+
+### Interview structure
+
+Question | Name | What do you study? | Semester | How often do you drive here? | How difficult is it to find parking? | How long does it take you to find a spot? | How often do you run into problems? | Have you ever been late because of looking for parking? | How much stress does it cause? | Have you used off-site parking lots? | Can you tell beforehand if there is space? | Would knowing the availability be helpful? | Would being able to reserve a spot be helpful?
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+Synthesized Response | Nicolás | Systems Engineering | [tu semestre] | Every day, uses the car daily | Very difficult, almost never finds a spot | Usually 10–20 minutes waiting | Almost every day | Yes, at risk of being late to a class or an exam | A lot of stress | Tries other lots inside the university, but after 8:30 a.m. there is no space left | No | Yes, that would be very useful | Yes, that would be a great option
+
+### Interview Summary
+The student drives to the university every single day and consistently struggles to find parking. On arrival he often has to wait outside the lot with no information about how long it will take; on the last occasion a guard only came up after ten minutes to tell him he had to wait another ten. After around 8:30 a.m. it becomes practically impossible to find a spot in any university lot, yet there is no way to confirm availability before getting there. Because of this, he now leaves home earlier every day as a precaution, which combined with Bogotá's traffic creates constant stress over arriving late to a class or exam. Payment and exit are generally not a problem, except during peak pedestrian-traffic hours. His main wish is an app that shows in advance whether there is space, so he doesn't waste time driving over for nothing.
+
+### Situations
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | The student arrives by car and has to wait outside the parking lot without knowing how long the wait will be.
+HOW? | He is kept waiting at the entrance for around ten minutes until a guard finally comes up, only to tell him he must wait another ten. He has no information and no way to plan, so he simply waits, feeling stressed and powerless.
+WHY? | There is no system that communicates the real-time state of the lot; users only learn there is no space once they are already there, and even then the estimated wait is given verbally and late.
+WHO? | Student arriving by car, security guards managing the entrance, and other parking lot users.
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | After 8:30 a.m. the student finds no available spot in any of the university lots.
+HOW? | He drives from one lot to another trying to find a place, but after that hour they are all full; he wastes time going in person to confirm something he already suspects.
+WHY? | Availability drops sharply during peak hours and there is no way to check it in advance, so he is forced to go and verify on site even when the odds of finding a spot are very low.
+WHO? | Primarily students arriving by car during peak morning hours, as well as professors and other lot users.
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | The student leaves home earlier every day as a preventive measure against the parking problem.
+HOW? | Since the problem started he has permanently changed his routine, waking up and leaving earlier "just in case", which means he loses time even on the days when a spot was actually available.
+WHY? | The uncertainty of not knowing whether he will find parking forces him to buy himself a safety margin every day; the lack of information turns a variable problem into a fixed daily cost of time.
+WHO? | The student and, by extension, any daily driver who depends on the lot and cannot afford to arrive late.
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | The student risks arriving late to a class or exam because of the combined delay of parking and traffic.
+HOW? | He arrives worried and stressed, since the time spent searching for a spot adds to Bogotá's heavy traffic and can make him miss the start of a class, an explanation or even an exam.
+WHY? | The parking uncertainty stacks on top of the traffic uncertainty; without advance information he cannot make good decisions about when to leave or where to go, so despite leaving early he can still end up late.
+WHO? | University students who commute by car, and professors who also depend on the parking lots.
