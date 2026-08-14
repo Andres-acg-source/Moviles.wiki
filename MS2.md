@@ -36,7 +36,7 @@ WHO? | University students, young adults, and friends who rely on each other for
 
 # 2. Bartering / Second-Hand Course Materials Marketplace
 
-Problem
+## Problem
 
 In the university communities there is usually a waste of resources, (i.e.) the academic materials required for the courses. Since frequently, these are bought for a class and once the course is over, they are never used again and instead they are kept and forgotten or thrown away.
 
@@ -46,9 +46,11 @@ The existing marketplaces do not provide the required alternatives to find the s
 
 ---
 
+
+## Interview summary
+
 [Transcripción de la entrevista](https://github.com/Andres-acg-source/Moviles/wiki/Transcripcion-Entrevista-Bartering---Second%E2%80%90Hand-Course-Materials-Marketplace)
 
-Interview summary
 
 The respondent is a 7th-semester Industrial Design student who spends $400.000 to $1.000.000 COP per semester on materials, buying at the same nearby store everyone in her program uses without comparing prices.
 
@@ -60,11 +62,13 @@ She rated effort and findability at 5 and trust at only 2, and asked for the abi
 
 ---
 
-Insights
+## Interview Structure
 
 Respondent | What do you study? | Semester | Spending per semester | Where do you get materials? | What happened to last course's materials? | Effort | Trust | Timing | Findability | Price | Social cost | How often do you buy or sell second-hand? | What did you do with leftover materials, and why? | Hardest part about finding a cheaper option | One feature you'd use most
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 R1 | Industrial Design | 7th | $400.000 to $1.000.000 | Physical store near campus | Still stored at home | 5 | 2 | 4 | 5 | 3 | 4 | Rarely | "Put everything in a box under my desk because I had no energy for anything else." Never made an actual decision afterwards | "There was nowhere to look. I knew somebody had one, I just had no way to find them." | Search by course code
+
+## Situations
 
 Question | Insight Derived from Data Analysis
 -- | --
@@ -98,7 +102,7 @@ WHO? | Students who have already used informal channels once. Pragmatic and open
 
 # 3. Parking lots
 
-Problem
+## Problem
 
 It's well known that Los Andes University's parking lots are limited, all potential users (specially students), have to make long lines and wait tens of minutes for being able to park inside the only parking lot that this institution has. One of the biggest problems is not knowing when a parking lot is free, if they are full or what's the approximate time in line time for getting a place to park.
 
