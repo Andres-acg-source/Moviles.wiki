@@ -72,7 +72,7 @@ She rated effort and findability at 5 and trust at only 2, and asked for the abi
 
 ## Situations
 
-Question | Insight Derived from Data Analysis-Looking for a parking spot upon arriving at the university
+Question | Insight Derived from Data Analysis
 -- | --
 WHAT? | During finals week she empties the contents of a finished course into a plastic box under her desk: markers, rulers, an almost unused set of carving tools. Materials from third semester are still in there, unopened. Nothing is thrown away, nothing is sold, nothing is decided.
 HOW? | The gesture is fast and exhausted, done at the worst moment of the term. She is explicit that it is not a choice but the absence of one: she puts things there because she has no energy left for anything else. There is no frustration in how she tells it, only a flat sense of postponement she revisits every time she opens the box looking for something else.
@@ -118,3 +118,10 @@ WHAT? | The student arrives at the university by car and begins looking for an a
 HOW? | Upon arrival, he drives around looking for available parking, seeing a very long line for the university lot, he considers off-campus alternatives but finds most of them full. Consequently, he wastes a great deal of time searching and begins to feel stressed.
 WHY? | You do not know the availability of spaces in advance and have to go there to find one. Furthermore, the number of available spaces appears to be limited during peak hours.
 WHO? | Student arriving by car, professors, and other parking lot users.
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | The student arrives late to class after having been looking for a parking spot.
+HOW? | He enters the university worried and stressed because class has already started, he is potentially missing explanations and quizzes, and might even face reprimands for arriving late.
+WHY? | Searching for a parking spot delayed him despite his early arrival because the process took longer than expected and he lacked information on parking availability that would have enabled him to make better decisions about where to park.
+WHO? | Primarily university students, as well as professors who use the parking lots.
