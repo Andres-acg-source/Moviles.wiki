@@ -95,3 +95,11 @@ WHY? | Her anxiety was explicitly not about being robbed or scammed, since the s
 WHO? | Students who have already used informal channels once. Pragmatic and open to trying again, but with expectations lowered by the experience, so a single good outcome does not convert them into repeat users.
 
 ---
+
+# 3. Parking lots
+
+Problem
+
+It's well known that Los Andes University's parking lots are limited, all potential users (specially students), have to make long lines and wait tens of minutes for being able to park inside the only parking lot that this institution has. One of the biggest problems is not knowing when a parking lot is free, if they are full or what's the approximate time in line time for getting a place to park.
+
+Knowing the actual situation, if the potential users of the parking lot could get real time information about the parking lot state, statistics about it or even make a reservation, lots of problems related with it could be solved.
