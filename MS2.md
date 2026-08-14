@@ -27,7 +27,7 @@ WHO? | University students, young adults, and friends who rely on each other for
 
 # 2. Bartering / Second-Hand Course Materials Marketplace
 
-## Problem
+# Problem
 
 In the university communities there is usually a waste of resources, (i.e.) the academic materials required for the courses. Since frequently, these are bought for a class and once the course is over, they are never used again and instead they are kept and forgotten or thrown away.
 
@@ -38,7 +38,7 @@ The existing marketplaces do not provide the required alternatives to find the s
 
 ---
 
-## Transcripcion de la entrevista
+# Transcripcion de la entrevista
 
 
 ## Interview summary
