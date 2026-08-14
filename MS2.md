@@ -112,6 +112,10 @@ Knowing the actual situation, if the potential users of the parking lot could ge
 
 ## Interview structure
 
+Question | Name| What do you study? | Semester | How often do you drive here? | How difficult is it to find parking? | How long does it take you to find a spot? | How often do you run into problems? | Have you ever been late because of looking for parking? | How much stress does it cause?| Have you used off-site parking lots? | How much do you pay for off-site parking?| Can you tell beforehand if there is space? | Would knowing the availability be helpful? | Would being able to reserve a spot be helpful?
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- 
+Synthesized Response | Nicol| Economy | 6th | Approximately 3-5 times a week| It is quite difficult | Usually 10 - 20 minutes | About twice a week | Yes, sometimes | A fair amount of stress | Yes, when there is no space available | It depends on the duration; $12,000–$17,000 | No | Yes, it would be quite useful | Yes, that would be a great option 
+
 ## Interview Summary
 
 ## Situations
