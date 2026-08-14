@@ -1,5 +1,9 @@
 # 1. University Gastronomic Offer
 
+## Problem
+
+There are a lot of different places for eating breakfast, lunch, snacks, desserts or drink some coffee around the university. But, is there a place where to find the diverse offer? The answer is sadly negative. This hinders the possibility of people to know new places, prevents the gastronomic offer diversification and obstructs the growth of establishments with potential. 
+Finally, nowadays the most powerful way in which a place can make itself known in the community is by voice to voice, using advertisements or being located on a concurrent place.
 
 Marca temporal | On average, how many times a week do you buy food/drink near the university? | When you eat on campus, which of these time slots is most common for you? | When you need a place to eat, what is your most common first step? | Time Efficiency: Speed of service/quick pickup time | Convenience: How close the location is to my class/office | Price: Budget-friendliness (Must fit a strict budget) | Variety of Options: If I want to try something completely new | Dietary Needs: Availability of specific options (e.g., Vegan, Gluten-Free) | Quality of Food/Taste (The meal itself) | Service Quality (Staff friendliness, speed of order taking) | Atmosphere/Space (Is it clean, quiet, or good for meeting people?) | Value: Does the price match what I receive (Perceived Value)? | How often do you find a truly new place to eat near campus that you wouldn't have discovered otherwise? | Think about the last time you were stressed for time and needed food. What was the hardest thing about finding a solution at that moment? | If a tool existed that could solve your meal discovery problem perfectly, what one feature would you use most often?
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
