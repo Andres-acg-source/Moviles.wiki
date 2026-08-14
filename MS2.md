@@ -46,6 +46,13 @@ The existing marketplaces do not provide the required alternatives to find the s
 
 ---
 
+## Interview Structure
+
+Respondent | What do you study? | Semester | Spending per semester | Where do you get materials? | What happened to last course's materials? | Effort | Trust | Timing | Findability | Price | Social cost | How often do you buy or sell second-hand? | What did you do with leftover materials, and why? | Hardest part about finding a cheaper option | One feature you'd use most
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+R1 | Industrial Design | 7th | $400.000 to $1.000.000 | Physical store near campus | Still stored at home | 5 | 2 | 4 | 5 | 3 | 4 | Rarely | "Put everything in a box under my desk because I had no energy for anything else." Never made an actual decision afterwards | "There was nowhere to look. I knew somebody had one, I just had no way to find them." | Search by course code
+
+---
 
 ## Interview summary
 
@@ -62,11 +69,6 @@ She rated effort and findability at 5 and trust at only 2, and asked for the abi
 
 ---
 
-## Interview Structure
-
-Respondent | What do you study? | Semester | Spending per semester | Where do you get materials? | What happened to last course's materials? | Effort | Trust | Timing | Findability | Price | Social cost | How often do you buy or sell second-hand? | What did you do with leftover materials, and why? | Hardest part about finding a cheaper option | One feature you'd use most
--- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
-R1 | Industrial Design | 7th | $400.000 to $1.000.000 | Physical store near campus | Still stored at home | 5 | 2 | 4 | 5 | 3 | 4 | Rarely | "Put everything in a box under my desk because I had no energy for anything else." Never made an actual decision afterwards | "There was nowhere to look. I knew somebody had one, I just had no way to find them." | Search by course code
 
 ## Situations
 
