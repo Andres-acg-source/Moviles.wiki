@@ -243,4 +243,4 @@ WHO? | People who struggle to find activities to get out of their comfort zones 
 
 ## User Journey Map — Parking Lots
 
-<img width="2468" height="1304" alt="User Journey Map — Parking Lots" src="https://github.com/user-attachments/assets/41c2770f-96e2-4429-b0a4-017fbe9bb08c" />
+<img width="1200" alt="User Journey Map — Parking Lots" src="https://github.com/user-attachments/assets/41c2770f-96e2-4429-b0a4-017fbe9bb08c" />
