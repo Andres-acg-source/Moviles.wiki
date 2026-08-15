@@ -185,16 +185,24 @@ WHO? | Regular car-commuting students, professors, and other frequent parking lo
 
 ---
 
+<head></head><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">Interview 2</h2><h3 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">Interview structure</h3>
+Question | Name | What do you study? | Semester | How often do you drive here? | How difficult is it to find parking? | How long does it take you to find a spot? | How often do you run into problems? | Have you ever been late because of looking for parking? | How much stress does it cause? | Have you used off-site parking lots? | Can you tell beforehand if there is space? | Would knowing the availability be helpful? | Would being able to reserve a spot be helpful?
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+Reason behind questions | Identifies the interviewee | Establishes the subject's academic profile | Indicates seniority and how long they've faced the problem | Determines whether the subject is a frequent user of the lot | Measures the perceived severity of the problem | Quantifies the time cost of the problem | Determines how recurrent the pain is | Reveals the real consequences of the problem | Measures the emotional impact on the user | Maps the alternative behaviors / workarounds the user relies on | Identifies the core information gap driving the problem | Validates demand for a real-time availability solution | Validates demand for a reservation feature
+Synthesized Response | Samuel | Systems Engineering | 7 semester | Every day, uses the car daily | Very difficult, almost never finds a spot | Usually 10–20 minutes waiting | Almost every day | Yes, at risk of being late to a class or an exam | A lot of stress | Tries other lots inside the university, but after 8:30 a.m. there is no space left | No | Yes, that would be very useful | Yes, that would be a great option
+
 ## Interview 2
 
 ### Interview structure
 
 Question | Name | What do you study? | Semester | How often do you drive here? | How difficult is it to find parking? | How long does it take you to find a spot? | How often do you run into problems? | Have you ever been late because of looking for parking? | How much stress does it cause? | Have you used off-site parking lots? | Can you tell beforehand if there is space? | Would knowing the availability be helpful? | Would being able to reserve a spot be helpful?
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+Reason behind questions | Identifies the interviewee | Establishes the subject's academic profile | Indicates seniority and how long they've faced the problem | Determines whether the subject is a frequent user of the lot | Measures the perceived severity of the problem | Quantifies the time cost of the problem | Determines how recurrent the pain is | Reveals the real consequences of the problem | Measures the emotional impact on the user | Maps the alternative behaviors / workarounds the user relies on | Identifies the core information gap driving the problem | Validates demand for a real-time availability solution | Validates demand for a reservation feature
 Synthesized Response | Samuel | Systems Engineering | 7 semester | Every day, uses the car daily | Very difficult, almost never finds a spot | Usually 10–20 minutes waiting | Almost every day | Yes, at risk of being late to a class or an exam | A lot of stress | Tries other lots inside the university, but after 8:30 a.m. there is no space left | No | Yes, that would be very useful | Yes, that would be a great option
 
 ### Interview Summary
-[interview](https://github.com/Andres-acg-source/Moviles/blob/0375af3d3ae3449e65f064d2c4edaa59203df102/MS2/Interviews/Interview%20Nicolas.pdf)
+[[interview](https://github.com/Andres-acg-source/Moviles/blob/0375af3d3ae3449e65f064d2c4edaa59203df102/MS2/Interviews/Interview%20Nicolas.pdf)](https://github.com/Andres-acg-source/Moviles/blob/0375af3d3ae3449e65f064d2c4edaa59203df102/MS2/Interviews/Interview%20Nicolas.pdf)
+
 The student drives to the university every single day and consistently struggles to find parking. On arrival he often has to wait outside the lot with no information about how long it will take; on the last occasion a guard only came up after ten minutes to tell him he had to wait another ten. After around 8:30 a.m. it becomes practically impossible to find a spot in any university lot, yet there is no way to confirm availability before getting there. Because of this, he now leaves home earlier every day as a precaution, which combined with Bogotá's traffic creates constant stress over arriving late to a class or exam. Payment and exit are generally not a problem, except during peak pedestrian-traffic hours. His main wish is an app that shows in advance whether there is space, so he doesn't waste time driving over for nothing.
 
 ### Situations
@@ -226,6 +234,8 @@ WHAT? | The student risks arriving late to a class or exam because of the combin
 HOW? | He arrives worried and stressed, since the time spent searching for a spot adds to Bogotá's heavy traffic and can make him miss the start of a class, an explanation or even an exam.
 WHY? | The parking uncertainty stacks on top of the traffic uncertainty; without advance information he cannot make good decisions about when to leave or where to go, so despite leaving early he can still end up late.
 WHO? | University students who commute by car, and professors who also depend on the parking lots.
+
+
 
 # 4. Side-Quests
 
