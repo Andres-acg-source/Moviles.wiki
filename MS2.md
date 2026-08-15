@@ -219,17 +219,13 @@ R1 |  8-12 hours a week  | Yes, as long as there is a safety guarantee | Explori
 
 ## Interview 
 
-[Transcripción de la entrevista](https://github.com/Andres-acg-source/Moviles/blob/main/Interviews/Interview%20Rodrigo.pdf)
-
+Respondant didn't let record the interview
 Summary
 
-The respondent is a 7th-semester Industrial Design student who spends $400.000 to $1.000.000 COP per semester on materials, buying at the same nearby store everyone in her program uses without comparing prices.
-
-Leftover materials pile up in a box at home. She describes this as the absence of a decision, not an actual choice, made during the exhaustion of finals week. She rated "I have things I no longer use but don't know what to do with" a 5 out of 5. She has never sold anything, since selling means photos, pricing and coordinating with strangers for very little money, but she gives things away often because it takes only a couple of minutes.
-
-Her one second-hand purchase went fine, but she spent twenty minutes anxious that the seller would not show up, and the actual handoff was too rushed to check the item properly. She belongs to buy-and-sell WhatsApp groups but keeps them muted, calling them a disorganized mix where useful posts vanish within days.
-
-She rated effort and findability at 5 and trust at only 2, and asked for the ability to search by course code. Unprompted, she added that some materials are only needed for a few weeks, so what she really wants in those cases is to borrow, not buy.
+The respondent is a 7th semester biology student, from out of town who lives alone. Who spends most of his time doing school work, and enjoys spending his free time doing introverted activities.
+He’s dealing with a lack of outgoing activities, and he has difficulty finding opportunities to socialize with new people, even though he is willing to do it. He stated “I would like to meet new people and make new friends before my university experience is over and it’s too late”. 
+His last experience breaking out from his comfort zone was 4 months ago when he participated in a ping pong tournament, he was out on the first stage of the tournament and didn’t talk with anyone. 
+He seems excited and eager to try a solution to his problem, and the proposed solution rings a bell on him. 
 
 ---
 
@@ -238,7 +234,7 @@ She rated effort and findability at 5 and trust at only 2, and asked for the abi
 
 Question | Insight Derived from Data Analysis
 -- | --
-WHAT? | During finals week she empties the contents of a finished course into a plastic box under her desk: markers, rulers, an almost unused set of carving tools. Materials from third semester are still in there, unopened. Nothing is thrown away, nothing is sold, nothing is decided.
-HOW? | The gesture is fast and exhausted, done at the worst moment of the term. She is explicit that it is not a choice but the absence of one: she puts things there because she has no energy left for anything else. There is no frustration in how she tells it, only a flat sense of postponement she revisits every time she opens the box looking for something else.
-WHY? | Storing is the only option that costs nothing today. Selling demands effort now for money later, and throwing away would confirm that an expensive purchase was wasted. The item keeps an imagined future use that is never tested, so the box becomes the default outcome by exhaustion rather than by intention.
-WHO? | Mid to late semester students in material heavy programs. Practical rather than sentimental, living where storage is free and invisible, so the accumulated cost never becomes visible enough to force a decision.
+WHAT? | During his day-to-day life he struggles to break out of his routine and can’t find activities to do so. His social life is lacking human interaction, and he feels like doing new activities would help him meet new people.
+HOW? |  He tries going to activities and reunions people from the university invites him, but people that attend those activities usually do it in groups and tend not to integrate new people, he tries events outside university but finds it difficult to cold approach strangers to talk to.
+WHY? | None of his friends are in the university he attends and he doesn´t have any family in the city, so outside university he doesn´t have much human interaction.
+WHO? | People who struggle to find activities to get out of their comfort zones and find meeting new people hard. People who are bored, and need new plans to do during their free time. 
