@@ -46,7 +46,7 @@ WHY? | Their motivation is certainty. They must guarantee that every single con
 WHO? | Professionals with severe dietary restrictions (allergies, chronic conditions), individuals managing complex schedules (e.g., late meetings, early childcare commitments), or people conducting research/academic study. 
 
 ## INTERVIEW 2
-
+AAAAAAAAAA
 ## Interview structure
 | Reason behind questions | Determines if the subject is a common client or not | Maps the current subject habit loop | Helps to understand subject behavior | Quantifies the user's acceptable level of delay | Determines physical proximity | Establishes financial boundaries | Measures intellectual curiosity or behavior changes | Quantifies special needs | Measures basic satisfaction with the core product (the food itself) | Measures human interaction and operational smoothness | Captures emotional needs | Determines if subjects are satisfied with their solutions | Measures user openness to novelty | Forces recall of peak negative emotion | Helps to articulate ideal solution |
 | ------------------------ | ---------------------------------------------------- | ---------------------------------- | ---------------------------------- | --------------------------------------------- | --------------------------- | --------------------------- | ---------------------------------------------------- | ------------------------- | -------------------------------------------------------------------- | -------------------------------------------------- | ---------------------- | ------------------------------------------------------ | --------------------------------- | --------------------------------- | ----------------------------- |
