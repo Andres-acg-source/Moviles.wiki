@@ -285,3 +285,6 @@ Samuel´s Journey Map Finding a parking spot at Universidad de los Andes Person:
 # User Journey Map - Side Quest
 
 <img width="1200" alt="User Journey Map - Side Quest" src="https://github.com/user-attachments/assets/20bf5b7a-1051-41b3-8ce3-3e292c676bc9" />
+--
+##[Brainstorming](https://github.com/Andres-acg-source/Moviles/tree/0375af3d3ae3449e65f064d2c4edaa59203df102/MS2/Brainstorming)
+##[Prototype](https://github.com/Andres-acg-source/Moviles/tree/0375af3d3ae3449e65f064d2c4edaa59203df102/MS2/Prototype)
