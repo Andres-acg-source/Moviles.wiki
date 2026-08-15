@@ -87,7 +87,7 @@ R1 | Industrial Design | 7th | $400.000 to $1.000.000 | Physical store near camp
 
 ## Interview 
 
-[Transcripción de la entrevista](https://github.com/Andres-acg-source/Moviles/blob/main/Interviews/Interview%20Rodrigo.pdf)
+[Transcripción de la entrevista]https://github.com/Andres-acg-source/Moviles/blob/135a6098ef1a67260bfb6b1165d925aa4339a334/Interviews/Interview%20Rodrigo.pdf
 
 Summary
 
