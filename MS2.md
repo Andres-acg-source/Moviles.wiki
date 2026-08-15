@@ -195,3 +195,47 @@ WHAT? | The student risks arriving late to a class or exam because of the combin
 HOW? | He arrives worried and stressed, since the time spent searching for a spot adds to Bogotá's heavy traffic and can make him miss the start of a class, an explanation or even an exam.
 WHY? | The parking uncertainty stacks on top of the traffic uncertainty; without advance information he cannot make good decisions about when to leave or where to go, so despite leaving early he can still end up late.
 WHO? | University students who commute by car, and professors who also depend on the parking lots.
+
+# 4. Side-Quests
+
+## Problem
+
+ People often struggle to break out of their routines and find the motivation to try new things. They may want to explore new activities, experiences, or situations, but staying within their comfort zone can feel easier and more familiar. 
+This makes it difficult to introduce variety and spontaneity into everyday life. Incorporating different types of "sidequests" across multiple categories could encourage people to step outside their routines through a playful, game-like dynamic, motivating them to try new experiences and do things differently..
+
+---
+
+## Interview Structure
+
+Respondent | How many times per week do you feel you have free time, and nothing to do? | Are you open to the opportunity to do activities with strangers in the same situation?  | What types of activities would you say bring you out of your comfort zone? | Would you be willing to propose activities? |  Would you be willing to invite strangers along for the activities you propose? | Do you feel like this would be a good idea to make new friends, and why? | How much time would you be willing to invest in one of these activities?  |  How far would you be willing to move to partake in one of these activities? |  What activities do you normally do when you have nothing else to do? | How comfortable do you feel with your actual routine?  | On a scale from 1 to 10, 1 being least likely and 10 being most likely, how likely are you to check for activities posted on your phone when you have free time?  | What would you say is the hardest part about breaking away from your routine? |
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+R1 |  8-12 hours a week  | Yes, as long as there is a safety guarantee | Exploring new places, try a new sport, try a new boardgame, attending live events.  | Yes | Yes, as long as there is a safety guarantee | Yes, because most of the time the most interesting people you meet are not in the places you spend the most time. | 2-3 hours   | No more than 8km  | Play guitar, reading, watching tv, taking a walk/hike  | 8/10, because even though I like the things I usually do I feel like at this point in my life I should be trying new things  | 9/10  | The hardest part about breaking my routine is finding people to do it with. |
+
+---
+
+
+## Interview 
+
+[Transcripción de la entrevista](https://github.com/Andres-acg-source/Moviles/blob/main/Interviews/Interview%20Rodrigo.pdf)
+
+Summary
+
+The respondent is a 7th-semester Industrial Design student who spends $400.000 to $1.000.000 COP per semester on materials, buying at the same nearby store everyone in her program uses without comparing prices.
+
+Leftover materials pile up in a box at home. She describes this as the absence of a decision, not an actual choice, made during the exhaustion of finals week. She rated "I have things I no longer use but don't know what to do with" a 5 out of 5. She has never sold anything, since selling means photos, pricing and coordinating with strangers for very little money, but she gives things away often because it takes only a couple of minutes.
+
+Her one second-hand purchase went fine, but she spent twenty minutes anxious that the seller would not show up, and the actual handoff was too rushed to check the item properly. She belongs to buy-and-sell WhatsApp groups but keeps them muted, calling them a disorganized mix where useful posts vanish within days.
+
+She rated effort and findability at 5 and trust at only 2, and asked for the ability to search by course code. Unprompted, she added that some materials are only needed for a few weeks, so what she really wants in those cases is to borrow, not buy.
+
+---
+
+
+## Situations
+
+Question | Insight Derived from Data Analysis
+-- | --
+WHAT? | During finals week she empties the contents of a finished course into a plastic box under her desk: markers, rulers, an almost unused set of carving tools. Materials from third semester are still in there, unopened. Nothing is thrown away, nothing is sold, nothing is decided.
+HOW? | The gesture is fast and exhausted, done at the worst moment of the term. She is explicit that it is not a choice but the absence of one: she puts things there because she has no energy left for anything else. There is no frustration in how she tells it, only a flat sense of postponement she revisits every time she opens the box looking for something else.
+WHY? | Storing is the only option that costs nothing today. Selling demands effort now for money later, and throwing away would confirm that an expensive purchase was wasted. The item keeps an imagined future use that is never tested, so the box becomes the default outcome by exhaustion rather than by intention.
+WHO? | Mid to late semester students in material heavy programs. Practical rather than sentimental, living where storage is free and invisible, so the accumulated cost never becomes visible enough to force a decision.
