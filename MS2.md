@@ -121,6 +121,9 @@ Question | Name | What do you study? | Semester | How often do you drive here? |
 Synthesized Response | Nicol | Economy | 6th | Approximately 3-5 times a week | It is quite difficult | Usually 10 - 20 minutes | About twice a week | Yes, sometimes | A fair amount of stress | Yes, when there is no space available | It depends on the duration; $12,000–$17,000 | No | Yes, it would be quite useful | Yes, that would be a great option
 
 ### Interview Summary
+
+[Transcripción de la entrevista](https://github.com/Andres-acg-source/Moviles/blob/main/Interviews/Interview%20Fabio.pdf)
+
 The interview revealed that the parking issue is not limited solely to a lack of spaces but also involves uncertainty regarding their availability. The student interviewed uses a car approximately three to five times a week and can spend around 15 minutes looking for a spot, sometimes even arriving late to class as a result. When unable to find parking on campus, the student must resort to external options that can cost between $12,000 and $18,000. Furthermore, the student highlighted the significant difficulty of finding a spot and the stress caused by the situation. Finally, the student expressed a strong interest in having access to information on space availability and the ability to reserve a parking spot before arriving. This demonstrates that the issue is a compelling one to address and that it is indeed affecting students and the university's educational community as a whole.
 
 ### Situations
