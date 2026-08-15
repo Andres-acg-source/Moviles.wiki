@@ -238,3 +238,9 @@ WHAT? | During his day-to-day life he struggles to break out of his routine and 
 HOW? |  He tries going to activities and reunions people from the university invites him, but people that attend those activities usually do it in groups and tend not to integrate new people, he tries events outside university but finds it difficult to cold approach strangers to talk to.
 WHY? | None of his friends are in the university he attends and he doesn´t have any family in the city, so outside university he doesn´t have much human interaction.
 WHO? | People who struggle to find activities to get out of their comfort zones and find meeting new people hard. People who are bored, and need new plans to do during their free time. 
+
+
+
+## User Journey Map — Parking Lots
+
+<img width="2468" height="1304" alt="User Journey Map — Parking Lots" src="https://github.com/user-attachments/assets/41c2770f-96e2-4429-b0a4-017fbe9bb08c" />
