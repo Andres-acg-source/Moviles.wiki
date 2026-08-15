@@ -38,12 +38,12 @@ WHY? | They are motivated by optimizing their social experience, the food is the
 WHO? | University students, young adults, and friends who rely on each other for social capital and guidance. They value experiences highly, often more than monetary cost.
 
 
-Question | Insight Derived from Data Analysis | Interpretation / Actionable Takeaway
--- | -- | --
-WHAT? | They are engaged in an analytical process: holding a phone while cross-referencing three different sources (a menu, their dietary restrictions list, and a time schedule). Their movement is slow but deeply focused. | The search is intellectual, not physical. The core pain point is data validation across multiple conflicting inputs.
-HOW? | They exhibit meticulous behavior: checking for footnotes, asking specific questions about ingredients (e.g., "Is the bread gluten-free or just toasted?"). Their pace slows to a stop whenever they encounter a contradiction between sources. | The emotional state is cautious frustration. They are frustrated not by the effort, but by the lack of confirmed information.
-WHY? | Their motivation is certainty. They must guarantee that every single constraint (e.g., low sodium + high protein + quiet space for work) is met perfectly before they commit to a location. A single failure point derails their entire plan. | The solution needs to function as an authoritative validator—a definitive, trustworthy source of comprehensive details, eliminating the need for cross-referencing multiple sites.
-WHO? | Professionals with severe dietary restrictions (allergies, chronic conditions), individuals managing complex schedules (e.g., late meetings, early childcare commitments), or people conducting research/academic study. | The solution must demonstrate clinical accuracy and specialized filters (not just generic tags). This opens a lucrative B2B or professional segment of users.
+Question | Insight Derived from Data Analysis 
+-- | -- 
+WHAT? | They are engaged in an analytical process: holding a phone while cross-referencing three different sources (a menu, their dietary restrictions list, and a time schedule). Their movement is slow but deeply focused. 
+HOW? | They exhibit meticulous behavior: checking for footnotes, asking specific questions about ingredients (e.g., "Is the bread gluten-free or just toasted?"). Their pace slows to a stop whenever they encounter a contradiction between sources. 
+WHY? | Their motivation is certainty. They must guarantee that every single constraint (e.g., low sodium + high protein + quiet space for work) is met perfectly before they commit to a location. A single failure point derails their entire plan. 
+WHO? | Professionals with severe dietary restrictions (allergies, chronic conditions), individuals managing complex schedules (e.g., late meetings, early childcare commitments), or people conducting research/academic study. 
 
 
 
