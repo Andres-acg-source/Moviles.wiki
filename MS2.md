@@ -15,6 +15,7 @@ Finally, nowadays the most powerful way in which a place can make itself known i
 
 ## Interview Summary
 
+The interviewed subject is a female student form Universidad de los Andes in her 4th semester of Design. She says there is a lot of trouble tipically when trying to decide in which place or restaurant to eat when in groups of friends inside or around the university. The problem seems to be related to price and time efficiency of the place, since in her case quality of food and space in the restaurant is not mostly valued. For students this seems to be an issue that repeats itself along groups. She would consider an important feature the fact of having a map where the prices of the food around the university show up.
 
 ## Situations
 
