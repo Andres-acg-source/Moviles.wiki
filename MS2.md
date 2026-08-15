@@ -219,10 +219,9 @@ R1 |  8-12 hours a week  | Yes, as long as there is a safety guarantee | Explori
 
 ## Interview 
 
-Respondant didn't let record the interview
---
 Summary
 
+(Respondant didn't let record the interview)
 The respondent is a 7th semester biology student, from out of town who lives alone. Who spends most of his time doing school work, and enjoys spending his free time doing introverted activities.
 He’s dealing with a lack of outgoing activities, and he has difficulty finding opportunities to socialize with new people, even though he is willing to do it. He stated “I would like to meet new people and make new friends before my university experience is over and it’s too late”. 
 His last experience breaking out from his comfort zone was 4 months ago when he participated in a ping pong tournament, he was out on the first stage of the tournament and didn’t talk with anyone. 
