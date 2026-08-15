@@ -245,3 +245,7 @@ WHO? | People who struggle to find activities to get out of their comfort zones 
 Samuel´s Journey Map Finding a parking spot at Universidad de los Andes Person: Systems Engineering student, 7th semester. Drives to campus every day and faces the problem almost daily.
 
 <img width="1200" alt="User Journey Map — Parking Lots" src="https://github.com/user-attachments/assets/41c2770f-96e2-4429-b0a4-017fbe9bb08c" />
+
+## User Journey Map - Side Quest
+
+<img width="1200" alt="User Journey Map - Side Quest" src="https://github.com/user-attachments/assets/20bf5b7a-1051-41b3-8ce3-3e292c676bc9" />
