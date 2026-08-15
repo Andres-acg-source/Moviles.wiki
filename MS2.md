@@ -220,6 +220,7 @@ R1 |  8-12 hours a week  | Yes, as long as there is a safety guarantee | Explori
 ## Interview 
 
 Respondant didn't let record the interview
+---
 Summary
 
 The respondent is a 7th semester biology student, from out of town who lives alone. Who spends most of his time doing school work, and enjoys spending his free time doing introverted activities.
