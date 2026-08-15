@@ -269,10 +269,25 @@ He seems excited and eager to try a solution to his problem, and the proposed so
 
 Question | Insight Derived from Data Analysis
 -- | --
-WHAT? | During his day-to-day life he struggles to break out of his routine and can’t find activities to do so. His social life is lacking human interaction, and he feels like doing new activities would help him meet new people.
-HOW? |  He tries going to activities and reunions people from the university invites him, but people that attend those activities usually do it in groups and tend not to integrate new people, he tries events outside university but finds it difficult to cold approach strangers to talk to.
-WHY? | None of his friends are in the university he attends and he doesn´t have any family in the city, so outside university he doesn´t have much human interaction.
-WHO? | People who struggle to find activities to get out of their comfort zones and find meeting new people hard. People who are bored, and need new plans to do during their free time. 
+WHAT? | During his day-to-day life he struggles to break out of his routine
+HOW? |  He tries going to activities and reunions, but finds most of those repetitive or boring
+WHY? | None of those activities are new experiences 
+WHO? | People who struggle to find activities to get out of their comfort zones
+-- | --
+WHAT? | can’t find activities to do during his free time
+HOW? |  Checking social media to see what his friends are up to, but normally everyone is busy and the activities he does find are not of his interest
+WHY? | Because his acquaintances are either out of town or stuck with school work
+WHO? | People who struggle to find activities and other people to do those activities
+-- | --
+WHAT? | His social life is lacking human interaction, he feels like doing new activities would help him meet new people.
+HOW? |  He tries going to activities and reunions people from the university invites him, he tries events outside university but finds it difficult to cold approach strangers to talk to.
+WHY? | Normally people attend said events with their friend groups and they usually don't integrate new people
+WHO? | People who find meeting new people hard.
+-- | --
+WHAT? | Doesn't know what events are taking place near them
+HOW? |  Asking people, checking socials. but usually the events are too far or have already passed
+WHY? | There are no filters by locations, and the information is not updated constantly
+WHO? | People who live on the suburbs or far from the cultural center of the city 
 
 
 
