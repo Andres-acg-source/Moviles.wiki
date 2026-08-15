@@ -80,7 +80,7 @@ The existing marketplaces do not provide the required alternatives to find the s
 Reason behind questions | Identifies the program and its material intensity | Establishes seniority and accumulated experience | Quantifies the financial weight of the problem | Maps current purchasing habits and channels | Reveals the actual outcome of the material lifecycle | Measures the friction of listing, pricing and handing over | Measures fear of being scammed or misled | Measures the mismatch between when people sell and when people buy | Measures the difficulty of locating a specific item | Determines whether the discount justifies the hassle | Measures the burden of contacting and meeting strangers | Establishes baseline behavior and adoption of existing channels | Forces recall of the actual decision moment and its motivation | Forces recall of peak negative emotion | Helps to articulate the ideal solution
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 **Respondent** | **What do you study?** | **Semester** | **Spending per semester** | **Where do you get materials?** | **What happened to last course's materials?** | **Effort** | **Trust** | **Timing** | **Findability** | **Price** | **Social cost** | **How often do you buy or sell second-hand?** | **What did you do with leftover materials, and why?** | **Hardest part about finding a cheaper option** | **One feature you'd use most**
-R1 | Industrial Design | 7th | $400.000 to $1.000.000 | Physical store near campus | Still stored at home | 5 | 2 | 4 | 5 | 3 | 4 | Rarely | "Put everything in a box under my desk because I had no energy for anything else." Never made an actual decision afterwards | "There was nowhere to look. I knew somebody had one, I just had no way to find them." | Search by course code
+R1 | Design | 7th | $400.000 to $1.000.000 | Physical store near campus | Still stored at home | 5 | 2 | 4 | 5 | 3 | 4 | Rarely | "Put everything in a box under my desk because I had no energy for anything else." Never made an actual decision afterwards | "There was nowhere to look. I knew somebody had one, I just had no way to find them." | Search by course code
 ---
 
 
@@ -90,7 +90,7 @@ R1 | Industrial Design | 7th | $400.000 to $1.000.000 | Physical store near camp
 
 Summary
 
-The respondent is a 7th-semester Industrial Design student who spends $400.000 to $1.000.000 COP per semester on materials, buying at the same nearby store everyone in her program uses without comparing prices.
+The respondent is a 7th-semester Design student who spends $400.000 to $1.000.000 COP per semester on materials, buying at the same nearby store everyone in her program uses without comparing prices.
 
 Leftover materials pile up in a box at home. She describes this as the absence of a decision, not an actual choice, made during the exhaustion of finals week. She rated "I have things I no longer use but don't know what to do with" a 5 out of 5. She has never sold anything, since selling means photos, pricing and coordinating with strangers for very little money, but she gives things away often because it takes only a couple of minutes.
 
