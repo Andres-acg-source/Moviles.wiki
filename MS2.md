@@ -45,6 +45,14 @@ HOW? | They exhibit meticulous behavior: checking for footnotes, asking specific
 WHY? | Their motivation is certainty. They must guarantee that every single constraint (e.g., low sodium + high protein + quiet space for work) is met perfectly before they commit to a location. A single failure point derails their entire plan. 
 WHO? | Professionals with severe dietary restrictions (allergies, chronic conditions), individuals managing complex schedules (e.g., late meetings, early childcare commitments), or people conducting research/academic study. 
 
+
+Question | Insight Derived from Data Analysis 
+-- | -- 
+WHAT? | The user's journey extends outside the immediate campus core. They are seen meandering down peripheral streets and commercial strips, checking out multiple storefronts (e.g., a taco shop, then a bakery, then a small deli). They are not necessarily buying food; they are gathering intelligence. 
+HOW? | Their behavior involves repeated, non-committal visits: popping into a shop just to glance at the menu, taking pictures of prices, or texting photos of options to group members for comparison. The process is marked by deep focus alternating with signs of exhaustion and disappointment when options conflict with their budget/needs. 
+WHY? | Their primary motivation is financial optimization and maximizing variety on a limited budget. They are looking for high value—a perfect meal-for-money deal that satisfies diverse needs but requires digging deep outside the easy spots. 
+WHO? | People with strict budgets, groups of friends coordinating shared expenses, or individuals who are logistics managers for the group (e.g., organizing meals for a visiting family). They are highly practical and value demonstrable savings/value over sheer luxury. 
+
 ## INTERVIEW 2
 
 ## Interview structure
