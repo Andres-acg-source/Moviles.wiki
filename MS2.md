@@ -15,7 +15,7 @@ Finally, nowadays the most powerful way in which a place can make itself known i
 
 ## Interview Summary
 
-[Interview](https://github.com/Andres-acg-source/Moviles/tree/0375af3d3ae3449e65f064d2c4edaa59203df102/MS2/Interviews)
+[Interview](https://github.com/Andres-acg-source/Moviles/blob/0375af3d3ae3449e65f064d2c4edaa59203df102/MS2/Interviews/interview%20Andres.m4a.mp4)
 
 The interviewed subject is a female student form Universidad de los Andes in her 4th semester of Design. She says there is a lot of trouble tipically when trying to decide in which place or restaurant to eat when in groups of friends inside or around the university. The problem seems to be related to price and time efficiency of the place, since in her case quality of food and space in the restaurant is not mostly valued. For students this seems to be an issue that repeats itself along groups. She would consider an important feature the fact of having a map where the prices of the food around the university show up.
 
