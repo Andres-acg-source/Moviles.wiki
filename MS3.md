@@ -1,5 +1,7 @@
 # Brainstorming process
 
+![Brainstorming](https://github.com/Andres-acg-source/Moviles/blob/a392001a5c797321aee79e1a2b40a4e28bb13bf8/MS3/Brainstorming/Brainstorming_2026-08-22_02-51-31.png)
+
 # Decision process 
 
 The decision process was made after evaluating many different options produced by the brainstorming process.
@@ -33,7 +35,7 @@ quadrantChart
     "Manual Paper Tokens": [0.42, 0.18]
     "Dynamic Surge Pricing": [0.18, 0.12]
 ```
-Thanks to this method, we concluded that the best option was an Information system with prediction and reservation.
+Thanks to this method, we concluded that the best option was an Information system with prediction and reservation since it scored the highest in our matrix and after discarding some other options that we discovered already existed and still weren't the solution for the problem, such as the LED display of available spots, multistory parking facility and some kind of carpooling platform.
 
 # Empathy maps
 
