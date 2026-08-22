@@ -20,18 +20,18 @@ quadrantChart
     quadrant-2 Strategic Winners
     quadrant-3 Discarded
     quadrant-4 Quick Wins
-    "Info System with Prediction": [0.75, 0.90]
-    "Reduced Mobility Module": [0.90, 0.90]
-    "IoT Sensors per Spot": [0.30, 0.75]
-    "Multi Story Building": [0.10, 0.90]
-    "Static Digital Map": [0.90, 0.30]
-    "Student Chat Forum": [0.75, 0.30]
-    "Carpooling Platform": [0.50, 0.50]
-    "Manual Paper Tokens": [0.50, 0.10]
-    "Dynamic Surge Pricing": [0.30, 0.10]
-    "Valet Parking Service": [0.30, 0.50]
-    "Physical LED Gate Board": [0.50, 0.50]
-    "P2P Driveway Rental": [0.30, 0.75]
+    "Info System with Prediction": [0.82, 0.92]
+    "Reduced Mobility Module": [0.92, 0.78]
+    "Multi Story Building": [0.12, 0.92]
+    "IoT Sensors per Spot": [0.32, 0.78]
+    "P2P Driveway Rental": [0.22, 0.62]
+    "Carpooling Platform": [0.58, 0.52]
+    "Physical LED Gate Board": [0.42, 0.58]
+    "Valet Parking Service": [0.25, 0.45]
+    "Static Digital Map": [0.90, 0.22]
+    "Student Chat Forum": [0.72, 0.35]
+    "Manual Paper Tokens": [0.42, 0.18]
+    "Dynamic Surge Pricing": [0.18, 0.12]
 ```
 Thanks to this method, we concluded that the best option was an Information system with prediction and reservation.
 
