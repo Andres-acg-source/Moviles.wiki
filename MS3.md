@@ -2,6 +2,12 @@
 
 # Decision process 
 
+The decision process was made after evaluating many different options produced by the brainstorming process.
+As a group, we took into consideration different criterias but concluded that using the Impact vs Viability Matrix was the best solution.
+By using this method we evaluated two main metrics, how easy it was to build the solution (viability) and how big was the pain (impact), this allowed us to select and take decisions based on the options provided by the brainstorming process. 
+
+Thanks to this method, we concluded that the best option was an Information system with prediction and reservation.
+
 # Empathy maps
 
 ## 1. Students who don't get a parking spot in university and have to park somewhere around
