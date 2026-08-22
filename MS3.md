@@ -15,6 +15,9 @@
 ## 3. Students with reduced mobility who need an accessible spot close to the entrance
 <img width="834" height="1026" alt="Empathy Map 3" src="https://github.com/user-attachments/assets/9a78df07-0ccd-4ef7-ae3e-90218b2b2d85" />
 
+## 4. Student who goes to university occasionally, and sometimes during off-peak hours.
+
+![Empathy Map 4](https://github.com/Andres-acg-source/Moviles/blob/8c0f8aed5726fc270dc0c9af3e0db919543a783b/MS3/Empathy_Maps/Empathy%20map.png)
 
 # Personas
 
