@@ -2,24 +2,39 @@
 
 ![Brainstorming](https://github.com/Andres-acg-source/Moviles/blob/a392001a5c797321aee79e1a2b40a4e28bb13bf8/MS3/Brainstorming/Brainstorming_2026-08-22_02-51-31.png)
 
-# Decision process 
+# Decision process
 
-The decision process was made after evaluating many different options produced by the brainstorming process.
-As a group, we took into consideration different criterias but concluded that using the Impact vs Viability Matrix was the best solution.
-By using this method we evaluated two main metrics, how easy it was to build the solution (viability) and how big was the pain (impact), this allowed us to select and take decisions based on the options provided by the brainstorming process. 
+Following the divergence–convergence pattern, once the brainstorming produced our set of ideas we moved into a structured convergence process made up of three steps.
 
-* **Y-Axis: USER IMPACT (1 to 5):** Evaluates how effectively the idea solves key user pain points.
-* **X-Axis: IMPLEMENTATION VIABILITY (1 to 5):** Evaluates technical simplicity, lower cost, and deployment speed.
+### Step 1 — Post-it voting
 
-### Decision Matrix Graph
+Each member had three votes to place on any of the ideas on the board. This narrowed twelve ideas down to the handful that consistently attracted votes across different members, rather than the ones argued most loudly.
+
+### Step 2 — Four categories
+
+We then classified the strongest surviving ideas to make sure we were not converging too early on a single type of solution:
+
+| Category | Idea | Why it landed here |
+| --- | --- | --- |
+| **The rational choice** | Information system with occupancy prediction and spot reservation | Feasible with the resources and time we actually have, and buildable as a mobile app this semester. |
+| **The most likely to delight** | Dedicated priority reservation module for students with reduced mobility | Solves a pain no existing alternative addresses at all, for users who currently have no option. |
+| **The darling** | Student carpooling incentive platform | The idea the team personally liked most, since it attacks the root cause instead of the symptom. |
+| **The long shot** | Full physical IoT sensor deployment (one sensor per spot) | Highest risk and cost by far, but it would deliver perfectly accurate data if achieved. |
+
+### Step 3 — Impact vs Viability Matrix
+
+To settle the final decision we evaluated every idea on two axes:
+
+* **Y-Axis: USER IMPACT (1 to 5)** — how effectively the idea solves the key user pain points identified in the interviews, journey maps and empathy maps.
+* **X-Axis: IMPLEMENTATION VIABILITY (1 to 5)** — technical simplicity, lower cost, and deployment speed.
 
 ```mermaid
 quadrantChart
     title Impact vs Viability Matrix
     x-axis Low Viability 1 --> High Viability 5
     y-axis Low Impact 1 --> High Impact 5
-    quadrant-1 Resource Intensive
-    quadrant-2 Strategic Winners
+    quadrant-1 Strategic Winners
+    quadrant-2 Resource Intensive
     quadrant-3 Discarded
     quadrant-4 Quick Wins
     "Info System with Prediction": [0.82, 0.92]
@@ -35,7 +50,14 @@ quadrantChart
     "Manual Paper Tokens": [0.42, 0.18]
     "Dynamic Surge Pricing": [0.18, 0.12]
 ```
-Thanks to this method, we concluded that the best option was an Information system with prediction and reservation since it scored the highest in our matrix and after discarding some other options that we discovered already existed and still weren't the solution for the problem, such as the LED display of available spots, multistory parking facility and some kind of carpooling platform.
+
+### Outcome
+
+The matrix placed **Information system with prediction and reservation** in the Strategic Winners quadrant with the highest combined score, alongside the **Reduced Mobility Module**, which we absorbed into it as a filter rather than treating it as a separate product.
+
+The other categories were informative but did not survive. *Multi-story construction* and *IoT sensors per spot* scored high on impact but fell into Resource Intensive: both require physical infrastructure and budget we do not control. The *carpooling platform*, our darling, scored mid on both axes and had already been attempted at the university without adoption. *Static digital maps*, the *physical LED gate board* and a *student chat forum* were also set aside: some of them already exist in one form or another, and their existence has not solved the problem, since they still leave the driver without real-time information before arriving, which is where the actual pain is.
+
+We therefore selected the information system with prediction and reservation: it addresses the strongest pain, the uncertainty of not knowing whether there is space before driving over, while remaining feasible to build as a mobile app within the scope of the course.
 
 # Empathy maps
 
