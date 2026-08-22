@@ -6,6 +6,23 @@ The decision process was made after evaluating many different options produced b
 As a group, we took into consideration different criterias but concluded that using the Impact vs Viability Matrix was the best solution.
 By using this method we evaluated two main metrics, how easy it was to build the solution (viability) and how big was the pain (impact), this allowed us to select and take decisions based on the options provided by the brainstorming process. 
 
+quadrantChart
+    title Impact vs Viability Matrix
+    x-axis Low Viability --> High Viability
+    y-axis Low Impact --> High Impact
+    quadrant-1 Quick Wins
+    quadrant-2 WINNER / Strategic Choice
+    quadrant-3 Discarded
+    quadrant-4 Hard / High Cost
+    "Multi-Story Parking Structure": [0.15, 0.85]
+    "Full IoT Sensor Deployment": [0.35, 0.75]
+    "Dynamic Surge Pricing": [0.25, 0.25]
+    "Manual Paper Reservation": [0.40, 0.15]
+    "Static Digital Map": [0.85, 0.30]
+    "Community Chat Forum": [0.75, 0.40]
+    "Info System w/ Prediction & Reservation": [0.82, 0.92]
+    "Carpooling System": [0.65, 0.60]
+
 Thanks to this method, we concluded that the best option was an Information system with prediction and reservation.
 
 # Empathy maps
