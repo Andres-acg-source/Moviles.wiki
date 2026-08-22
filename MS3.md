@@ -61,7 +61,7 @@ Thanks to this method, we concluded that the best option was an Information syst
 # Personas
 
 ![Persona 1](https://github.com/Andres-acg-source/Moviles/blob/6d27b1c99d7e699358095950bfd48f5ba14ca5a6/MS3/Personas/Persona.drawio.png)
-
+![Persona 2](https://github.com/Andres-acg-source/Moviles/blob/9a4dc53c962797c28d3650b4a608a2f26a12c04c/MS3/Personas/Personareduced.drawio.png)
 # Description of solution
 ## What ParkWise is
 
