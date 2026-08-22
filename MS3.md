@@ -14,8 +14,6 @@
 
 # Personas
 
-## 1. 
-
 ![Persona 1](https://github.com/Andres-acg-source/Moviles/blob/6d27b1c99d7e699358095950bfd48f5ba14ca5a6/MS3/Personas/Persona.drawio.png)
 
 # Description of solution
