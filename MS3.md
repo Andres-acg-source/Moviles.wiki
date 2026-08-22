@@ -85,6 +85,9 @@ We therefore selected the information system with prediction and reservation: it
 ![Persona 1](https://github.com/Andres-acg-source/Moviles/blob/6d27b1c99d7e699358095950bfd48f5ba14ca5a6/MS3/Personas/Persona.drawio.png)
 ## Persona 2
 ![Persona 2](https://github.com/Andres-acg-source/Moviles/blob/9a4dc53c962797c28d3650b4a608a2f26a12c04c/MS3/Personas/Personareduced.drawio.png)
+## Persona 3
+![Persona 3](<img width="1522" height="1636" alt="Persona3 drawio(1)" src="https://github.com/user-attachments/assets/d5481c6b-f250-49a3-be40-2cfeb0301fc8" />)
+
 # Description of solution
 ## What ParkWise is
 
