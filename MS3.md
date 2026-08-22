@@ -94,22 +94,19 @@ The problem we picked was the **lack of parking spots at the university and the 
 - **Search** – find a zone, floor or specific spot by text or voice.
 
 ## Prototype walkthrough
-
 The current prototype ("ParkWise") demonstrates the three main flows of the app:
 
-**1. Overview / home.** The entry screen shows the live status of the main lot: *Total Available 142 / 500* with a capacity bar, followed by the list of levels (P1 – Ground Floor / Premium Access, P2 – Underground 1 / Standard, P3 – Underground 2 / Long‑term), each with its own free‑spot count and a color cue (red when a level is nearly full, green when there is plenty of space). This gives the driver an at‑a‑glance decision in one second.
+**1. Overview / home.** The entry screen shows the live status of the main lot: *Total Available 142 / 500* with a capacity bar, followed by the list of levels (P1 – Ground Floor / Premium Access, P2 – Underground 1 / Standard, P3 – Underground 2 / Long-term), each with its own free-spot count and a color cue (red when a level is nearly full, green when there is plenty of space). This gives the driver an at-a-glance decision in one second.
 
-[()]
+![Overview](https://github.com/Andres-acg-source/Moviles/blob/0f3832a9e0fc0e69f010ecb7f375779506bc7379/MS2/Prototype/preview-2.webp)
 
 **2. Level map.** Selecting a level (e.g. *Level P1 – North Terminal*) opens a visual map of that floor. Each spot (A1–A3, C1–C3, B1–B4) is drawn as a tile: **green = available, red = occupied**. A bar summarizes the level (*35 Available / 85 Occupied*), a G / P1 / P2 selector switches floors, and a live marker shows where the driver is, with dashed guide lines toward the spots. This is where the user picks and navigates to a concrete spot.
 
-![(https://github.com/Andres-acg-source/Moviles/blob/0f3832a9e0fc0e69f010ecb7f375779506bc7379/MS2/Prototype/preview.webp)]
+![Level map](https://github.com/Andres-acg-source/Moviles/blob/0f3832a9e0fc0e69f010ecb7f375779506bc7379/MS2/Prototype/preview.webp)
 
+**3. Search & filter.** The search view lets the user type or dictate a zone, floor or spot, and filter by *All / Available / VIP / Electric*. Results are shown as cards (e.g. *A-42 · Zone A · L2 · Standard · 2 min walk · LIBRE*), each with a **GO** action to start navigation; full spots are clearly marked and disabled. This flow supports users who know what kind of spot they want (closest, VIP, electric) and want the best match fast.
 
-**3. Search & filter.** The search view lets the user type or dictate a zone, floor or spot, and filter by *All / Available / VIP / Electric*. Results are shown as cards (e.g. *A‑42 · Zone A · L2 · Standard · 2 min walk · LIBRE*), each with a **GO** action to start navigation; full spots are clearly marked and disabled. This flow supports users who know what kind of spot they want (closest, VIP, electric) and want the best match fast.
-
-
-
+![Search](https://github.com/Andres-acg-source/Moviles/blob/0f3832a9e0fc0e69f010ecb7f375779506bc7379/MS2/Prototype/preview-3.webp)
 ## How the solution maps to our personas
 
 | Persona | What ParkWise gives them |
