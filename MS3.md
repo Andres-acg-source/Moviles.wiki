@@ -62,7 +62,7 @@ Thanks to this method, we concluded that the best option was an Information syst
 
 ![Persona 1](https://github.com/Andres-acg-source/Moviles/blob/6d27b1c99d7e699358095950bfd48f5ba14ca5a6/MS3/Personas/Persona.drawio.png)
 
-
+# Description of solution
 ## What ParkWise is
 
 **ParkWise** is the mobile solution that came out on top of our Impact vs Viability matrix: an **information system with occupancy prediction and spot reservation** for the parking facilities of Universidad de los Andes and the surrounding area. Instead of driving to campus hoping a spot is free, the driver opens the app and sees, in real time, how many spaces are available on each level, gets a prediction of how full the lot will be at their arrival time, and is guided to the nearest free spot.
@@ -102,13 +102,7 @@ The current prototype ("ParkWise") demonstrates the three main flows of the app:
 
 **3. Search & filter.** The search view lets the user type or dictate a zone, floor or spot, and filter by *All / Available / VIP / Electric*. Results are shown as cards (e.g. *A‑42 · Zone A · L2 · Standard · 2 min walk · LIBRE*), each with a **GO** action to start navigation; full spots are clearly marked and disabled. This flow supports users who know what kind of spot they want (closest, VIP, electric) and want the best match fast.
 
-> Prototype screens are stored under `MS3/Prototype/` in the repository. Embed them here once committed, e.g.:
->
-> ```markdown
-> ![Overview](https://github.com/Andres-acg-source/Moviles/blob/main/MS3/Prototype/overview.png)
-> ![Level map](https://github.com/Andres-acg-source/Moviles/blob/main/MS3/Prototype/level_map.png)
-> ![Search](https://github.com/Andres-acg-source/Moviles/blob/main/MS3/Prototype/search.png)
-> ```
+
 
 ## How the solution maps to our personas
 
