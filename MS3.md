@@ -63,15 +63,63 @@ Thanks to this method, we concluded that the best option was an Information syst
 ![Persona 1](https://github.com/Andres-acg-source/Moviles/blob/6d27b1c99d7e699358095950bfd48f5ba14ca5a6/MS3/Personas/Persona.drawio.png)
 
 
+## What ParkWise is
 
-<head></head><h1 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">Description of solution</h1><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">What ParkWise is</h2><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);"><strong>ParkWise</strong><span class="Apple-converted-space"> </span>is the mobile solution that came out on top of our Impact vs Viability matrix: an<span class="Apple-converted-space"> </span><strong>information system with occupancy prediction and spot reservation</strong><span class="Apple-converted-space"> </span>for the parking facilities of Universidad de los Andes and the surrounding area. Instead of driving to campus hoping a spot is free, the driver opens the app and sees, in real time, how many spaces are available on each level, gets a prediction of how full the lot will be at their arrival time, and is guided to the nearest free spot.</p><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">The core idea is to remove the uncertainty that turns a five‑minute arrival into a twenty‑minute problem. Every screen is built around one question the user has every morning:<span class="Apple-converted-space"> </span><em>"where can I park right now, and how do I get there?"</em></p><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">How it solves the problem</h2><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">The problem we picked was the<span class="Apple-converted-space"> </span><strong>lack of parking spots at the university and the time and stress it costs students who drive every day</strong>. ParkWise attacks each pain point identified in the personas and empathy maps:</p>
-Pain point | How ParkWise addresses it
--- | --
-Lack of parking spots / not knowing if there is space | Real‑time availability per level, zone and individual spot, updated live.
-Long waiting times and circling around | Navigation straight to the nearest free spot, so the driver stops guessing.
-Arriving late because of traffic + waiting | Occupancy prediction: the user checks availability before leaving home and can plan the departure time.
-Lack of security when parking outside campus | The system also surfaces availability in nearby verified lots, with walk‑time, instead of parking on the street.
-Accessibility for reduced‑mobility users | Filters let the user find accessible spots close to the entrance.
-Electric‑vehicle drivers | An Electric filter shows spots with charging, so EV users don't waste time.
+**ParkWise** is the mobile solution that came out on top of our Impact vs Viability matrix: an **information system with occupancy prediction and spot reservation** for the parking facilities of Universidad de los Andes and the surrounding area. Instead of driving to campus hoping a spot is free, the driver opens the app and sees, in real time, how many spaces are available on each level, gets a prediction of how full the lot will be at their arrival time, and is guided to the nearest free spot.
 
-<h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">Why this solution</h2><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">As documented in the decision process,<span class="Apple-converted-space"> </span><em>Information system with prediction and reservation</em><span class="Apple-converted-space"> </span>scored highest on both<span class="Apple-converted-space"> </span><strong>user impact</strong><span class="Apple-converted-space"> </span>and<span class="Apple-converted-space"> </span><strong>implementation viability</strong><span class="Apple-converted-space"> </span>in the Impact vs Viability matrix. It directly relieves the strongest pains (uncertainty, waiting, arriving late) while remaining technically feasible to build as a mobile app, and it avoids the drawbacks of the discarded options (physical LED boards, multi‑story construction, carpooling platforms) that were either already tried, too costly, or didn't actually solve the parking‑availability problem.</p>
+The core idea is to remove the uncertainty that turns a five‑minute arrival into a twenty‑minute problem. Every screen is built around one question the user has every morning: *"where can I park right now, and how do I get there?"*
+
+## How it solves the problem
+
+The problem we picked was the **lack of parking spots at the university and the time and stress it costs students who drive every day**. ParkWise attacks each pain point identified in the personas and empathy maps:
+
+| Pain point | How ParkWise addresses it |
+| --- | --- |
+| Lack of parking spots / not knowing if there is space | Real‑time availability per level, zone and individual spot, updated live. |
+| Long waiting times and circling around | Navigation straight to the nearest free spot, so the driver stops guessing. |
+| Arriving late because of traffic + waiting | Occupancy **prediction**: the user checks availability *before leaving home* and can plan the departure time. |
+| Lack of security when parking outside campus | The system also surfaces availability in nearby verified lots, with walk‑time, instead of parking on the street. |
+| Accessibility for reduced‑mobility users | Filters let the user find accessible spots close to the entrance. |
+| Electric‑vehicle drivers | An **Electric** filter shows spots with charging, so EV users don't waste time. |
+
+## Key features (smart features)
+
+- **Live availability dashboard** – total free spaces and a capacity bar for the whole lot, plus a breakdown by level.
+- **Occupancy prediction** – estimates how full each level will be at a chosen time, so the user decides *when* and *where* to go before driving.
+- **Spot‑level map** – a visual layout of each floor where free spots are green and occupied ones are red, with the user's live position.
+- **Guided navigation** – a route to the closest available spot, with an estimated walking distance from the spot to the entrance.
+- **Smart filters** – *Available*, *VIP*, *Electric* (and accessible) so each user type finds exactly the spot they need.
+- **Reservation** – hold a specific spot for a short window so it is guaranteed on arrival.
+- **Search** – find a zone, floor or specific spot by text or voice.
+
+## Prototype walkthrough
+
+The current prototype ("ParkWise") demonstrates the three main flows of the app:
+
+**1. Overview / home.** The entry screen shows the live status of the main lot: *Total Available 142 / 500* with a capacity bar, followed by the list of levels (P1 – Ground Floor / Premium Access, P2 – Underground 1 / Standard, P3 – Underground 2 / Long‑term), each with its own free‑spot count and a color cue (red when a level is nearly full, green when there is plenty of space). This gives the driver an at‑a‑glance decision in one second.
+
+**2. Level map.** Selecting a level (e.g. *Level P1 – North Terminal*) opens a visual map of that floor. Each spot (A1–A3, C1–C3, B1–B4) is drawn as a tile: **green = available, red = occupied**. A bar summarizes the level (*35 Available / 85 Occupied*), a G / P1 / P2 selector switches floors, and a live marker shows where the driver is, with dashed guide lines toward the spots. This is where the user picks and navigates to a concrete spot.
+
+**3. Search & filter.** The search view lets the user type or dictate a zone, floor or spot, and filter by *All / Available / VIP / Electric*. Results are shown as cards (e.g. *A‑42 · Zone A · L2 · Standard · 2 min walk · LIBRE*), each with a **GO** action to start navigation; full spots are clearly marked and disabled. This flow supports users who know what kind of spot they want (closest, VIP, electric) and want the best match fast.
+
+> Prototype screens are stored under `MS3/Prototype/` in the repository. Embed them here once committed, e.g.:
+>
+> ```markdown
+> ![Overview](https://github.com/Andres-acg-source/Moviles/blob/main/MS3/Prototype/overview.png)
+> ![Level map](https://github.com/Andres-acg-source/Moviles/blob/main/MS3/Prototype/level_map.png)
+> ![Search](https://github.com/Andres-acg-source/Moviles/blob/main/MS3/Prototype/search.png)
+> ```
+
+## How the solution maps to our personas
+
+| Persona | What ParkWise gives them |
+| --- | --- |
+| Student who can't get a spot and parks around campus | Nearby verified‑lot availability with walk‑time, avoiding unsafe street parking. |
+| Student who drives to university every day | Prediction + reservation + navigation to arrive on time without circling. |
+| Student with reduced mobility | Filter for accessible spots close to the entrance. |
+| Occasional / off‑peak student | Real‑time availability removes the need to learn the lot's dynamics; walk‑time helps them plan. |
+| Everyday EV student | *Electric* filter to locate spots with charging quickly. |
+
+## Why this solution
+
+As documented in the decision process, *Information system with prediction and reservation* scored highest on both **user impact** and **implementation viability** in the Impact vs Viability matrix. It directly relieves the strongest pains (uncertainty, waiting, arriving late) while remaining technically feasible to build as a mobile app, and it avoids the drawbacks of the discarded options (physical LED boards, multi‑story construction, carpooling platforms) that were either already tried, too costly, or didn't actually solve the parking‑availability problem.
