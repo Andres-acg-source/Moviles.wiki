@@ -15,6 +15,22 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 # Problems-Alternative-Solutions (PAS)
 
+## PAS 1: Morning Commute Uncertainty & Traffic Congestion
+
+- Problem: Daily student drivers waste 15 to 25 minutes circling campus lots or waiting in gate queues during morning peak hours without knowing if spots are available, resulting in missed classes and high stress.
+
+- Alternative: Drivers gamble by traveling directly to campus, rely on unverified student messaging groups (WhatsApp/Telegram) for manual updates, or search for off-campus lots only after being turned away at the gate.
+
+- Solution (ParkWise): A predictive occupancy system and short-window spot reservation system that allows drivers to view live and forecasted floor capacity before leaving home, reserve a spot, and navigate straight to an open stall.
+
+## PAS 2: Inaccessible & Unpredictable Specialized Parking (EV & Reduced Mobility)
+
+- Problem: Students requiring accessible parking or EV charging stations frequently arrive to find those designated spots occupied, out of service, or blocked by non-eligible vehicles, forcing long walks or uncharged vehicles.
+
+- Alternative: Physical security guards manually checking windshield tags at entry gates, or drivers physically driving level-by-level to visually inspect individual chargers and accessible stalls.
+
+- Solution (ParkWise): Real-time smart filters and dedicated status indicators on the interactive floor map, allowing qualified users to locate, verify availability, and reserve EV chargers or accessible spots directly from the app interface.
+
 # Context Canvas
 
 # Business Questions
