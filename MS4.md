@@ -13,6 +13,8 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 # Analytics Persona
 
+https://github.com/Andres-acg-source/Moviles/blob/831391e79c01991083091f6bbd312dd25ed5e2ac/MS4/Analytics_Persona.drawio.png
+
 # Problems-Alternative-Solutions (PAS)
 
 ## PAS 1: Morning Commute Uncertainty & Traffic Congestion
