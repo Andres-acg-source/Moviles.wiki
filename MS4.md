@@ -19,4 +19,22 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 # Business Questions
 
+## Type 1.
+
+## Type 2.
+
+- In-Car UI Simplification: How can the navigation interface be optimized for 1-tap or hands-free interactions so drivers can safely view available spots and confirm navigation while driving?
+
+- Reservation Timer Clarity: How should live countdown timers and reservation expiration alerts be displayed to provide clear urgency without causing driver anxiety or distraction on the road?
+
+- Indoor Floor Map Visual Ergonomics: What visual cues, contrast ratios, and floor-switching gestures best assist drivers in identifying green (free) vs. red (occupied) spots instantly upon entering low-light underground parking levels?
+
+- Automated Preference Persistence: How can ParkWise automatically remember profile constraints (e.g., EV charging requirements or accessibility filters) so the default map view presents personalized spot recommendations without requiring manual filtering on every session?
+
+## Type 3. 
+
+## Type 4.
+
+## Type *.
+
 # VD Map
