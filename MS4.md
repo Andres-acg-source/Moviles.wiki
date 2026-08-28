@@ -58,6 +58,7 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 ## Type 1.
 - Crash Hotspot Detection: In which screens or features (e.g., the interactive floor map, the reservation flow, or the payment module) does the app crash or freeze most frequently, and under what device and OS conditions do those failures occur?
+- Launch & Map Load Performance: What is the app's average cold-start time and the loading time of the interactive floor map across different devices and network conditions, and how often do these exceed acceptable thresholds?
 
 ## Type 2.
 
