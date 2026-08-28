@@ -57,6 +57,7 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 # Business Questions
 
 ## Type 1.
+- Crash Hotspot Detection: In which screens or features (e.g., the interactive floor map, the reservation flow, or the payment module) does the app crash or freeze most frequently, and under what device and OS conditions do those failures occur?
 
 ## Type 2.
 
@@ -71,6 +72,8 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 ## Type 3. 
 
 ## Type 4.
+
+- Demand-Based Capacity Insight: Which lots, floors, and time windows show the highest sustained occupancy across the semester, and how could that data guide dynamic pricing or the reallocation of general, EV, and accessible spots to match real demand?
 
 ## Type *.
 
