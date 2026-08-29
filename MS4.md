@@ -120,29 +120,36 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 # Business Questions
 
-## Type 1.
-- Crash Hotspot Detection: In which screens or features (e.g., the interactive floor map, the reservation flow, or the payment module) does the app crash or freeze most frequently, and under what device and OS conditions do those failures occur?
-- Launch & Map Load Performance: What is the app's average cold-start time and the loading time of the interactive floor map across different devices and network conditions, and how often do these exceed acceptable thresholds?
+- Map Load Performance and Failure Rate: What is the loading time of the interactive floor map and the rate of failed loads, broken down by device model, OS version and parking level (P1, P2, P3)? Data source: app telemetry and error logs. The breakdown by level matters because P2 and P3 are underground and have no signal, so a map that depends on the network fails exactly where the driver needs it.
+
 
 ## Type 2.
 
-- In-Car UI Simplification: How can the navigation interface be optimized for 1-tap or hands-free interactions so drivers can safely view available spots and confirm navigation while driving?
+- Predicted Occupancy by Level: What is the predicted occupancy of each level (P1, P2, P3) in 15-minute time slots for the arrival time the user indicates? Data source: historical check-ins and fulfilled reservations, aggregated by level and slot. Displayed as the main card on the home screen, before the user leaves home.
 
-- Reservation Timer Clarity: How should live countdown timers and reservation expiration alerts be displayed to provide clear urgency without causing driver anxiety or distraction on the road?
+- Walking Time per Spot: What is the walking time from each available spot to the entrance of the user's destination building? Data source: parking floor plan with spot and entrance coordinates, combined with the destination declared by the user. Displayed as a minutes label on each spot card in the search view.
 
-- Indoor Floor Map Visual Ergonomics: What visual cues, contrast ratios, and floor-switching gestures best assist drivers in identifying green (free) vs. red (occupied) spots instantly upon entering low-light underground parking levels?
+- Specialized Spot Availability: What proportion of the time is at least one accessible spot and at least one charging spot free, by time slot and by level? Data source: per-spot occupancy state cross-referenced with spot type from the floor plan. Displayed as an availability indicator inside the accessibility and Electric filters, so the user decides whether to come at all.
 
-- Automated Preference Persistence: How can ParkWise automatically remember profile constraints (e.g., EV charging requirements or accessibility filters) so the default map view presents personalized spot recommendations without requiring manual filtering on every session?
+- ⁠Personal Reservation Lead Time: How far in advance should this specific user reserve for the reservation to still be valid on arrival, based on their own history of travel times? Data source: personal history of reservations created, fulfilled and expired, cross-referenced with observed travel times. Displayed as a suggested reservation moment on the reservation screen.
+
 
 ## Type 3. 
 
-- Reservation Conversion Gap: Among users who check live availability, how many actually complete a reservation, indicating whether the reservation feature needs redesign or removal?
+- Reservation Conversion Gap: Among users who check live availability, what percentage completes a reservation, and at which step of the flow does the rest drop off? Data source: navigation events across the reservation funnel. Supports the decision of whether to reduce steps in the flow or relocate it in the interface.
+
+- Filter Usage Distribution: How many times per month does an active user apply each filter (Available, VIP, Electric, accessible), and what percentage of users has never used one of them? Data source: filter application events per user. Supports the decision of whether to keep the four filters or consolidate them, since a filter nobody touches occupies screen space and code that must be maintained.
+
+- ⁠Voice Versus Text Search: What proportion of searches is performed by voice rather than text, and which modality has the higher rate of a result being selected? Data source: search events tagged with modality and outcome. Supports the decision of whether voice search should be kept, improved or removed, since engine noise in an underground level makes the assumption that voice performs better a hypothesis to verify rather than to assume.
+
 
 ## Type 4.
 
-- Demand-Based Capacity Insight: Which lots, floors, and time windows show the highest sustained occupancy across the semester, and how could that data guide dynamic pricing or the reallocation of general, EV, and accessible spots to match real demand?
-- Churn Driver Analysis: Which early usage patterns best predict that a user will stop using ParkWise, so retention efforts and onboarding can be targeted at the right moment?
+- Unmet Demand by Time Slot and Zone: What is the volume of availability queries in which no campus spot was available, segmented by time slot and by the user's origin zone? Data source: availability queries with no positive result, with timestamp and geographic origin. This is quantified unmet demand that no parking operator in the area currently has. It supports negotiating preferential rates with the verified nearby lots the solution already contemplates, and gives the university numerical evidence to justify additional capacity or alternative transport incentives. The insight is delivered aggregated by zone and slot, never at the individual user level, and sharing it with a third party requires explicit consent in the terms and conditions.
+
 
 ## Type *.
+
+- ⁠Reported Versus Verified Occupancy: What is the deviation between the occupancy ParkWise reports and the real occupancy verified at the gates, by level and time slot? Data source: system occupancy state compared against the official gate counts, which we do not yet have. This question is mixed because it is type 1 in that it measures the quality of the data collection mechanism, type 3 in that it decides whether an official source must be integrated or the spots instrumented, and type 2 in that the confidence indicator shown next to every prediction is derived from it. It supports the decision of whether to pursue an agreement with the university for access to the official count, and with what margin of error the prediction is communicated to the user.
 
 # VD Map
