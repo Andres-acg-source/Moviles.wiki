@@ -115,8 +115,9 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 - Solution (ParkWise): Aggregated reporting of unmet demand by time slot and origin zone, together with effective availability of accessible and charging spots, delivered as a periodic report rather than through the mobile app. It measures the demand that current instrumentation cannot see, which is the part that matters for allocation decisions.
 
-
 # Context Canvas
+
+![Context Canvas](https://github.com/Andres-acg-source/Moviles/blob/4e57c6546cecc4accbafafb99f474f8f76f572ed/MS4/Context%20Canvas.jpeg)
 
 # Business Questions
 
