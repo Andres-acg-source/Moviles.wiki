@@ -72,9 +72,12 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 ## Type 3. 
 
+- Reservation Conversion Gap: Among users who check live availability, how many actually complete a reservation, indicating whether the reservation feature needs redesign or removal?
+
 ## Type 4.
 
 - Demand-Based Capacity Insight: Which lots, floors, and time windows show the highest sustained occupancy across the semester, and how could that data guide dynamic pricing or the reallocation of general, EV, and accessible spots to match real demand?
+- Churn Driver Analysis: Which early usage patterns best predict that a user will stop using ParkWise, so retention efforts and onboarding can be targeted at the right moment?
 
 ## Type *.
 
