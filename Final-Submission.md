@@ -72,3 +72,8 @@
 
 ![Persona 3](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Personas/Personareduced.drawio.png)
 
+
+## Analytics Persona
+
+![Analitic](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS4/Analytics_Persona.drawio.png)
+
