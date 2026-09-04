@@ -14,7 +14,22 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 ## 1.3 Revenue Model
 
+ParkWise combines a freemium consumer model with a B2B data service, plus two transaction based streams. The consumer subscription and the university data service are the primary drivers; the other two scale with usage.
+
+1. Freemium subscription (B2C — primary). 
+The free tier shows real time availability and the basic floor map. The premium tier (monthly or per semester) unlocks the features that remove the real uncertainty: occupancy prediction, spot reservation, departure recommendations, wayfinding back to the car, and the semester spend tracker. Most revenue comes from daily drivers who value not losing 20 minutes every morning.
+
+2. Reservation & payment transaction fees. 
+A small fee is charged on each reservation and on each inapp payment or parking extension processed through ParkWise. This ties revenue directly to the moments where the app saves the driver a fine or a wasted trip.
+
+3. University / operator analytics (B2B). 
+The aggregated reporting from PAS 12 unmet demand by time slot and origin zone, effective availability of accessible and EV spots  is sold to the university's parking administration as a periodic data subscription. It gives them evidence for capacity decisions they currently make blind, and it's data no operator in the area has today.
+
+4. Partner lot referral commission. 
+When campus is predicted full, the app redirects drivers to verified nearby lots. ParkWise earns a referral fee or commission per driver who actually parks at a partner lot, turning the off campus overflow problem (PAS 5) into a revenue stream while helping the user.
+
 ## 1.4 Value Proposition
+
 
 
 # 2. Problems, Alternatives & Solutions (PAS)
