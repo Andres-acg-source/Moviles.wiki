@@ -137,6 +137,26 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 ![Analitic](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS4/Analytics_Persona.drawio.png)
 
 
+# 5. Empathy Maps
+
+*(Empathy Map 1)*
+
+![Empathy map 1](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/ev.jpeg)
+
+*(Empathy Map 2)*
+
+![Empathy map 2](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/WhatsApp%20Image%202026-08-21%20at%2015.04.44.jpeg)
+
+*(Empathy Map 3)*
+
+![Empathy map 3](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/Empathy%20map_2026-08-21_22-43-14.png)
+
+*(Empathy Map 4)* 
+
+![Empathy map 4](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/Empathy%20map.png)
+
+
+
 
 # Functional Scenarios
 - While at home and planning their commute an hour before departure, the user selects a predicted free spot and requests a reservation, prompting the system to validate availability, lock the spot temporarily, and issue a digital reservation ticket.
@@ -181,27 +201,4 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 - As a user drives away and leaves the campus perimeter, the geofencing service automatically marks the spot as free and releases the reservation within 30 seconds of the exit.
 
-
-## Empathy Maps
-*(Empathy Map 1)*
-
-![Empathy map 1](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/ev.jpeg)
-
-*(Empathy Map 2)*
-
-![Empathy map 2](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/WhatsApp%20Image%202026-08-21%20at%2015.04.44.jpeg)
-
-*(Empathy Map 3)*
-
-![Empathy map 3](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/Empathy%20map_2026-08-21_22-43-14.png)
-
-*(Empathy Map 4)* 
-
-![Empathy map 4](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/Empathy%20map.png)
-
-
-
-## Analytics Persona
-
-![Analitic](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS4/Analytics_Persona.drawio.png)
 
