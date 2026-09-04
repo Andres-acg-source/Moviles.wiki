@@ -199,7 +199,13 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 - Reservation Policy Optimization: Given predicted occupancy and this segment's historical no-show and overstay rates, what reservation-window length and how many held spots per level maximize fulfilled reservations without turning away drivers who arrive on time? Data source: prediction outputs combined with reservation history (created, fulfilled, expired) by level and segment. This question is mixed: type 4 because it turns behavioral data into a policy decision, type 2 because the recommended reservation window is shown to the user, and type 3 because a poor result may mean redesigning or removing open-ended reservations. It supports setting the reservation rules that balance guaranteed spots against lot utilization.
 
-# Functional Scenarios
+# 7. VD Map
+
+![vd map](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS4/Vd%20map.drawio.png)
+
+
+# 8. Functional Scenarios
+
 - While at home and planning their commute an hour before departure, the user selects a predicted free spot and requests a reservation, prompting the system to validate availability, lock the spot temporarily, and issue a digital reservation ticket.
 
 - Upon arriving at the parking lot entrance, the user opens the interactive floor map to check current occupancy, allowing the system to fetch real-time data from sensors and check-ins to highlight available spots.
@@ -224,7 +230,7 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 - While stuck in traffic and arriving late, the user receives a notification that their reservation window is expiring, warning them they have five minutes to arrive before the system releases the spot to other drivers.
 
-## Quality Scenarios
+# 9. Quality Scenarios
 
 - While parked in P2 without a signal, the user opens the floor map, and the system instantly displays the last cached map with an 'Offline' indicator in under one second.
 
@@ -241,5 +247,18 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 - To get an instant update on availability, the user clicks 'Refresh' on the occupancy map, and the system updates all spot statuses and re-renders the map in under two seconds.
 
 - As a user drives away and leaves the campus perimeter, the geofencing service automatically marks the spot as free and releases the reservation within 30 seconds of the exit.
+
+- When an unauthenticated user attempts to check in using another driver's active reservation, the system denies the action, requires valid credentials, and keeps the permit's personal data encrypted, blocking 100% of access attempts made without valid credentials.
+
+- During the 7–9 AM peak, when 500 users query availability and submit reservations concurrently, the system serves all requests without downtime and responds to 95% of availability queries in under two seconds.
+
+- When a user tries to reserve a spot that was just taken by someone else, the system shows a clear message explaining what happened and suggests the nearest available spot in under two seconds, so the user is never left confused about why the reservation failed.
+
+- When a new parking level or lot is added to the campus, a developer can register it in the system and have it appear on the interactive map without changing the core code, completing the update in under one day of work.
+
+
+
+# 10. Ethics Video
+
 
 
