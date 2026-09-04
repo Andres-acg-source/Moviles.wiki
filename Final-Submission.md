@@ -2,40 +2,47 @@
 # Final Submission
 
 ## Functional Scenarios
-*(Framework: User Action | System Response | Execution Context)*
+- While at home and planning their commute an hour before departure, the user selects a predicted free spot and requests a reservation, prompting the system to validate availability, lock the spot temporarily, and issue a digital reservation ticket.
 
-| User Action | System Response | Execution Context |
-| :--- | :--- | :--- |
-| User selects a predicted free spot and requests a reservation. | System validates availability, locks the spot for a short window, and issues a digital reservation ticket. | User is at home, planning their commute 1 hour before departure. |
-| User opens the interactive floor map to check current occupancy. | System fetches real-time data from sensors/check-ins and highlights available spots on the map. | User has just arrived at the parking lot entrance. |
-| User enters their destination building in the search bar. | System calculates the shortest walking path from available spots to the building and sorts the list. | User is searching for the most convenient spot to park. |
-| User receives a push notification about predicted occupancy. | System warns the user that the lot is expected to be full by their usual arrival time. | 30 minutes before the user's typical departure time. |
-| User pays for the parking extension via the app. | System processes the payment, updates the digital permit, and sends a confirmation receipt. | User is in class and receives a time-limit warning. |
-| User requests an EV charging spot specifically. | System filters only EV-enabled spots, verifies real-time availability, and allows the user to reserve one. | User is an EV owner needing a charge during their stay. |
-| User triggers the 'Check-in' action upon arrival. | System assigns the reserved spot, provides the exact floor/section, and marks the spot as occupied in the system. | User has just reached the parking lot gate. |
-| User requests wayfinding back to their vehicle. | System retrieves the stored check-in location and provides a guided path from the user's current position to the car. | User has finished their activity and is returning to the parking lot. |
-| User views historical occupancy patterns. | System displays a chart of peak hours and typical vacancy by level for the current day of the week. | User is planning their trip for tomorrow to avoid crowds. |
-| User reports a 'stale' spot (physically free but marked occupied). | System acknowledges the report, triggers a re-verification of the spot, and updates the status to 'Free'. | User is physically at the spot and notices it is empty. |
-| User reserves an accessible parking spot. | System verifies the user's digital permit for reduced mobility and grants the reservation if available. | User with limited mobility is planning their arrival on campus. |
-| User receives a notification that their reservation window is expiring. | System warns the user that they have 5 minutes left to arrive or the spot will be released to other drivers. | User is stuck in traffic and will arrive late. |
+- Upon arriving at the parking lot entrance, the user opens the interactive floor map to check current occupancy, allowing the system to fetch real-time data from sensors and check-ins to highlight available spots.
 
----
+- To find the most convenient place to park, the user enters their destination building into the search bar, enabling the system to calculate and sort the shortest walking paths from available spots to the building.
+
+- Thirty minutes before their typical departure time, the user receives a push notification from the system warning them that the lot is expected to be full by their usual arrival time.
+
+- While in class and receiving a time-limit warning, the user pays for a parking extension via the app to avoid penalties, which allows the system to process the payment, update the digital permit, and send a confirmation receipt.
+
+- As an EV owner needing a charge during their stay, the user requests a specific charging spot, prompting the system to filter for EV-enabled spaces, verify real-time availability, and facilitate the reservation.
+
+- Upon reaching the parking lot gate, the user triggers the 'Check-in' action so the system can assign the reserved spot, provide the exact floor and section, and mark the spot as occupied.
+
+- After finishing their activity and returning to the parking lot, the user requests wayfinding back to their vehicle, allowing the system to retrieve the stored check-in location and provide a guided path from their current position.
+
+- To avoid crowds when planning tomorrow's trip, the user views historical occupancy patterns via a chart of peak hours and typical vacancies per level for that specific day of the week.
+
+- While physically at a spot and noticing it is empty, the user reports it as 'stale', which triggers the system to re-verify the spot's status and update it to 'Free' for other users.
+
+- To ensure a smooth arrival on campus, a user with limited mobility reserves an accessible parking spot, which the system grants after verifying the user's digital permit for reduced mobility.
+
+- While stuck in traffic and arriving late, the user receives a notification that their reservation window is expiring, warning them they have five minutes to arrive before the system releases the spot to other drivers.
 
 ## Quality Scenarios
-*(Framework: Scenario Name | Source | Stimulus | Artifact | Response | Response Measure)*
 
-| Scenario Name | Source | Stimulus | Artifact | Response | Response Measure |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Underground Map Availability** | User | User opens the floor map while parked in P2 (no signal). | Local Cache / Map UI | System displays the last cached map and a 'Offline' indicator. | Map loads in < 1s without network. |
-| **Reservation Concurrency** | System | Two users attempt to reserve the same spot at the exact same millisecond. | Booking Database | System grants the spot to one user and notifies the other that the spot was just taken. | Zero overbooking of the same spot. |
-| **Prediction Accuracy** | User | User arrives at the lot at the predicted time. | Occupancy Engine | The actual available spots match the prediction within a 10% margin of error. | Prediction accuracy $\ge$ 90%. |
-| **Onboarding Efficiency** | New User | User attempts to make their first reservation after installing the app. | Reservation Flow | User completes the full reservation process without external help. | Process completed in < 2 minutes. |
-| **Payment Reliability** | User | User submits a payment for parking extension during peak network traffic. | Payment Gateway | System ensures the transaction is processed exactly once (no double charging). | 100% transaction integrity. |
-| **Recovery from Crash** | User | App crashes while the user is in the middle of the reservation flow. | Session State | Upon restart, the system restores the session state and returns the user to the last step. | 0% loss of input data. |
-| **Live Map Responsiveness** | User | User clicks 'Refresh' on the occupancy map. | Network / UI | System updates all spot statuses and re-renders the map. | Map updates in < 2 seconds. |
-| **Geofencing Accuracy** | System | User drives away and leaves the campus perimeter. | Geofencing Service | System automatically marks the spot as free and releases the reservation. | Spot status updates within 30s of exit. |
+- While parked in P2 without a signal, the user opens the floor map, and the system instantly displays the last cached map with an 'Offline' indicator in under one second.
 
+- When two users attempt to reserve the same spot at the exact same millisecond, the booking database ensures zero overbooking by granting the spot to only one user and immediately notifying the other.
 
+- Upon arriving at the lot at the predicted time, the user verifies the available spots, which match the occupancy engine's prediction within a 10% margin of error.
+
+- Immediately after installing the app, a new user attempts to make their first reservation, successfully completing the entire reservation flow independently in under two minutes to ensure efficient onboarding.
+
+- During peak network traffic, the user submits a payment for a parking extension, and the payment gateway ensures the transaction is processed exactly once to prevent double charging.
+
+- If the app crashes while the user is in the middle of a reservation, the system restores the session state upon restart, returning the user to the last step with zero loss of input data.
+
+- To get an instant update on availability, the user clicks 'Refresh' on the occupancy map, and the system updates all spot statuses and re-renders the map in under two seconds.
+
+- As a user drives away and leaves the campus perimeter, the geofencing service automatically marks the spot as free and releases the reservation within 30 seconds of the exit.
 
 
 ## Empathy Maps
