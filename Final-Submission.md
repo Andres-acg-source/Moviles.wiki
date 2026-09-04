@@ -34,3 +34,9 @@
 | **Live Map Responsiveness** | User | User clicks 'Refresh' on the occupancy map. | Network / UI | System updates all spot statuses and re-renders the map. | Map updates in < 2 seconds. |
 | **Geofencing Accuracy** | System | User drives away and leaves the campus perimeter. | Geofencing Service | System automatically marks the spot as free and releases the reservation. | Spot status updates within 30s of exit. |
 
+
+
+
+## Empathy Maps
+
+## Prospective Personas
