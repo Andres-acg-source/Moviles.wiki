@@ -40,5 +40,7 @@
 
 ## Empathy Maps
 ![Empathy map 1](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/ev.jpeg)
+![Empathy map 2](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/WhatsApp%20Image%202026-08-21%20at%2015.04.44.jpeg)
+![Empathy map 3](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/Empathy%20map_2026-08-21_22-43-14.png)
 
 ## Prospective Personas
