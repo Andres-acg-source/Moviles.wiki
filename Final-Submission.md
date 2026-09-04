@@ -117,7 +117,28 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 - Solution (ParkWise): Aggregated reporting of unmet demand by time slot and origin zone, together with effective availability of accessible and charging spots, delivered as a periodic report rather than through the mobile app. It measures the demand that current instrumentation cannot see, which is the part that matters for allocation decisions.
 
-## Functional Scenarios
+# 3. Context Canvas
+![Context Canvas](https://github.com/Andres-acg-source/Moviles/blob/4e57c6546cecc4accbafafb99f474f8f76f572ed/MS4/Context%20Canvas.jpeg)
+
+# 4. Personas
+
+## 4.1 Prospective Personas
+*(Persona 1)*
+![Persona 1](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Personas/Persona.drawio.png)
+
+*(Persona 2)*
+![Persona 2](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Personas/Persona3.drawio.png)
+
+*(Persona 3)*
+![Persona 3](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Personas/Personareduced.drawio.png)
+
+
+## 4.2 Analytics Persona
+![Analitic](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS4/Analytics_Persona.drawio.png)
+
+
+
+# Functional Scenarios
 - While at home and planning their commute an hour before departure, the user selects a predicted free spot and requests a reservation, prompting the system to validate availability, lock the spot temporarily, and issue a digital reservation ticket.
 
 - Upon arriving at the parking lot entrance, the user opens the interactive floor map to check current occupancy, allowing the system to fetch real-time data from sensors and check-ins to highlight available spots.
@@ -178,17 +199,6 @@ The core idea is to remove the uncertainty that turns a five‑minute arrival in
 
 ![Empathy map 4](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Empathy_Maps/Empathy%20map.png)
 
-
-## Prospective Personas
-
-*(Persona 1)*
-![Persona 1](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Personas/Persona.drawio.png)
-
-*(Persona 2)*
-![Persona 2](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Personas/Persona3.drawio.png)
-
-*(Persona 3)*
-![Persona 3](https://github.com/Andres-acg-source/Moviles/blob/6362de2f503c27a1eb904e1a960c08900bcbd466/MS3/Personas/Personareduced.drawio.png)
 
 
 ## Analytics Persona
