@@ -278,5 +278,5 @@ In this way, ParkWise aims to reduce uncertainty, time wasted in lines, and the 
 
 # 10. Ethics Video
 
-
+### [CLICK HERE TO GO TO THE ETHICS VIDEO](https://uniandes-my.sharepoint.com/:v:/g/personal/l_sales_uniandes_edu_co/IQDMlnK7an0dTb0gdDwtFuRzAb6Y8DYTY-yogpWTv7y4328?e=QjwCYQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
