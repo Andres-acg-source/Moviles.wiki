@@ -1,3 +1,3 @@
-Welcome to the Movile App Development Team 35 Wiki!
+Welcome to the App Mobile Development Wiki for Team #35. For each Sprint, you can find the activities assigned to the micro-sprints, the Sprint Final Submission, and the Workload Distribution, which shows how tasks were distributed among team members.
 
 ### [SPRINT 1](https://github.com/Andres-acg-source/Moviles/wiki/SPRINT-1)
