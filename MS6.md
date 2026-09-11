@@ -13,5 +13,7 @@ In this way, ParkWise aims to reduce uncertainty, time wasted in lines, and the 
 
 # UI Prototype
 
+Prototipo version Glassmorphism: https://www.figma.com/make/dpV1tyVCQ7Md98bKE7Vzab/GLASSMORPHISM?t=pEPBaVO1xeUbauQT-1
+
 # Navigational Patterns
 
