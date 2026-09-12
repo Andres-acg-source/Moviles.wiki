@@ -1,5 +1,3 @@
-Welcome to the Movile App Development Team 35 Wiki!
-
 ### [WORKLOAD DISTRIBUTION](https://github.com/Andres-acg-source/Moviles/wiki/Workload-Distribution)
 ### [MICRO- SPRINT 2 (MS2) SUBMISSION ](https://github.com/Andres-acg-source/Moviles/wiki/MS2)
 ### [MICRO- SPRINT 3 (MS3) SUBMISSION ](https://github.com/Andres-acg-source/Moviles/wiki/MS3)
