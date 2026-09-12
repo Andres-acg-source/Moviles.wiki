@@ -187,6 +187,12 @@ The prototype covers seven screens spanning the complete parking journey, from p
 
 This version was produced earlier in the process and discarded: the translucency reduced the contrast of the status colours, which carry the most functionally important information in the interface. It is kept here as evidence of the design iteration described in the colour section.
 
+## Earlier Exploration - 
+
+🔗 **[View the skewmorphism protoype in Figma](https://www.figma.com/make/pYPNbtO1nSKkTzUKRMrmip/MOVILES--copia-?fullscreen=1&t=CtxexmRcim1S4o8Z-1&code-node-id=0-6)**
+
+This version was produced earlier in the process and discarded: the colors and general feeling of the interface weren't approved by the team members and disliked by close testers. It is kept here as evidence of the design iteration described in the colour section.
+
 ## Key design decisions
 
 **Light ground.** Switching from dark navy to `#F4F5F7` improves legibility in daylight, the primary usage environment for a parking app used while walking to a car.
