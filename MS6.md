@@ -187,7 +187,7 @@ The prototype covers seven screens spanning the complete parking journey, from p
 
 This version was produced earlier in the process and discarded: the translucency reduced the contrast of the status colours, which carry the most functionally important information in the interface. It is kept here as evidence of the design iteration described in the colour section.
 
-## Earlier Exploration - 
+## Earlier Exploration - Skewmorphism Version
 
 🔗 **[View the skewmorphism protoype in Figma](https://www.figma.com/make/pYPNbtO1nSKkTzUKRMrmip/MOVILES--copia-?fullscreen=1&t=CtxexmRcim1S4o8Z-1&code-node-id=0-6)**
 
