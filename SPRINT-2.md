@@ -1,1 +1,1 @@
-Sprint 2 Activities
+### [MICRO-SPRINT 6 (MS6)](https://github.com/Andres-acg-source/Moviles/wiki/MS6)
