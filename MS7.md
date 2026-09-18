@@ -1,4 +1,4 @@
-#Value Generation 
+# Value Generation 
 
 To deliver on its core value proposition, ParkWise leverages both Smart Features (predictive analytics, reservation mechanisms, and visual mapping) and Context-Aware System (CAS) Features (connectivity sensing, capacity detection, and location/constraint awareness).
 
