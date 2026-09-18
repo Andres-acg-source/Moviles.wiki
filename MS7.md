@@ -27,3 +27,10 @@ User Constraint Awareness (Smart Filters) | Reduced-mobility status or Electric 
 
 
 # Mockups
+
+
+Nicolas
+<img width="739" height="1600" alt="WhatsApp Image 2026-09-18 at 16 50 49 (1)" src="https://github.com/user-attachments/assets/50b08a36-cd4e-482f-a8a0-e9fe007f45ba" />
+<img width="739" height="1600" alt="WhatsApp Image 2026-09-18 at 16 50 49" src="https://github.com/user-attachments/assets/810decd5-8f5a-4654-a312-7419ba7e7493" />
+
+
