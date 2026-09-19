@@ -37,7 +37,7 @@ User Constraint Awareness (Smart Filters) | Reduced-mobility status or Electric 
 
 | Julian | Julian|
 |---|---|
-| <img width="736" height="1600" alt="WhatsApp Image 2026-09-19 at 02 03 42 (1)" src="https://github.com/user-attachments/assets/064f3b99-bf1b-4374-907a-a425eb05df1d" /> | <img width="736" height="1600" alt="WhatsApp Image 2026-09-19 at 02 03 42" src="https://github.com/user-attachments/assets/c69874c6-5428-48b9-b0e8-27976047b533" />|
+| <img width="300" alt="WhatsApp Image 2026-09-19 at 02 03 42 (1)" src="https://github.com/user-attachments/assets/064f3b99-bf1b-4374-907a-a425eb05df1d" /> | <img width="300" alt="WhatsApp Image 2026-09-19 at 02 03 42" src="https://github.com/user-attachments/assets/c69874c6-5428-48b9-b0e8-27976047b533" />|
 
 
 
