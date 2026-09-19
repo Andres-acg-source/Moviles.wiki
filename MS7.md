@@ -53,4 +53,4 @@ https://github.com/Rodri45/Moviles-Dart.git
 
 | Extra |
 |---|
-| <img width="834" height="1598" alt="image" src="https://github.com/user-attachments/assets/34dbce0a-7223-4b05-a451-d45897c3da08" /> |
+| <img width="300" alt="image" src="https://github.com/user-attachments/assets/34dbce0a-7223-4b05-a451-d45897c3da08" /> |
