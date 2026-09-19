@@ -41,8 +41,8 @@ User Constraint Awareness (Smart Filters) | Reduced-mobility status or Electric 
 
 | Felipe | Felipe |
 |---|---|
-| <img width="736" height="1600" alt="WhatsApp Image 2026-09-19 at 03 30 30" src="https://github.com/user-attachments/assets/efcc7151-d992-4ad3-ac2c-45015332e773" />
-| <img width="589" height="1280" alt="WhatsApp Image 2026-09-19 at 03 29 53" src="https://github.com/user-attachments/assets/5763cb9f-8fee-4b6c-9785-a22c48291a89" /> |
+| <img width="300" height="1600" alt="WhatsApp Image 2026-09-19 at 03 30 30" src="https://github.com/user-attachments/assets/efcc7151-d992-4ad3-ac2c-45015332e773" />
+| <img width="300" height="1280" alt="WhatsApp Image 2026-09-19 at 03 29 53" src="https://github.com/user-attachments/assets/5763cb9f-8fee-4b6c-9785-a22c48291a89" /> |
 
 
 
