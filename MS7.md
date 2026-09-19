@@ -28,9 +28,29 @@ User Constraint Awareness (Smart Filters) | Reduced-mobility status or Electric 
 
 # Mockups
 
-## Nicolas
+## Link Repository iOS
+
+### Nicolas
 
 
 <img width="736" height="1600" alt="WhatsApp Image 2026-09-18 at 18 49 04" src="https://github.com/user-attachments/assets/00b572bf-4714-4b48-91ae-d098df3d5097" />
 <img width="736" height="1600" alt="WhatsApp Image 2026-09-18 at 18 49 12" src="https://github.com/user-attachments/assets/b7452646-3ba1-4d8e-8d25-ff1caa8a0b2f" />
 
+
+## Link Repository Android
+https://github.com/Rodri45/Moviles-Dart.git
+
+### Andrés 
+
+<img width="800" height="1599" alt="image" src="https://github.com/user-attachments/assets/ddc6a558-136f-42b3-9864-ed762420e8b5" />
+<img width="836" height="1598" alt="image" src="https://github.com/user-attachments/assets/515298d7-3466-48dc-aa8b-919b09893bcb" />
+
+### Rodrigo
+
+<img width="834" height="1599" alt="image" src="https://github.com/user-attachments/assets/d45aa170-299f-4e09-8b76-584564be1a5b" />
+<img width="832" height="1599" alt="image" src="https://github.com/user-attachments/assets/fde9c513-0faa-4024-ae7b-f54a5ba7adf1" />
+
+### Fabio
+
+<img width="834" height="1599" alt="image" src="https://github.com/user-attachments/assets/10edad56-d71d-4352-b322-a3267b544c7b" />
+<img width="838" height="1598" alt="image" src="https://github.com/user-attachments/assets/15201cab-6122-4472-92ac-5d663b3c83a3" />
