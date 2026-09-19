@@ -29,15 +29,16 @@ User Constraint Awareness (Smart Filters) | Reduced-mobility status or Electric 
 # Mockups
 
 ## Link Repository iOS
+- 
 
-| Andrés | Andrés |
+| Nicolas | Nicolas|
 |---|---|
 | <img width="300" alt="WhatsApp Image 2026-09-18 at 18 49 04" src="https://github.com/user-attachments/assets/00b572bf-4714-4b48-91ae-d098df3d5097" /> | <img width="300"  alt="WhatsApp Image 2026-09-18 at 18 49 12" src="https://github.com/user-attachments/assets/b7452646-3ba1-4d8e-8d25-ff1caa8a0b2f" /> |
 
 
 
 ## Link Repository Android
-https://github.com/Rodri45/Moviles-Dart.git
+- https://github.com/Rodri45/Moviles-Dart.git
 
 | Andrés | Andrés |
 |---|---|
