@@ -105,48 +105,48 @@ ParkWise is structured around an **Offline-First, Layered Microservices-Oriented
 ```mermaid
 
 flowchart TD
-    subgraph Client["Mobile Client - Flutter App"]
-        UI["Presentation Layer - Views and Widgets"]
-        BLoC["State Management - BLoC / Cubit"]
-        Domain["Domain Layer - Use Cases and Entities"]
-        Repo["Data Layer - Repository Pattern"]
-        LocalStorage[("Local Offline Storage - Hive / Encrypted SharedPrefs")]
+    subgraph Client["Mobile Client - MVVC Pattern"]
+        View["View Layer - UI Screens & Widgets"]
+        ViewModel["ViewModel Layer - Presentation State & Observables"]
+        Controller["Controller Layer - Business Logic & Flow Coordinator"]
+        Model["Model Layer - Entities & Repositories"]
+        LocalStorage[("Local Storage - Hive Cache")]
     end
 
-    subgraph Backend["ParkWise Cloud Infrastructure"]
-        APIGateway["API Gateway - Authentication and Rate Limiting"]
-        ParkingService["Parking and Reservation Microservice"]
-        PredictionService["Occupancy Prediction Engine - Python ML"]
-        AnalyticsService["Analytics and Operations Service"]
-        Database[("Primary Relational DB - PostgreSQL")]
+    subgraph Backend["ParkWise Backend Infrastructure (MVVC)"]
+        APIGateway["API Gateway - Router / Auth Controller"]
+        ParkingController["Parking & Reservation Controller"]
+        PredictionController["Occupancy Prediction Controller"]
+        AnalyticsController["Analytics & Operations Controller"]
+        Database[("Primary DB - PostgreSQL")]
         Cache[("In-Memory Cache - Redis")]
     end
 
     subgraph External["External Integrations"]
-        GateHardware["Campus Gate Sensors / Camera System"]
-        PartnerLots["Partner Parking Lot APIs"]
+        GateHardware["Campus Gate Sensors"]
+        PartnerLots["Partner Parking APIs"]
     end
 
-    %% Client Internal
-    UI --> BLoC
-    BLoC --> Domain
-    Domain --> Repo
-    Repo <--> LocalStorage
+    %% Client MVVC Flow
+    View --> ViewModel
+    ViewModel --> Controller
+    Controller --> Model
+    Model <--> LocalStorage
 
-    %% Client to Backend
-    Repo <--> APIGateway
+    %% Client-Backend Interfacing
+    Controller <--> APIGateway
 
-    %% Backend Internal
-    APIGateway --> ParkingService
-    APIGateway --> AnalyticsService
-    ParkingService <--> Cache
-    ParkingService <--> Database
-    ParkingService <--> PredictionService
-    PredictionService <--> Database
+    %% Backend Controller Routing
+    APIGateway --> ParkingController
+    APIGateway --> AnalyticsController
+    APIGateway --> PredictionController
+    ParkingController <--> Cache
+    ParkingController <--> Database
+    PredictionController <--> Database
 
-    %% External Connections
-    ParkingService <--> GateHardware
-    ParkingService <--> PartnerLots
+    %% External
+    ParkingController <--> GateHardware
+    ParkingController <--> PartnerLots
 ```
 
 ### System Components
