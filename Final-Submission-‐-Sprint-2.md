@@ -51,26 +51,26 @@ ParkWise is structured around an **Offline-First, Layered Microservices-Oriented
 
 ```mermaid
 flowchart TD
-    subgraph Client ["Mobile Client (Flutter App)"]
-        UI ["Presentation Layer (Views & Widgets)"]
-        BLoC ["State Management (BLoC / Cubit)"]
-        Domain ["Domain Layer (Use Cases & Entities)"]
-        Repo ["Data Layer (Repository Pattern)"]
-        LocalStorage [("Local Offline Storage\nHive / Encrypted SharedPrefs")]
+    subgraph Client["Mobile Client - Flutter App"]
+        UI["Presentation Layer - Views and Widgets"]
+        BLoC["State Management - BLoC / Cubit"]
+        Domain["Domain Layer - Use Cases and Entities"]
+        Repo["Data Layer - Repository Pattern"]
+        LocalStorage[("Local Offline Storage - Hive / Encrypted SharedPrefs")]
     end
 
-    subgraph Backend ["ParkWise Cloud Infrastructure"]
-        APIGateway ["API Gateway (Authentication & Rate Limiting)"]
-        ParkingService ["Parking & Reservation Microservice"]
-        PredictionService ["Occupancy Prediction Engine (Python ML)"]
-        AnalyticsService ["Analytics & Operations Service"]
-        Database [("Primary Relational DB\nPostgreSQL")]
-        Cache [("In-Memory Cache\nRedis")]
+    subgraph Backend["ParkWise Cloud Infrastructure"]
+        APIGateway["API Gateway - Authentication and Rate Limiting"]
+        ParkingService["Parking and Reservation Microservice"]
+        PredictionService["Occupancy Prediction Engine - Python ML"]
+        AnalyticsService["Analytics and Operations Service"]
+        Database[("Primary Relational DB - PostgreSQL")]
+        Cache[("In-Memory Cache - Redis")]
     end
 
-    subgraph External ["External Integrations"]
-        GateHardware ["Campus Gate Sensors / Camera System"]
-        PartnerLots ["Partner Parking Lot APIs"]
+    subgraph External["External Integrations"]
+        GateHardware["Campus Gate Sensors / Camera System"]
+        PartnerLots["Partner Parking Lot APIs"]
     end
 
     %% Client Internal
@@ -80,7 +80,7 @@ flowchart TD
     Repo <--> LocalStorage
 
     %% Client to Backend
-    Repo <==> APIGateway
+    Repo <--> APIGateway
 
     %% Backend Internal
     APIGateway --> ParkingService
@@ -93,6 +93,7 @@ flowchart TD
     %% External Connections
     ParkingService <--> GateHardware
     ParkingService <--> PartnerLots
+
 
 ### System Components
 
