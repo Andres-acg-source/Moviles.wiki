@@ -1,47 +1,82 @@
 # Business Questions
 
-## Type 1.
+## Type 1. Technical System Health
 
-- Map Load Performance and Failure Rate: What is the loading time of the interactive floor map and the rate of failed loads, broken down by device model, OS version and parking level (P1, P2, P3)? Data source: app telemetry and error logs. Rationale: The breakdown by level matters because P2 and P3 are underground and have no signal, so a map that depends on the network fails exactly where the driver needs it.
+* **Map Load Performance and Failure Rate:** What is the loading time of the interactive floor map and the rate of failed loads, broken down by device model, OS version and parking level (P1, P2, P3)?
+  * **Data Source:** App telemetry and error logs.
+  * **Rationale:** Underground levels (P2 and P3) have no cell signal, so we measure load times and failure rates to ensure our offline maps load reliably when drivers enter signal dead zones.
 
-- Reservation Flow Latency and Crashes: What is the response time of the reservation confirmation and the crash/ANR rate along the reservation flow, broken down by device model and OS version? Data source: app telemetry and error logs. Rationale: Reservation happens under time pressure at the gate, so a slow or crashing confirmation directly makes the driver lose the spot they were promised.
+* **Reservation Flow Latency and Crashes:** What is the response time of the reservation confirmation and the crash/ANR rate along the reservation flow, broken down by device model and OS version?
+  * **Data Source:** App telemetry and error logs.
+  * **Rationale:** Booking happens under high pressure at the gate, so tracking app speed and crashes ensures drivers don't lose their spot or block traffic due to a frozen screen.
 
-## Type 2.
+---
 
-- Predicted Occupancy by Level: What is the predicted occupancy of each level (P1, P2, P3) in 15-minute time slots for the arrival time the user indicates? Data source: historical check-ins and fulfilled reservations, aggregated by level and slot. Displayed as the main card on the home screen, before the user leaves home. Rationale: Showing forecasted availability on the home screen lets students plan before leaving home, saving them from driving over during peak congestion.
+## Type 2. Direct User Experience
 
-- Walking Time per Spot: What is the walking time from each available spot to the entrance of the user's destination building? Data source: parking floor plan with spot and entrance coordinates, combined with the destination declared by the user. Displayed as a minutes label on each spot card in the search view. Rationale: Displaying walking minutes from a spot to a specific building helps drivers quickly pick a space that fits their class schedule and destination.
+* **Predicted Occupancy by Level:** What is the predicted occupancy of each level (P1, P2, P3) in 15-minute time slots for the arrival time the user indicates?
+  * **Data Source:** Historical check-ins and fulfilled reservations, aggregated by level and slot. Displayed as the main card on the home screen.
+  * **Rationale:** Showing forecasted availability on the home screen lets students plan before leaving home, saving them from driving over during peak congestion.
 
-- Specialized Spot Availability: What proportion of the time is at least one accessible spot and at least one charging spot free, by time slot and by level? Data source: per-spot occupancy state cross-referenced with spot type from the floor plan. Displayed as an availability indicator inside the accessibility and Electric filters, so the user decides whether to come at all. Rationale: Showing live availability for accessible and EV spots gives these drivers confidence before commuting and prevents wasted trips.
+* **Walking Time per Spot:** What is the walking time from each available spot to the entrance of the user's destination building?
+  * **Data Source:** Parking floor plan with spot/entrance coordinates, combined with user destination. Displayed on spot cards in search.
+  * **Rationale:** Displaying walking minutes from a spot to a specific building helps drivers quickly pick a space that fits their class schedule and destination.
 
-- ⁠Personal Reservation Lead Time: How far in advance should this specific user reserve for the reservation to still be valid on arrival, based on their own history of travel times? Data source: personal history of reservations created, fulfilled and expired, cross-referenced with observed travel times. Displayed as a suggested reservation moment on the reservation screen. Rationale: Recommending when to reserve based on a driver's personal travel history prevents expired bookings and keeps spots from being held unnecessarily.
+* **Specialized Spot Availability:** What proportion of the time is at least one accessible spot and at least one charging spot free, by time slot and level?
+  * **Data Source:** Per-spot occupancy state cross-referenced with floor plan spot types. Displayed inside filter indicators.
+  * **Rationale:** Showing live availability for accessible and EV spots gives these drivers confidence before commuting and prevents wasted trips.
 
+* **Personal Reservation Lead Time:** How far in advance should this specific user reserve for the reservation to still be valid on arrival, based on travel history?
+  * **Data Source:** Personal history of created, fulfilled, and expired reservations cross-referenced with transit times.
+  * **Rationale:** Recommending when to reserve based on a driver's personal travel history prevents expired bookings and keeps spots from being held unnecessarily.
 
-## Type 3. 
+---
 
-- Reservation Conversion Gap: Among users who check live availability, what percentage completes a reservation, and at which step of the flow does the rest drop off? Data source: navigation events across the reservation funnel. Supports the decision of whether to reduce steps in the flow or relocate it in the interface. Rationale: Tracking where users drop off in the booking process shows us exactly which steps cause friction so we can simplify the screen design.
+## Type 3. Feature Analysis & Capability Feasibility
 
-- Filter Usage Distribution: How many times per month does an active user apply each filter (Available, VIP, Electric, accessible), and what percentage of users has never used one of them? Data source: filter application events per user. Supports the decision of whether to keep the four filters or consolidate them, since a filter nobody touches occupies screen space and code that must be maintained. Rationale: Knowing how often each filter is used helps us remove untouched buttons, keeping the app clean and reducing unnecessary code maintenance.
+* **Reservation Conversion Gap:** Among users who check live availability, what percentage completes a reservation, and at which step do others drop off?
+  * **Data Source:** Navigation events across the reservation funnel.
+  * **Rationale:** Tracking where users drop off in the booking process shows us exactly which steps cause friction so we can simplify the screen design.
 
-- ⁠Voice Versus Text Search: What proportion of searches is performed by voice rather than text, and which modality has the higher rate of a result being selected? Data source: search events tagged with modality and outcome. Supports the decision of whether voice search should be kept, improved or removed, since engine noise in an underground level makes the assumption that voice performs better a hypothesis to verify rather than to assume. Rationale: Testing voice search against text in noisy parking garages tells us if voice input is actually helpful or just a feature we should drop.
+* **Filter Usage Distribution:** How many times per month does an active user apply each filter (Available, VIP, Electric, Accessible), and what percentage has never used one?
+  * **Data Source:** Filter application events per user.
+  * **Rationale:** Knowing how often each filter is used helps us remove untouched buttons, keeping the app clean and reducing unnecessary code maintenance.
 
-- Prediction Versus Live-Only Usage: What proportion of sessions rely on the occupancy prediction (checked before leaving home) versus only the live map on arrival, and does predicting change whether the user ends up finding a spot? Data source: session events tagged with prediction view and outcome. Supports the decision of whether to invest further in the forecasting feature or simplify it, since a prediction users ignore is model cost that must be maintained without payoff. Rationale: Seeing if drivers actually rely on predictions helps us decide whether to keep investing in forecasting models or focus purely on live maps.
+* **Voice Versus Text Search:** What proportion of searches is performed by voice rather than text, and which modality has a higher selection rate?
+  * **Data Source:** Search events tagged with modality and outcome.
+  * **Rationale:** Testing voice search against text in noisy parking garages tells us if voice input is actually helpful or just a feature we should drop.
 
+* **Prediction Versus Live-Only Usage:** What proportion of sessions rely on occupancy predictions versus only the live map on arrival, and does predicting change spot-finding success?
+  * **Data Source:** Session events tagged with prediction view and outcome.
+  * **Rationale:** Seeing if drivers actually rely on predictions helps us decide whether to keep investing in forecasting models or focus purely on live maps.
 
-## Type 4.
+---
 
-- Unmet Demand by Time Slot and Zone: What is the volume of availability queries in which no campus spot was available, segmented by time slot and by the user's origin zone? Data source: availability queries with no positive result, with timestamp and geographic origin. This is quantified unmet demand that no parking operator in the area currently has. It supports negotiating preferential rates with the verified nearby lots the solution already contemplates, and gives the university numerical evidence to justify additional capacity or alternative transport incentives. The insight is delivered aggregated by zone and slot, never at the individual user level, and sharing it with a third party requires explicit consent in the terms and conditions. Rationale: Tracking when campus parking fills up gives the university hard data to negotiate student discounts with nearby private lots and justify transit options.
+## Type 4. Operational & Business Expansion
 
-- Off-Campus Redirect Value: When campus is full, what share of redirected drivers actually parks in a suggested nearby lot, and what is the resulting volume by lot and time slot? Data source: redirect events cross-referenced with subsequent check-ins at partner lots (where integrated) or user-confirmed arrivals. This quantifies the traffic ParkWise sends to each partner lot, giving a basis to negotiate referral agreements or preferential rates. The figure is delivered aggregated by lot and slot, never at the individual level, and sharing it with a partner requires explicit consent in the terms and conditions. Rationale: Measuring how many drivers park at recommended partner lots when campus is full gives us leverage to negotiate formal referral deals and better rates.
+* **Unmet Demand by Time Slot and Zone:** What is the volume of availability queries in which no campus spot was available, segmented by time slot and origin zone?
+  * **Data Source:** Availability queries with no positive result, timestamp, and geographic origin.
+  * **Rationale:** Tracking when campus parking fills up gives the university hard data to negotiate student discounts with nearby private lots and justify transit options.
 
+* **Off-Campus Redirect Value:** When campus is full, what share of redirected drivers actually parks in a suggested nearby lot, and what is the resulting volume?
+  * **Data Source:** Redirect events cross-referenced with partner lot check-ins or user-confirmed arrivals.
+  * **Rationale:** Measuring how many drivers park at recommended partner lots when campus is full gives us leverage to negotiate formal referral deals and better rates.
 
-## Type *.
+---
 
-- ⁠Reported Versus Verified Occupancy: What is the deviation between the occupancy ParkWise reports and the real occupancy verified at the gates, by level and time slot? Data source: system occupancy state compared against the official gate counts, which we do not yet have. This question is mixed because it is type 1 in that it measures the quality of the data collection mechanism, type 3 in that it decides whether an official source must be integrated or the spots instrumented, and type 2 in that the confidence indicator shown next to every prediction is derived from it. It supports the decision of whether to pursue an agreement with the university for access to the official count, and with what margin of error the prediction is communicated to the user. Rationale: Comparing app data against physical gate counts shows if we need official hardware integration and tells us how accurate our predictions really are.
+## Type *. Mixed Strategic Alignment
 
-- Reservation Policy Optimization: Given predicted occupancy and this segment's historical no-show and overstay rates, what reservation-window length and how many held spots per level maximize fulfilled reservations without turning away drivers who arrive on time? Data source: prediction outputs combined with reservation history (created, fulfilled, expired) by level and segment. This question is mixed: type 4 because it turns behavioral data into a policy decision, type 2 because the recommended reservation window is shown to the user, and type 3 because a poor result may mean redesigning or removing open-ended reservations. It supports setting the reservation rules that balance guaranteed spots against lot utilization. Rationale: Analyzing no-shows and overstays helps us set the perfect hold time, ensuring guaranteed spots without leaving empty spaces behind.
+* **Reported Versus Verified Occupancy:** What is the deviation between the occupancy ParkWise reports and real gate-verified occupancy, by level and time slot?
+  * **Data Source:** System occupancy state compared against official gate counts.
+  * **Rationale:** Comparing app data against physical gate counts shows if we need official hardware integration and tells us how accurate our predictions really are.
 
-# Analytics pipeline
+* **Reservation Policy Optimization:** What reservation-window length and held-spot count per level maximize fulfilled reservations without turning away punctual drivers?
+  * **Data Source:** Prediction outputs combined with reservation history (created, fulfilled, expired).
+  * **Rationale:** Analyzing no-shows and overstays helps us set the perfect hold time, ensuring guaranteed spots without leaving empty spaces behind.
+
+---
+
+# Analytics Pipeline
 
 The ParkWise analytics pipeline transforms raw mobile telemetry, user interaction events, and transactional backend data into actionable operational metrics and machine learning inputs.
 
@@ -96,7 +131,36 @@ flowchart TD
     RedisStats --> AppFeeds
 ```
 
-# Architectural Design
+## Pipeline Stages & Component Rationale
+
+- Data Sources & Local Queuing: Mobile telemetry is recorded locally on the Flutter app using Hive storage. When subterranean network loss occurs in levels P2/P3, events are queued on disk and flushed asynchronously once connectivity is restored.
+
+- Ingestion & Buffering: The API Gateway receives HTTPS payload batches containing client telemetry, while transactional events are piped directly into an asynchronous event queue to decouple logging from core API latency.
+
+- Processing & Anonymization Engine:
+
+  - Stream Processing: Calculates real-time window metrics (e.g., active 15-minute slot conversions and current level occupancy rates).
+
+  - Batch ETL: Runs off-peak scheduled aggregation to compute historical trend lines, travel time lead models, and no-show distributions.
+
+  - Anonymization Layer: Strips user identifiers from spatial queries before persistence to enforce strict privacy compliance.
+
+- Analytics Storage: Historical aggregated data is stored in partitioned PostgreSQL analytics tables, while active counter metrics reside in Redis for rapid query delivery.
+
+- Insight Consumption: Pipeline outputs directly feed the time-series ML prediction model, supply university operations with peak demand evidence, and drive confidence indicators shown to drivers on the home screen.
+
+
+**Pipeline Mapping to Business Question Types**
+
+Business Question Category | Primary Data Ingested | Processing Method | Pipeline Output & Target Artifact
+-- | -- | -- | --
+Type 1 (Technical System Health) | Map load latency, crash/ANR logs, OS/device tags, parking level ID. | Real-time log parsing & exception aggregation. | Telemetry reports highlighting signal dead-zone failure rates (P2/P3) and device-specific rendering bottlenecks.
+Type 2 (Direct User Experience) | Check-ins, spot floorplan coordinates, travel times, filter clicks. | Batch trend aggregation & spatial coordinate calculations. | Predicted occupancy cards, spot-level walking time labels, and personalized reservation lead times.
+Type 3 (Feature & UI Optimization) | Search modality tags (Voice vs. Text), filter application events, funnel steps. | Conversion funnel analysis & usage frequency distributions. | Feature retention metrics used to evaluate UI pruning (e.g., low-use filter removal or voice search deprecation).
+Type 4 (Operational & Business Value) | Unmet demand queries, geographic origin tokens, off-campus redirect conversions. | Differential privacy anonymization & zone-slot clustering. | Aggregated spatial reports for negotiating partner lot referral rates and university transit incentives.
+Type * (Mixed Strategic Alignment) | Verified gate counts vs. app states, historical no-show & overstay durations. | Variance analysis & policy simulation modeling. | Model confidence indicators displayed on user predictions and dynamic 15-minute hold window adjustments.
+
+# Architectural Design (MVVC Architecture)
 
 ## 1. Overall System Architecture
 
