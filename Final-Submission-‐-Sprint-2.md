@@ -94,8 +94,6 @@ flowchart TD
     ParkingService <--> GateHardware
     ParkingService <--> PartnerLots
 
-```
-
 ### System Components
 
 - Mobile Client (Flutter App): Handles presentation, map rendering (inline SVG), local route calculation, and reactive state management. Designed to operate autonomously when disconnected from the network.
@@ -126,6 +124,7 @@ flowchart TD
 Components communicate synchronously via HTTPS/REST during online transactions and failover asynchronously to Local Caching during subterranean network loss.
 
 ### A. Live Occupancy & Offline Fallback Sequence
+
 
 sequenceDiagram
     autonumber
@@ -225,50 +224,50 @@ Member 6 | Reliability & Fault Tolerance: Failure Isolation | Circuit Breaker Pa
 
 **Member 1 — Availability & Offline Resilience**
 
-Architectural Tactic: Offline-First & Graceful Degradation. Guarantees that loss of cellular coverage in deep underground levels (P2/P3) does not crash the application or prevent map rendering.
+- Architectural Tactic: Offline-First & Graceful Degradation. Guarantees that loss of cellular coverage in deep underground levels (P2/P3) does not crash the application or prevent map rendering.
 
-Design Pattern: Repository Pattern. Abstracts remote APIs and local disk storage behind a single interface (IParkingRepository), executing network failovers transparently.
+- Design Pattern: Repository Pattern. Abstracts remote APIs and local disk storage behind a single interface (IParkingRepository), executing network failovers transparently.
 
-Rationale: Decoupling data access from the UI ensures the presentation layer remains completely agnostic to network conditions.
+- Rationale: Decoupling data access from the UI ensures the presentation layer remains completely agnostic to network conditions.
 
 **Member 2 — Maintainability & Reactive State**
 
-Architectural Tactic: Layered Architecture (Clean Architecture). Enforces clear separation between Presentation, Domain, and Data layers to facilitate unit testing and UI iterations.
+- Architectural Tactic: Layered Architecture (Clean Architecture). Enforces clear separation between Presentation, Domain, and Data layers to facilitate unit testing and UI iterations.
 
-Design Pattern: Observer Pattern (via BLoC / Streams). UI components subscribe to state streams emitted by business logic controllers, automatically re-rendering upon data updates.
+- Design Pattern: Observer Pattern (via BLoC / Streams). UI components subscribe to state streams emitted by business logic controllers, automatically re-rendering upon data updates.
 
-Rationale: Eliminates tight coupling between UI widgets and background business logic, keeping components modular and easily testable.
+- Rationale: Eliminates tight coupling between UI widgets and background business logic, keeping components modular and easily testable.
 
 **Member 3 — Performance & Extensible Search**
 
-Architectural Tactic: Modularity & Microservices Isolation. Ensures search filtering and ranking logic run independently of reservation state management.
+- Architectural Tactic: Modularity & Microservices Isolation. Ensures search filtering and ranking logic run independently of reservation state management.
 
-Design Pattern: Strategy Pattern. Encapsulates filtering algorithms (EVFilterStrategy, AccessibilityFilterStrategy, ProximityFilterStrategy) behind a common interface.
+- Design Pattern: Strategy Pattern. Encapsulates filtering algorithms (EVFilterStrategy, AccessibilityFilterStrategy, ProximityFilterStrategy) behind a common interface.
 
-Rationale: Allows new filtering rules or ranking algorithms to be added without modifying existing UI search code or risking regression bugs.
+- Rationale: Allows new filtering rules or ranking algorithms to be added without modifying existing UI search code or risking regression bugs.
 
 **Member 4 — Security & Integration Flexibility**
 
-Architectural Tactic: Interoperability & Security Isolation. Shields internal domain logic from breaking changes in third-party partner lot APIs.
+- Architectural Tactic: Interoperability & Security Isolation. Shields internal domain logic from breaking changes in third-party partner lot APIs.
 
-Design Pattern: Adapter Pattern. Converts heterogeneous payloads from external APIs and gate hardware into standardized internal models (ParkingLot, SpotStatus).
+- Design Pattern: Adapter Pattern. Converts heterogeneous payloads from external APIs and gate hardware into standardized internal models (ParkingLot, SpotStatus).
 
-Rationale: Prevents external schema changes from cascading into the client application codebase.
+- Rationale: Prevents external schema changes from cascading into the client application codebase.
 
 **Member 5 — Scalability & High-Throughput Concurrency**
 
-Architectural Tactic: Scalability & Concurrency Control. Handles high transaction volume during morning arrival spikes without data corruption or double-booking.
+- Architectural Tactic: Scalability & Concurrency Control. Handles high transaction volume during morning arrival spikes without data corruption or double-booking.
 
-Design Pattern: Factory Pattern. Instantiates atomic Redis locking mechanisms and database transaction instances on demand.
+- Design Pattern: Factory Pattern. Instantiates atomic Redis locking mechanisms and database transaction instances on demand.
 
-Rationale: Centralizes resource creation logic to enforce consistent concurrency rules across all booking transactions.
+- Rationale: Centralizes resource creation logic to enforce consistent concurrency rules across all booking transactions.
 
 **Member 6 — Reliability & Fault Tolerance**
 
-Architectural Tactic: Fault Tolerance & Failure Isolation. Prevents network timeouts from hanging the user interface or cascading across backend microservices.
+- Architectural Tactic: Fault Tolerance & Failure Isolation. Prevents network timeouts from hanging the user interface or cascading across backend microservices.
 
-Design Pattern: Circuit Breaker Pattern. Wraps outbound HTTP calls in a stateful monitor that automatically trips upon consecutive network errors, immediately redirecting traffic to local fallback logic.
+- Design Pattern: Circuit Breaker Pattern. Wraps outbound HTTP calls in a stateful monitor that automatically trips upon consecutive network errors, immediately redirecting traffic to local fallback logic.
 
-Rationale: Protects the user experience by failing fast and serving cached content rather than leaving the app unresponsive in bad network environments.
+- Rationale: Protects the user experience by failing fast and serving cached content rather than leaving the app unresponsive in bad network environments.
 
 # list of Implemented Features
