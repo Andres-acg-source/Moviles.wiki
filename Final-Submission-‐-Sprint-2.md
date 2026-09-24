@@ -94,6 +94,7 @@ flowchart TD
     AnalyticsDB --> MLModel
     AnalyticsDB --> OpsDashboard
     RedisStats --> AppFeeds
+```
 
 # Architectural Design
 
@@ -146,7 +147,7 @@ flowchart TD
     %% External Connections
     ParkingService <--> GateHardware
     ParkingService <--> PartnerLots
-
+```
 
 ### System Components
 
@@ -179,7 +180,7 @@ Components communicate synchronously via HTTPS/REST during online transactions a
 
 ### A. Live Occupancy & Offline Fallback Sequence
 
-
+```mermaid
 sequenceDiagram
     autonumber
     actor Driver
@@ -213,6 +214,7 @@ sequenceDiagram
         Repo-->>BLoC: Return Cached Data (IsOffline = true)
         BLoC-->>UI: Render Offline Banner & Cached Map
     end
+```
 
 **Diagram Rationale**
 
@@ -222,6 +224,7 @@ sequenceDiagram
 
 ### B. Spot Reservation Flow Sequence
 
+```mermaid
 sequenceDiagram
     autonumber
     actor Driver
@@ -252,6 +255,7 @@ sequenceDiagram
         Repo-->>BLoC: Reservation Error State
         BLoC-->>UI: Show Alert ("Spot taken, select another")
     end
+```
 
 **Diagram Rationale**
 
