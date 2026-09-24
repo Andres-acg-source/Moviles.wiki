@@ -43,6 +43,58 @@
 
 # Analytics pipeline
 
+The ParkWise analytics pipeline transforms raw mobile telemetry, user interaction events, and transactional backend data into actionable operational metrics and machine learning inputs.
+
+```mermaid
+flowchart TD
+    subgraph Sources["1. Data Sources"]
+        Telemetry["App Telemetry & Error Logs"]
+        AppEvents["UI Navigation & Search Events"]
+        GateSensors["Gate Hardware & Entry Signals"]
+        DBLogs["Reservation & Check-In Logs"]
+    end
+
+    subgraph Ingestion["2. Ingestion & Transport"]
+        APIGW["API Gateway Ingestion Point"]
+        Queue["Event Buffer / Message Stream"]
+    end
+
+    subgraph Processing["3. Processing & Aggregation"]
+        StreamProcessor["Real-Time Event Processor"]
+        BatchETL["Scheduled ETL Aggregation Jobs"]
+        Anonymizer["Privacy & Anonymization Engine"]
+    end
+
+    subgraph Storage["4. Analytics Storage"]
+        AnalyticsDB[("Analytics Warehouse - PostgreSQL")]
+        RedisStats[("In-Memory Real-Time Aggregates - Redis")]
+    end
+
+    subgraph Consumption["5. Insight Consumption"]
+        MLModel["Occupancy Prediction Engine"]
+        OpsDashboard["University Operations Dashboard"]
+        AppFeeds["Client Confidence & Policy Feeds"]
+    end
+
+    Telemetry --> APIGW
+    AppEvents --> APIGW
+    GateSensors --> Queue
+    DBLogs --> Queue
+
+    APIGW --> Queue
+    Queue --> StreamProcessor
+    Queue --> BatchETL
+
+    StreamProcessor --> Anonymizer
+    BatchETL --> Anonymizer
+
+    Anonymizer --> AnalyticsDB
+    StreamProcessor --> RedisStats
+
+    AnalyticsDB --> MLModel
+    AnalyticsDB --> OpsDashboard
+    RedisStats --> AppFeeds
+
 # Architectural Design
 
 ## 1. Overall System Architecture
@@ -50,6 +102,7 @@
 ParkWise is structured around an **Offline-First, Layered Microservices-Oriented Architecture**. The system decouples client-side presentation and offline resilience from backend data processing, machine learning predictions, and external partner integrations.
 
 ```mermaid
+
 flowchart TD
     subgraph Client["Mobile Client - Flutter App"]
         UI["Presentation Layer - Views and Widgets"]
