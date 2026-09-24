@@ -94,4 +94,32 @@ flowchart TD
     ParkingService <--> GateHardware
     ParkingService <--> PartnerLots
 
+```
+
+## System Components
+
+- Mobile Client (Flutter App): Handles presentation, map rendering (inline SVG), local route calculation, and reactive state management. Designed to operate autonomously when disconnected from the network.
+
+- Local Offline Storage (Hive): Lightweight key-value database storing cached level maps, user preferences, offline reservation tokens, and historical check-in data on the device.
+
+- API Gateway: Entry point for client requests, enforcing JWT authentication, rate limiting, and request routing to backend microservices.
+
+- Parking & Reservation Microservice: Core business logic service handling real-time spot availability, active 15-minute reservations, and campus gate synchronization.
+
+- Occupancy Prediction Engine: Dedicated Python-based service running time-series models to forecast floor-level fullness based on historical data, weather, and university schedules.
+
+- In-Memory Cache (Redis): High-speed cache storing real-time spot counts and atomic reservation locks (SETNX) to prevent double-booking during peak windows.
+
+- Primary Relational DB (PostgreSQL): Persistent storage for user accounts, historical occupancy logs, reservation audits, and partner lot configurations.
+
+- External Integration Gateway: Translates API calls to verified third-party off-campus parking systems and receives hardware signals from campus entrance/exit gates.
+
+## Diagram Rationale
+
+- Decoupling Client and Server via Repositories: The client interacts exclusively with the Data Repository layer, which dynamically decides whether to serve data from local disk or cloud APIs, isolating network instability from the UI.
+
+- Microservice Isolation for ML: Isolating the Prediction Engine from the Reservation Service prevents heavy machine learning computations from blocking latency-sensitive spot bookings.
+
+- In-Memory Caching for Peak Traffic: Redis is placed in front of PostgreSQL to handle high-frequency reads during peak arrival windows (7:30 AM – 9:00 AM), maintaining sub-50ms response times for spot availability
+
 # list of Implemented Features
