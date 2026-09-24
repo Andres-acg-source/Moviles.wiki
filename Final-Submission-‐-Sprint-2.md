@@ -40,3 +40,58 @@
 - ⁠Reported Versus Verified Occupancy: What is the deviation between the occupancy ParkWise reports and the real occupancy verified at the gates, by level and time slot? Data source: system occupancy state compared against the official gate counts, which we do not yet have. This question is mixed because it is type 1 in that it measures the quality of the data collection mechanism, type 3 in that it decides whether an official source must be integrated or the spots instrumented, and type 2 in that the confidence indicator shown next to every prediction is derived from it. It supports the decision of whether to pursue an agreement with the university for access to the official count, and with what margin of error the prediction is communicated to the user. Rationale: Comparing app data against physical gate counts shows if we need official hardware integration and tells us how accurate our predictions really are.
 
 - Reservation Policy Optimization: Given predicted occupancy and this segment's historical no-show and overstay rates, what reservation-window length and how many held spots per level maximize fulfilled reservations without turning away drivers who arrive on time? Data source: prediction outputs combined with reservation history (created, fulfilled, expired) by level and segment. This question is mixed: type 4 because it turns behavioral data into a policy decision, type 2 because the recommended reservation window is shown to the user, and type 3 because a poor result may mean redesigning or removing open-ended reservations. It supports setting the reservation rules that balance guaranteed spots against lot utilization. Rationale: Analyzing no-shows and overstays helps us set the perfect hold time, ensuring guaranteed spots without leaving empty spaces behind.
+
+# Analytics pipeline
+
+# Architectural Design
+
+## 1. Overall System Architecture
+
+ParkWise is structured around an **Offline-First, Layered Microservices-Oriented Architecture**. The system decouples client-side presentation and offline resilience from backend data processing, machine learning predictions, and external partner integrations.
+
+```mermaid
+flowchart TD
+    subgraph Client ["Mobile Client (Flutter App)"]
+        UI ["Presentation Layer (Views & Widgets)"]
+        BLoC ["State Management (BLoC / Cubit)"]
+        Domain ["Domain Layer (Use Cases & Entities)"]
+        Repo ["Data Layer (Repository Pattern)"]
+        LocalStorage [("Local Offline Storage\nHive / Encrypted SharedPrefs")]
+    end
+
+    subgraph Backend ["ParkWise Cloud Infrastructure"]
+        APIGateway ["API Gateway (Authentication & Rate Limiting)"]
+        ParkingService ["Parking & Reservation Microservice"]
+        PredictionService ["Occupancy Prediction Engine (Python ML)"]
+        AnalyticsService ["Analytics & Operations Service"]
+        Database [("Primary Relational DB\nPostgreSQL")]
+        Cache [("In-Memory Cache\nRedis")]
+    end
+
+    subgraph External ["External Integrations"]
+        GateHardware ["Campus Gate Sensors / Camera System"]
+        PartnerLots ["Partner Parking Lot APIs"]
+    end
+
+    %% Client Internal
+    UI --> BLoC
+    BLoC --> Domain
+    Domain --> Repo
+    Repo <--> LocalStorage
+
+    %% Client to Backend
+    Repo <==> APIGateway
+
+    %% Backend Internal
+    APIGateway --> ParkingService
+    APIGateway --> AnalyticsService
+    ParkingService <--> Cache
+    ParkingService <--> Database
+    ParkingService <--> PredictionService
+    PredictionService <--> Database
+
+    %% External Connections
+    ParkingService <--> GateHardware
+    ParkingService <--> PartnerLots
+
+# list of Implemented Features
