@@ -393,7 +393,7 @@ Team Implementation Matrix
 
 - Rationale: Wraps outbound HTTP calls in a stateful monitor that trips after a 1.5-second timeout during subterranean signal drops, instantly serving cached local models to keep the app responsive instead of hanging the UI
 
-# list of Implemented Features
+# List of Implemented Features
 
 ParkWise Platform 
 Smart Features | Context-Aware (CAS) | Architecture & Infrastructure 
