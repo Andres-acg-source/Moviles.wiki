@@ -1,78 +1,50 @@
 # Business Questions
 
-## Type 1. Technical System Health
+The following six Business Questions (BQs) have been selected and implemented in this sprint. Each team member is individually responsible for the implementation of one BQ:
 
-* **Map Load Performance and Failure Rate:** What is the loading time of the interactive floor map and the rate of failed loads, broken down by device model, OS version and parking level (P1, P2, P3)?
-  * **Data Source:** App telemetry and error logs.
-  * **Rationale:** Underground levels (P2 and P3) have no cell signal, so we measure load times and failure rates to ensure our offline maps load reliably when drivers enter signal dead zones.
+### Implemented Business Questions & Ownership
 
-* **Reservation Flow Latency and Crashes:** What is the response time of the reservation confirmation and the crash/ANR rate along the reservation flow, broken down by device model and OS version?
-  * **Data Source:** App telemetry and error logs.
-  * **Rationale:** Booking happens under high pressure at the gate, so tracking app speed and crashes ensures drivers don't lose their spot or block traffic due to a frozen screen.
+#### 1. Map Load Performance and Failure Rate
+* **Implemented By:** Member 1
+* **Type:** Type 1. Technical System Health
+* **Question:** What is the loading time of the interactive floor map and the rate of failed loads, broken down by device model, OS version and parking level (P1, P2, P3)?
+* **Data Source:** App telemetry and error logs.
+* **Rationale:** Underground levels (P2 and P3) have no cell signal, so we measure load times and failure rates to ensure our offline maps load reliably when drivers enter signal dead zones.
 
----
+#### 2. Walking Time per Spot
+* **Implemented By:** Member 2
+* **Type:** Type 2. Direct User Experience
+* **Question:** What is the walking time from each available spot to the entrance of the user's destination building?
+* **Data Source:** Parking floor plan with spot/entrance coordinates, combined with user destination. Displayed on spot cards in search.
+* **Rationale:** Displaying walking minutes from a spot to a specific building helps drivers quickly pick a space that fits their class schedule and destination.
 
-## Type 2. Direct User Experience
+#### 3. Filter Usage Distribution
+* **Implemented By:** Member 3
+* **Type:** Type 3. Feature Analysis & Capability Feasibility
+* **Question:** How many times per month does an active user apply each filter (Available, VIP, Electric, Accessible), and what percentage has never used one?
+* **Data Source:** Filter application events per user.
+* **Rationale:** Knowing how often each filter is used helps us remove untouched buttons, keeping the app clean and reducing unnecessary code maintenance.
 
-* **Predicted Occupancy by Level:** What is the predicted occupancy of each level (P1, P2, P3) in 15-minute time slots for the arrival time the user indicates?
-  * **Data Source:** Historical check-ins and fulfilled reservations, aggregated by level and slot. Displayed as the main card on the home screen.
-  * **Rationale:** Showing forecasted availability on the home screen lets students plan before leaving home, saving them from driving over during peak congestion.
+#### 4. Off-Campus Redirect Value
+* **Implemented By:** Member 4
+* **Type:** Type 4. Operational & Business Expansion
+* **Question:** When campus is full, what share of redirected drivers actually parks in a suggested nearby lot, and what is the resulting volume?
+* **Data Source:** Redirect events cross-referenced with partner lot check-ins or user-confirmed arrivals.
+* **Rationale:** Measuring how many drivers park at recommended partner lots when campus is full gives us leverage to negotiate formal referral deals and better rates.
 
-* **Walking Time per Spot:** What is the walking time from each available spot to the entrance of the user's destination building?
-  * **Data Source:** Parking floor plan with spot/entrance coordinates, combined with user destination. Displayed on spot cards in search.
-  * **Rationale:** Displaying walking minutes from a spot to a specific building helps drivers quickly pick a space that fits their class schedule and destination.
+#### 5. Reported Versus Verified Occupancy
+* **Implemented By:** Member 5
+* **Type:** Type *. Mixed Strategic Alignment
+* **Question:** What is the deviation between the occupancy ParkWise reports and real gate-verified occupancy, by level and time slot?
+* **Data Source:** System occupancy state compared against official gate counts.
+* **Rationale:** Comparing app data against physical gate counts shows if we need official hardware integration and tells us how accurate our predictions really are.
 
-* **Specialized Spot Availability:** What proportion of the time is at least one accessible spot and at least one charging spot free, by time slot and level?
-  * **Data Source:** Per-spot occupancy state cross-referenced with floor plan spot types. Displayed inside filter indicators.
-  * **Rationale:** Showing live availability for accessible and EV spots gives these drivers confidence before commuting and prevents wasted trips.
-
-* **Personal Reservation Lead Time:** How far in advance should this specific user reserve for the reservation to still be valid on arrival, based on travel history?
-  * **Data Source:** Personal history of created, fulfilled, and expired reservations cross-referenced with transit times.
-  * **Rationale:** Recommending when to reserve based on a driver's personal travel history prevents expired bookings and keeps spots from being held unnecessarily.
-
----
-
-## Type 3. Feature Analysis & Capability Feasibility
-
-* **Reservation Conversion Gap:** Among users who check live availability, what percentage completes a reservation, and at which step do others drop off?
-  * **Data Source:** Navigation events across the reservation funnel.
-  * **Rationale:** Tracking where users drop off in the booking process shows us exactly which steps cause friction so we can simplify the screen design.
-
-* **Filter Usage Distribution:** How many times per month does an active user apply each filter (Available, VIP, Electric, Accessible), and what percentage has never used one?
-  * **Data Source:** Filter application events per user.
-  * **Rationale:** Knowing how often each filter is used helps us remove untouched buttons, keeping the app clean and reducing unnecessary code maintenance.
-
-* **Voice Versus Text Search:** What proportion of searches is performed by voice rather than text, and which modality has a higher selection rate?
-  * **Data Source:** Search events tagged with modality and outcome.
-  * **Rationale:** Testing voice search against text in noisy parking garages tells us if voice input is actually helpful or just a feature we should drop.
-
-* **Prediction Versus Live-Only Usage:** What proportion of sessions rely on occupancy predictions versus only the live map on arrival, and does predicting change spot-finding success?
-  * **Data Source:** Session events tagged with prediction view and outcome.
-  * **Rationale:** Seeing if drivers actually rely on predictions helps us decide whether to keep investing in forecasting models or focus purely on live maps.
-
----
-
-## Type 4. Operational & Business Expansion
-
-* **Unmet Demand by Time Slot and Zone:** What is the volume of availability queries in which no campus spot was available, segmented by time slot and origin zone?
-  * **Data Source:** Availability queries with no positive result, timestamp, and geographic origin.
-  * **Rationale:** Tracking when campus parking fills up gives the university hard data to negotiate student discounts with nearby private lots and justify transit options.
-
-* **Off-Campus Redirect Value:** When campus is full, what share of redirected drivers actually parks in a suggested nearby lot, and what is the resulting volume?
-  * **Data Source:** Redirect events cross-referenced with partner lot check-ins or user-confirmed arrivals.
-  * **Rationale:** Measuring how many drivers park at recommended partner lots when campus is full gives us leverage to negotiate formal referral deals and better rates.
-
----
-
-## Type *. Mixed Strategic Alignment
-
-* **Reported Versus Verified Occupancy:** What is the deviation between the occupancy ParkWise reports and real gate-verified occupancy, by level and time slot?
-  * **Data Source:** System occupancy state compared against official gate counts.
-  * **Rationale:** Comparing app data against physical gate counts shows if we need official hardware integration and tells us how accurate our predictions really are.
-
-* **Reservation Policy Optimization:** What reservation-window length and held-spot count per level maximize fulfilled reservations without turning away punctual drivers?
-  * **Data Source:** Prediction outputs combined with reservation history (created, fulfilled, expired).
-  * **Rationale:** Analyzing no-shows and overstays helps us set the perfect hold time, ensuring guaranteed spots without leaving empty spaces behind.
+#### 6. Personal Reservation Lead Time
+* **Implemented By:** Member 6
+* **Type:** Type 2. Direct User Experience
+* **Question:** How far in advance should this specific user reserve for the reservation to still be valid on arrival, based on travel history?
+* **Data Source:** Personal history of created, fulfilled, and expired reservations cross-referenced with transit times.
+* **Rationale:** Recommending when to reserve based on a driver's personal travel history prevents expired bookings and keeps spots from being held unnecessarily.
 
 ---
 
@@ -164,7 +136,7 @@ Type * (Mixed Strategic Alignment) | Verified gate counts vs. app states, histor
 
 ## 1. Overall System Architecture
 
-ParkWise is structured around an **Offline-First, Layered Microservices-Oriented Architecture**. The system decouples client-side presentation and offline resilience from backend data processing, machine learning predictions, and external partner integrations.
+The ParkWise application is structured around a Full-Stack MVVC (Model-View-ViewModel-Controller) Architecture. The Flutter client decouples UI layout (View) from display state (ViewModel), application navigation and logic coordination (Controller), and business entities (Model), interfacing cleanly with backend Controllers and Microservices via REST endpoints.
 
 ```mermaid
 
@@ -174,33 +146,33 @@ flowchart TD
         ViewModel["ViewModel Layer - Presentation State & Observables"]
         Controller["Controller Layer - Business Logic & Flow Coordinator"]
         Model["Model Layer - Entities & Repositories"]
-        LocalStorage[("Local Storage - Hive Cache")]
+        LocalStorage[("Local Offline Storage - Hive / Encrypted SharedPrefs")]
     end
 
-    subgraph Backend["ParkWise Backend Infrastructure (MVVC)"]
+    subgraph Backend["ParkWise Cloud Infrastructure (MVVC)"]
         APIGateway["API Gateway - Router / Auth Controller"]
         ParkingController["Parking & Reservation Controller"]
         PredictionController["Occupancy Prediction Controller"]
         AnalyticsController["Analytics & Operations Controller"]
-        Database[("Primary DB - PostgreSQL")]
+        Database[("Primary Relational DB - PostgreSQL")]
         Cache[("In-Memory Cache - Redis")]
     end
 
     subgraph External["External Integrations"]
-        GateHardware["Campus Gate Sensors"]
-        PartnerLots["Partner Parking APIs"]
+        GateHardware["Campus Gate Sensors / Camera System"]
+        PartnerLots["Partner Parking Lot APIs"]
     end
 
-    %% Client MVVC Flow
+    %% Client MVVC Interactions
     View --> ViewModel
     ViewModel --> Controller
     Controller --> Model
     Model <--> LocalStorage
 
-    %% Client-Backend Interfacing
+    %% Client Controller to Backend Routing
     Controller <--> APIGateway
 
-    %% Backend Controller Routing
+    %% Backend Routing to Microservice Controllers
     APIGateway --> ParkingController
     APIGateway --> AnalyticsController
     APIGateway --> PredictionController
@@ -208,11 +180,32 @@ flowchart TD
     ParkingController <--> Database
     PredictionController <--> Database
 
-    %% External
+    %% External Connections
     ParkingController <--> GateHardware
     ParkingController <--> PartnerLots
 ```
 
+### Component Layer Responsibilities
+
+- View (Client UI): Declarative, stateless, and reactive Flutter widgets (e.g., LevelMapPage, ReservationSheet). Listens directly to streams/observables exposed by the ViewModel and forwards user gestures to the Controller.
+
+- ViewModel (Presentation State): Prepares data formatted specifically for visual consumption (e.g., formatted timer strings, spot color matrix codes, toggle flags). Exposes observable UI state variables without making HTTP/API calls directly.
+
+- Controller (Workflow Coordinator): Executes client-side application logic, manages navigation flows, triggers asynchronous requests through the Model layer, and updates ViewModel state instances upon receiving domain responses.
+
+- Model (Domain Data & Repositories): Contains business entities (Spot, Reservation, LevelMap), manages local database caching (Hive storage), and executes HTTP API calls via the Data Repository pattern.
+
+- Backend Controllers (API Gateway & Microservices): Server endpoints structured as MVC/MVVC Controllers that process structured JSON payloads from client controllers, enforce security/JWT checks, execute Redis locks, and coordinate database persistence.
+
+### Architecture Rationale
+
+- Decoupled View and State (MVVC): Flutter Views bind directly to reactive streams exposed by ViewModels. Views contain no business or navigation logic, enabling independent UI re-rendering and automated testing.
+
+- Offline Resilient Model Layer: Controllers interact exclusively with the Model repository layer, which dynamically selects whether to serve data from local Hive storage or backend REST APIs without breaking active UI state streams.
+
+- Isolated Backend Microservice Controllers: Latency-sensitive parking booking operations handled by ParkingController are isolated from resource-heavy prediction models running in PredictionController.
+
+> No estoy seguro de lo que viene a continuación
 ### System Components
 
 - Mobile Client (Flutter App): Handles presentation, map rendering (inline SVG), local route calculation, and reactive state management. Designed to operate autonomously when disconnected from the network.
@@ -231,13 +224,7 @@ flowchart TD
 
 - External Integration Gateway: Translates API calls to verified third-party off-campus parking systems and receives hardware signals from campus entrance/exit gates.
 
-### Diagram Rationale
-
-- Decoupling Client and Server via Repositories: The client interacts exclusively with the Data Repository layer, which dynamically decides whether to serve data from local disk or cloud APIs, isolating network instability from the UI.
-
-- Microservice Isolation for ML: Isolating the Prediction Engine from the Reservation Service prevents heavy machine learning computations from blocking latency-sensitive spot bookings.
-
-- In-Memory Caching for Peak Traffic: Redis is placed in front of PostgreSQL to handle high-frequency reads during peak arrival windows (7:30 AM – 9:00 AM), maintaining sub-50ms response times for spot availability
+> Hasta Aquí
 
 ## 2. Component Interaction & Communication
 Components communicate synchronously via HTTPS/REST during online transactions and failover asynchronously to Local Caching during subterranean network loss.
@@ -248,43 +235,43 @@ Components communicate synchronously via HTTPS/REST during online transactions a
 sequenceDiagram
     autonumber
     actor Driver
-    participant UI as Flutter View
-    participant BLoC as State Manager
-    participant Repo as Data Repository
-    participant Local as Local Storage (Hive)
-    participant API as API Gateway / Backend
+    participant View as View (Map Widget)
+    participant VM as ViewModel (Map State)
+    participant C as Controller (Map Controller)
+    participant M as Model (Repo / Hive)
+    participant API as Backend Controller
 
-    Driver->>UI: Opens Level Map (e.g., Level P2)
-    UI->>BLoC: FetchLevelMap(levelId="P2")
-    BLoC->>Repo: getLevelData("P2")
+    Driver->>View: Taps "Level P2"
+    View->>VM: Notify user selected level P2
+    VM->>C: Execute LoadLevelData("P2")
     
     alt Device is Online
-        Repo->>API: GET /api/v1/levels/P2/occupancy
-        alt Network Request Successful
-            API-->>Repo: 200 OK (Live Spot Status JSON)
-            Repo->>Local: Cache latest map & spot state
-            Repo-->>BLoC: Return Live Data
-            BLoC-->>UI: Render Map (Green/Red Spots)
+        C->>API: GET /api/v1/levels/P2/occupancy
+        alt Network Request Successful (200 OK)
+            API-->>C: Return Spot Data JSON
+            C->>M: Save latest map to Hive storage
+            C->>VM: Update ViewModel with live spot states
+            VM-->>View: Emit updated color matrix (Red/Green)
         else Network Timeout / Underground Signal Loss
-            API--xRepo: Connection Failed / Timeout
-            Repo->>Local: Fetch Cached Level P2 Data
-            Local-->>Repo: Return Stale Cache + Timestamp
-            Repo-->>BLoC: Return Cached Data (IsOffline = true)
-            BLoC-->>UI: Render Offline Banner & Cached Map
+            API--xC: Connection Failed / Timeout
+            C->>M: Fetch cached P2 level data
+            M-->>C: Return cached local map + Timestamp
+            C->>VM: Set state to Offline + Cached Data
+            VM-->>View: Render offline banner & cached map
         end
     else Device is Offline
-        Repo->>Local: Fetch Cached Level P2 Data
-        Local-->>Repo: Return Stale Cache + Timestamp
-        Repo-->>BLoC: Return Cached Data (IsOffline = true)
-        BLoC-->>UI: Render Offline Banner & Cached Map
+        C->>M: Fetch cached P2 level data
+        M-->>C: Return cached local map + Timestamp
+        C->>VM: Set state to Offline + Cached Data
+        VM-->>View: Render offline banner & cached map
     end
 ```
 
 **Diagram Rationale**
 
-- Circuit-Breaking Timeout: The repository executes a strict 1.5-second timeout on network requests. If unfulfilled in underground levels (P2/P3), it immediately falls back to local storage rather than freezing the screen.
+- Circuit-Breaking Timeout: The Client Controller enforces a strict 1.5-second timeout on HTTP calls. If subterranean signal drops in levels P2/P3, it fails fast and requests local models from Hive.
 
-- Transparent Cache Refresh: Every successful online request silently overwrites local Hive storage, keeping offline fallback data up to date without requiring manual sync triggers from the user.
+- Automated ViewModel Update: The View automatically updates its visual elements as soon as the ViewModel receives new state from the Controller, preserving a smooth 60fps UI experience.
 
 ### B. Spot Reservation Flow Sequence
 
@@ -292,104 +279,172 @@ sequenceDiagram
 sequenceDiagram
     autonumber
     actor Driver
-    participant UI as Map / Reserve View
-    participant BLoC as Reservation BLoC
-    participant Repo as Reservation Repository
-    participant API as Backend Service
+    participant View as View (Reserve Sheet)
+    participant VM as ViewModel (Reservation State)
+    participant C as Controller (Reservation Controller)
+    participant M as Model (Reservation Repo)
+    participant API as Backend Parking Controller
     participant Redis as Redis Cache
     participant DB as PostgreSQL DB
 
-    Driver->>UI: Selects Spot "A-42" & Taps "Reserve"
-    UI->>BLoC: SubmitReservation(spotId="A-42")
-    BLoC->>Repo: createReservation("A-42")
-    Repo->>API: POST /api/v1/reservations {spotId: "A-42"}
+    Driver->>View: Selects Spot "A-42" & Taps "Reserve"
+    View->>VM: Notify user requested spot "A-42"
+    VM->>C: Execute RequestReservation("A-42")
+    C->>M: Prepare reservation payload
+    M->>API: POST /api/v1/reservations {spotId: "A-42"}
     
     API->>Redis: SETNX lock:spot:A-42 (15-min TTL)
     alt Lock Acquired (Spot Free)
         Redis-->>API: Lock Success
         API->>DB: Persist Reservation Record
         DB-->>API: Transaction Committed
-        API-->>Repo: 201 Created (Reservation Token + Expiry)
-        Repo->>Repo: Start Local Countdown Timer
-        Repo-->>BLoC: Reservation Confirmed State
-        BLoC-->>UI: Display Active Reservation Screen & Timer
+        API-->>M: 201 Created (Token + Expiration Timestamp)
+        M-->>C: Return Domain Reservation Entity
+        C->>C: Start Local Countdown Timer
+        C->>VM: Set State: Confirmed (Active Expiry Time)
+        VM-->>View: Render Active Countdown Ring
     else Lock Failed (Spot Already Taken)
         Redis-->>API: Lock Denied
-        API-->>Repo: 409 Conflict ("Spot Occupied")
-        Repo-->>BLoC: Reservation Error State
-        BLoC-->>UI: Show Alert ("Spot taken, select another")
+        API-->>M: 409 Conflict ("Spot Occupied")
+        M-->>C: Return Error Entity
+        C->>VM: Set State: Error ("Spot Taken")
+        VM-->>View: Display Alert ("Spot taken, select another")
     end
 ```
 
 **Diagram Rationale**
 
-- Atomic Locking with Redis (SETNX): Prevents race conditions when multiple drivers attempt to reserve the same spot simultaneously. The lock automatically expires after 15 minutes if unfulfilled.
+- Atomic Redis Locks (SETNX): Executed inside the backend ParkingController to prevent race conditions during high-volume booking bursts.
 
-- Server-Driven Time Expiration: The backend returns an absolute expiration timestamp (expires_at), which the client uses to drive its local countdown display. This avoids time drift caused by unsynchronized device clocks.
+- Timer Coordination: The Client Controller manages the ticking countdown logic based on the backend expiration timestamp, exposing formatted time strings to the ViewModel for pure UI presentation.
 
 
 ## 3. Design Patterns and Architectural Tactics
 
-To maintain responsiveness, availability, and modularity across the system, each member of the development team is responsible for implementing one architectural tactic and one software design pattern.
+To ensure fault tolerance, maintainability, and concurrency across the system, each team member is assigned specific responsibilities mapped across the MVVC layers:
 
 Team Implementation Matrix
-Team Member | Architectural Tactic | Software Design Pattern | Implementation Responsibility & Target Module
--- | -- | -- | --
-Member 1 | Availability: Offline-First & Graceful Degradation | Repository Pattern | Manages local storage (Hive), subterranean caching for levels P2/P3, and network failure fallback logic in the Flutter Data Layer.
-Member 2 | Maintainability: Layered Architecture (Clean Architecture) | Observer Pattern | Manages reactive state binding via BLoC/Cubit streams, updating map grids and countdown timers in real time without UI coupling.
-Member 3 | Performance & Modularity: Extensible Filtering | Strategy Pattern | Implements the Smart Search engine (Available, VIP, EV, Accessible) and dynamic off-campus redirect ranking rules.
-Member 4 | Security & Interoperability: Access Control & External API Translation | Adapter Pattern | Converts third-party partner lot APIs and campus gate sensor protocols into standardized domain models, managing JWT auth checks.
-Member 5 | Scalability & Concurrency: Concurrency Control & High Throughput | Factory Pattern | Manages Redis cache connections, atomic reservation lock creation (SETNX), and database connection pooling to prevent double-booking.
-Member 6 | Reliability & Fault Tolerance: Failure Isolation | Circuit Breaker Pattern | Implements network timeout triggers, subterranean fallback routing, and error logging across API client calls.
-
-### Detailed Implementation Responsibilities
+| Team Member | Architectural Tactic & Quality Attribute | Design Pattern | MVVC Layer | Architectural Rationale ("Why Decisions Were Made") |
+| :--- | :--- | :--- | :--- | :--- |
+| **Member 1** | **Availability:** Offline-First Caching | **Repository** | Model Layer | **Why:** Subterranean levels (P2/P3) lack cellular service. The Repository pattern abstracts local Hive caching from remote REST APIs, ensuring continuous map availability without throwing network exceptions. |
+| **Member 2** | **Maintainability:** UI Separation | **Observer** | ViewModel Layer | **Why:** Mixing business/formatting logic in Flutter widgets causes high maintenance friction. The Observer pattern allows Views to reactively stream state updates without tightly coupling UI components to backend schemas. |
+| **Member 3** | **Modularity & Performance:** Dynamic Filtering | **Strategy** | Controller Layer | **Why:** Parking search constraints (*EV, Accessible, Proximity*) change dynamically. The Strategy pattern isolates search algorithms into interchangeable modules, preventing giant conditional blocks in search controllers. |
+| **Member 4** | **Interoperability:** Data Normalization | **Adapter** | Model / API Layer | **Why:** External gate sensors and partner lot APIs return disparate JSON structures. The Adapter pattern translates third-party schemas into clean internal domain models, protecting client code from external API drift. |
+| **Member 5** | **Scalability & Concurrency:** Atomic Locking | **Factory** | Backend Controller | **Why:** High arrival bursts (7:30–9:00 AM) cause race conditions for popular spots. The Factory pattern safely instantiates Redis connection pools to execute atomic `SETNX` spot locks and prevent double-booking. |
+| **Member 6** | **Reliability:** Failure Isolation | **Circuit Breaker** | Network Client | **Why:** Hanging HTTP connections during signal loss freeze the mobile app. The Circuit Breaker trips after 1.5s of network latency, immediately serving cached local models to keep the app responsive. |
 
 **Member 1 — Availability & Offline Resilience**
 
-- Architectural Tactic: Offline-First & Graceful Degradation. Guarantees that loss of cellular coverage in deep underground levels (P2/P3) does not crash the application or prevent map rendering.
+- MVVC Layer: Model Layer (IParkingRepository & Hive Local Storage)
 
-- Design Pattern: Repository Pattern. Abstracts remote APIs and local disk storage behind a single interface (IParkingRepository), executing network failovers transparently.
+- Architectural Tactic: Availability (Offline-First & Graceful Degradation)
 
-- Rationale: Decoupling data access from the UI ensures the presentation layer remains completely agnostic to network conditions.
+- Design Pattern: Repository Pattern
+
+- Rationale: Decoupling data retrieval from presentation ensures that cellular signal blackouts in underground levels P2 and P3 automatically trigger local Hive fallback without throwing unhandled UI exceptions or interrupting the View.
 
 **Member 2 — Maintainability & Reactive State**
 
-- Architectural Tactic: Layered Architecture (Clean Architecture). Enforces clear separation between Presentation, Domain, and Data layers to facilitate unit testing and UI iterations.
+- MVVC Layer: ViewModel Layer (Presentation State Streams)
 
-- Design Pattern: Observer Pattern (via BLoC / Streams). UI components subscribe to state streams emitted by business logic controllers, automatically re-rendering upon data updates.
+- Architectural Tactic: Maintainability (Layered Architecture & UI Decoupling)
 
-- Rationale: Eliminates tight coupling between UI widgets and background business logic, keeping components modular and easily testable.
+- Design Pattern: Observer Pattern (via BLoC / Reactive Streams)
+
+- Rationale: Isolates raw parking data transformations into observable ViewModel state streams, allowing Flutter View widgets to re-render reactively without embedding business logic or API dependencies inside UI components.
 
 **Member 3 — Performance & Extensible Search**
 
-- Architectural Tactic: Modularity & Microservices Isolation. Ensures search filtering and ranking logic run independently of reservation state management.
+- MVVC Layer: Controller Layer (Workflow & Search Coordinator)
 
-- Design Pattern: Strategy Pattern. Encapsulates filtering algorithms (EVFilterStrategy, AccessibilityFilterStrategy, ProximityFilterStrategy) behind a common interface.
+- Architectural Tactic: Performance & Extensible Search (Modularity)
 
-- Rationale: Allows new filtering rules or ranking algorithms to be added without modifying existing UI search code or risking regression bugs.
+- Design Pattern: Strategy Pattern (EVFilterStrategy, AccessibilityFilterStrategy, ProximityFilterStrategy)
+
+- Rationale: Encapsulates dynamic spot-filtering algorithms behind a common controller interface, enabling new search filters or ranking logic to be introduced without modifying core navigation or risking UI regressions.
 
 **Member 4 — Security & Integration Flexibility**
 
-- Architectural Tactic: Interoperability & Security Isolation. Shields internal domain logic from breaking changes in third-party partner lot APIs.
+- MVVC Layer: Model & API Integration Layer (External Data Adapters)
 
-- Design Pattern: Adapter Pattern. Converts heterogeneous payloads from external APIs and gate hardware into standardized internal models (ParkingLot, SpotStatus).
+- Architectural Tactic: Interoperability & Security Isolation
 
-- Rationale: Prevents external schema changes from cascading into the client application codebase.
+- Design Pattern: Adapter Pattern
+
+- Rationale: Normalizes disparate third-party JSON schemas (from off-campus partner lots and physical campus gate sensors) into standardized internal domain entities (ParkingLot, SpotStatus), preventing external API updates from breaking client code.
 
 **Member 5 — Scalability & High-Throughput Concurrency**
 
-- Architectural Tactic: Scalability & Concurrency Control. Handles high transaction volume during morning arrival spikes without data corruption or double-booking.
+- MVVC Layer: Backend Controller Layer (Microservices & Concurrency Control)
 
-- Design Pattern: Factory Pattern. Instantiates atomic Redis locking mechanisms and database transaction instances on demand.
+- Architectural Tactic: Scalability & Concurrency Control
 
-- Rationale: Centralizes resource creation logic to enforce consistent concurrency rules across all booking transactions.
+- Design Pattern: Factory Pattern
+
+- Rationale: Centralizes the instantiation of Redis connection pools and atomic locking mechanisms (SETNX), ensuring concurrent booking requests during peak morning arrivals (7:30–9:00 AM) do not cause double-booking race conditions.
 
 **Member 6 — Reliability & Fault Tolerance**
 
-- Architectural Tactic: Fault Tolerance & Failure Isolation. Prevents network timeouts from hanging the user interface or cascading across backend microservices.
+- MVVC Layer: Controller Network Wrapper (HTTP Client)
 
-- Design Pattern: Circuit Breaker Pattern. Wraps outbound HTTP calls in a stateful monitor that automatically trips upon consecutive network errors, immediately redirecting traffic to local fallback logic.
+- Architectural Tactic: Reliability & Fault Tolerance
 
-- Rationale: Protects the user experience by failing fast and serving cached content rather than leaving the app unresponsive in bad network environments.
+- Design Pattern: Circuit Breaker Pattern
+
+- Rationale: Wraps outbound HTTP calls in a stateful monitor that trips after a 1.5-second timeout during subterranean signal drops, instantly serving cached local models to keep the app responsive instead of hanging the UI
 
 # list of Implemented Features
+
+ParkWise Platform 
+Smart Features | Context-Aware (CAS) | Architecture & Infrastructure 
+ -- | -- | -- 
+Ocuppancy Prediction | Underground Offline | Full Stack MVVC Pattern
+15-Min Hold Countdown |  Map Caching (Hive) | Observable ViewModel State
+Interactive SVG Grids | Full Capacity Redirect | Controller Flow Logic
+Spot-Level Wayfinding | Smart Spot Filtering (EV & Accesibility) | Atomic Redis Spot Locking
+Persona Lead Timing | | Telemetry Logging Pipeline
+
+
+### 1. Smart Features
+
+- Occupancy Prediction Engine: Forecasts level-by-level fullness (P1, P2, P3) in 15-minute time slots prior to departure, shifting driver behavior from reactive searching to proactive planning.
+
+- Short-Window Spot Reservation & Live Countdown: Guarantees a specific stall for a 15-minute window, enforced via an active countdown ring (DM Mono timer) synced against server timestamps.
+
+- Interactive SVG Level Map & Spot-Level Grid: Renders floor layouts visually with color-coded status indicators (Green = Free, Red = Occupied) using lightweight inline SVGs without reliance on heavy external map CDNs.
+
+- Proximity Walking Time Calculator: Computes and displays walking duration in minutes from individual parking stalls to designated campus building entrances directly on search cards.
+
+- Find My Car Wayfinding: Automatically stores vehicle coordinates and floor level post-park, providing step-by-step pedestrian walking guidance upon return.
+
+- Personalized Reservation Lead Time: Analyzes individual user travel history to recommend the optimal moment to create a reservation, preventing expired holds.
+
+### 2. Context-Aware System (CAS) Features
+
+- Subterranean Network Degradation Sensing (Offline Mode): Detects loss of cellular connectivity in deep underground levels (P2/P3) and automatically transitions to offline mode, serving cached inline SVG maps and offline reservation tokens via Hive storage.
+
+- Capacity-Aware Conditional Flow (Off-Campus Redirect): Monitors real-time campus lot saturation; when capacity hits 100%, the app bypasses internal booking and redirects drivers to verified external partner lots complete with pedestrian walking times to campus gates.
+
+- Specialized Spot Smart Filtering: Filters floor grids based on user profile constraints, dynamically highlighting accessible stalls near elevators or stalls with active EV charging stations (Zap and Accessibility semantic tokens).
+
+### 3. Core Mobile & UI Features (MVVC Aligned)
+
+- ViewModel Reactive State Management: Separates UI widgets from business rules, using observable streams to emit live spot color matrices and countdown timer updates directly to stateless views.
+
+- Controller Navigation & Flow Coordination: Centralizes screen routing, user action validation, and asynchronous model request scheduling inside client controllers.
+
+- Multimodal Search Input (Voice & Text): Supports both text-based queries and hands-free voice search for destination selection, backed by usage telemetry to evaluate underground acoustics performance.
+
+- Interactive Parking Level Switcher: Allows seamless toggling between levels P1, P2, and P3 with instant status pill updates and zoomable SVG vector rendering.
+
+### 4. Backend & Infrastructure Features
+
+- Backend Controller Endpoint Routing: Structured MVC/MVVC backend controllers handling incoming REST JSON payloads, JWT authentication, and request validation.
+
+- Atomic Redis Concurrency Lock (SETNX): Enforces 15-minute atomic reservation locks on individual spot keys to eliminate race conditions and double-booking during peak arrival bursts.
+
+- Decoupled Machine Learning Microservice: Runs time-series forecasting models in an isolated Python microservice, ensuring prediction computations do not impact core API booking latency.
+
+- External Integration Adapters: Normalizes heterogeneous payloads from university gate sensors and third-party parking APIs into standardized internal domain models (ParkingLot, SpotStatus).
+
+- Telemetry & Anonymized Analytics Queue: Captures end-to-end user navigation events, map load performance, and unmet demand statistics while stripping personally identifiable information (PII) before storage.
