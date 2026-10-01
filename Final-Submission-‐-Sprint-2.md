@@ -12,10 +12,10 @@ The following six Business Questions (BQs) have been selected and implemented in
 * **Rationale:** Underground levels (P2 and P3) have no cell signal, so we measure load times and failure rates to ensure our offline maps load reliably when drivers enter signal dead zones.
 
 #### 2. Walking Time per Spot
-* **Implemented By: Nicolas Bobadilla
+* **Implemented By:** Nicolas Bobadilla (iOS)
 * **Type:** Type 2. Direct User Experience
 * **Question:** What is the walking time from each available spot, or from the driver's current position, to the parked car or the destination entrance?
-* **Data Source:** Phone GPS (CoreLocation) combined with the parked car coordinates saved on the device and the walkMinutes value that Moviles-Backend returns for each spot. Every time a walking time is shown, the app sends a walking_time_viewed event (spotCode, levelCode, minutes) to POST /api/v1/telemetry. The event is aggregated in GET /api/v1/analytics/summary.
+* **Data Source:** Phone GPS (CoreLocation) combined with the parked car coordinates saved on the device and the `walkMinutes` value that Moviles-Backend returns for each spot. Every time a walking time is shown, the app sends a `walking_time_viewed` event (`spotCode`, `levelCode`, `minutes`) to `POST /api/v1/telemetry`. The event is aggregated in `GET /api/v1/analytics/summary`.
 * **Rationale:** Drivers pick a spot by how far they will have to walk to class. Showing minutes instead of meters answers that directly, and the telemetry tells us how often drivers rely on it and which levels produce the longest walks.
 
 
@@ -319,6 +319,103 @@ sequenceDiagram
 
 - Timer Coordination: The Client Controller manages the ticking countdown logic based on the backend expiration timestamp, exposing formatted time strings to the ViewModel for pure UI presentation.
 
+### C. iOS App Architecture (SwiftUI · MVVM + Services)
+
+Repository: https://github.com/nbobadillah/Parkwise
+
+```mermaid
+flowchart TD
+    subgraph Views["View Layer (SwiftUI)"]
+        LoginView["LoginView / RegisterView"]
+        ProfileView["ProfileView"]
+        FeatureViews["Home · Map · FindSpot · FindCar · Reserve"]
+    end
+
+    subgraph ViewModels["ViewModel Layer (ObservableObject)"]
+        AuthVM["AuthViewModel"]
+    end
+
+    subgraph Services["Service Layer"]
+        AuthService["BackendAuthService (AuthServicing)"]
+        APIClient["APIClient (URLSession)"]
+        SessionStore["KeychainSessionStore"]
+        LocationService["LocationService (CoreLocation)"]
+        ParkedCarStore["ParkedCarStore"]
+    end
+
+    subgraph Device["Device"]
+        Keychain[("Keychain - JWT")]
+        Defaults[("UserDefaults - user & parked car")]
+        GPS["GPS sensor"]
+    end
+
+    Backend["Moviles-Backend (Node.js / Express REST + JWT)"]
+
+    LoginView --> AuthVM
+    ProfileView --> AuthVM
+    AuthVM --> AuthService
+    AuthService --> APIClient
+    AuthService --> SessionStore
+    SessionStore --> Keychain
+    SessionStore --> Defaults
+    APIClient -->|HTTPS / JSON| Backend
+    FeatureViews --> LocationService
+    FeatureViews --> ParkedCarStore
+    LocationService --> GPS
+    ParkedCarStore --> Defaults
+```
+
+**Diagram Rationale**
+
+- MVVM: SwiftUI views only render state and forward user actions. `AuthViewModel` holds the form state, validates it and publishes `user`, `isLoading` and `errorMessage`, so the views have no networking or storage code.
+- Service layer behind protocols: `AuthViewModel` depends on the `AuthServicing` protocol, not on a concrete class. We replaced Firebase with our own backend without touching the views or the ViewModel, and a mock service can be injected for tests.
+- One shared backend: the iOS app and the Android (Flutter) app use the same `Moviles-Backend` REST API, so accounts and data are shared between platforms.
+- Sensitive data stays on the device in secure storage: the JWT goes to the Keychain, never to UserDefaults.
+
+### D. iOS Login & Session Restore Sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Driver
+    participant App as SmartParkingApp
+    participant VM as AuthViewModel
+    participant S as BackendAuthService
+    participant K as Keychain
+    participant API as Moviles-Backend
+
+    App->>VM: restoreSession() on launch
+    VM->>S: restoreSession()
+    S->>K: read saved JWT + user
+    alt Token found
+        S->>API: GET /api/v1/auth/me (Bearer JWT)
+        alt 200 OK
+            API-->>S: { id, email, name }
+            S-->>VM: AppUser → Home
+        else 401 Invalid token
+            S->>K: clear session
+            S-->>VM: nil → LoginView
+        else No connection (underground)
+            S-->>VM: cached AppUser → Home (offline)
+        end
+    else No token
+        S-->>VM: nil → LoginView
+    end
+
+    Driver->>VM: Sign in (email, password)
+    VM->>S: signIn()
+    S->>API: POST /api/v1/auth/login
+    API-->>S: { token, user }
+    S->>K: save JWT + user
+    S-->>VM: AppUser → Home
+```
+
+**Diagram Rationale**
+
+- Session restore validates the token against the server (`/auth/me`), so an expired or invalid JWT logs the user out instead of failing later on every request.
+- Offline tolerance: if there is no connection when the app opens (levels P2/P3 have no signal), the app keeps the cached user instead of sending the driver back to the login screen.
+- Errors are mapped once in the service (401 → wrong credentials, 409 → email already registered, network → no connection), so the views only show a message.
+
 
 ## 3. Design Patterns and Architectural Tactics
 
@@ -333,6 +430,7 @@ Team Implementation Matrix
 | **Member 4** | **Interoperability:** Data Normalization | **Adapter** | Model / API Layer | **Why:** External gate sensors and partner lot APIs return disparate JSON structures. The Adapter pattern translates third-party schemas into clean internal domain models, protecting client code from external API drift. |
 | **Member 5** | **Scalability & Concurrency:** Atomic Locking | **Factory** | Backend Controller | **Why:** High arrival bursts (7:30–9:00 AM) cause race conditions for popular spots. The Factory pattern safely instantiates Redis connection pools to execute atomic `SETNX` spot locks and prevent double-booking. |
 | **Member 6** | **Reliability:** Failure Isolation | **Circuit Breaker** | Network Client | **Why:** Hanging HTTP connections during signal loss freeze the mobile app. The Circuit Breaker trips after 1.5s of network latency, immediately serving cached local models to keep the app responsive. |
+| **Nicolas Bobadilla (iOS)** | **Security:** Authenticate actors (JWT) & protect stored credentials (Keychain) | **Facade** | Service Layer (iOS) | **Why:** `BackendAuthService` and `LocationService` expose a few simple methods (`signIn`, `restoreSession`, `start`, `walkingMinutes`) and hide `URLSession`, the Keychain and `CLLocationManager`. The views and ViewModels don't depend on those frameworks, and the implementation can change, as it did from Firebase to our backend, without touching the UI. |
 
 **Member 1 — Availability & Offline Resilience**
 
@@ -394,6 +492,18 @@ Team Implementation Matrix
 
 - Rationale: Wraps outbound HTTP calls in a stateful monitor that trips after a 1.5-second timeout during subterranean signal drops, instantly serving cached local models to keep the app responsive instead of hanging the UI
 
+**Nicolas Bobadilla (iOS) — Security & Service Layer**
+
+- Layer: Service Layer of the iOS app (`BackendAuthService`, `APIClient`, `KeychainSessionStore`, `LocationService`, `ParkedCarStore`)
+
+- Architectural Tactic: Security. Users authenticate with a JWT signed by the backend (7-day expiry), passwords are stored as salted scrypt hashes on the server, and the token is kept in the iOS Keychain (`AfterFirstUnlockThisDeviceOnly`).
+
+- Architectural contribution: the MVVM Service layer of the iOS app (View → ViewModel → Service → Backend) and the backend `/auth` endpoints (`register`, `login`, `me`).
+
+- Design Pattern: Facade (with dependency injection through the `AuthServicing` and `SessionStoring` protocols)
+
+- Rationale: One entry point per concern keeps security-sensitive code (tokens, hashing, Keychain) in a single place that can be reviewed and tested, instead of spread across the views.
+
 # List of Implemented Features
 
 ParkWise Platform 
@@ -449,3 +559,32 @@ Persona Lead Timing | | Telemetry Logging Pipeline
 - External Integration Adapters: Normalizes heterogeneous payloads from university gate sensors and third-party parking APIs into standardized internal domain models (ParkingLot, SpotStatus).
 
 - Telemetry & Anonymized Analytics Queue: Captures end-to-end user navigation events, map load performance, and unmet demand statistics while stripping personally identifiable information (PII) before storage.
+
+### 5. iOS App — Features Implemented by Nicolas Bobadilla
+
+| Requirement | Feature | Contribution |
+| :--- | :--- | :--- |
+| **a. Sensor** | Find My Car with GPS (CoreLocation) | `LocationService` (location permission, live location, distance and walking time) and `ParkedCarStore` (saves the car position on the device) |
+| **b. Type 2 BQ** | Walking Time per Spot (BQ2) | Walking-time calculation (`walkingMinutes`) and `walking_time_viewed` telemetry event |
+| **e. Authentication** | Email/password login with JWT | `BackendAuthService`, `AuthViewModel`, `KeychainSessionStore`, `LoginView`, `RegisterView`, `ProfileView`; backend `/auth/register`, `/auth/login`, `/auth/me` |
+| **f. External service** | Moviles-Backend REST API | `APIClient`, the shared HTTP client the iOS app uses for every backend request |
+
+- **Authentication (e):** register, login and logout against our own REST backend. The JWT is stored in the Keychain and the session is restored automatically on launch through `GET /api/v1/auth/me`. In the backend, Nicolas fixed user persistence (registered users were not saved to disk), added `/auth/me` and the optional `name` field, and wrote the automated auth tests.
+
+- **Sensor (a):** `LocationService` wraps the phone's GPS (CoreLocation). It asks for "When In Use" permission, publishes the live location, and calculates the distance and walking minutes (1.3 m/s) to any coordinate. `ParkedCarStore` saves where the car was parked (coordinates, accuracy, level, spot and time) so Find My Car still works after the app is closed. Since GPS barely works underground, the position is captured when the driver parks or at the entrance, and inside P2/P3 the app shows the last saved position together with the spot code.
+
+**Views implemented (iOS):**
+
+- **LoginView:** email and password sign-in with inline validation, a loading state and error banners mapped from the backend (wrong credentials, no connection).
+
+- **RegisterView:** account creation (name, email, password and confirmation). The button stays disabled until the form is valid and the passwords match.
+
+- **ProfileView:** shows the signed-in user (initials, name, email) and the sign-out button, which clears the Keychain session.
+
+**Repository and pull requests:**
+
+- iOS repository: https://github.com/nbobadillah/Parkwise
+- PR — Sprint 2 integration (teammates' views merged into `develop`): `feature/integracion-sprint2`
+- PR — Backend authentication (iOS): `feature/auth-backend`
+- PR — GPS location sensor: `feature/location-sensor`
+- PR — Backend auth fixes (Moviles-Backend): `feature/auth-backend`
