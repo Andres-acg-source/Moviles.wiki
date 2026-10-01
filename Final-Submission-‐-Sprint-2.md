@@ -12,7 +12,7 @@ The following six Business Questions (BQs) have been selected and implemented in
 * **Rationale:** Underground levels (P2 and P3) have no cell signal, so we measure load times and failure rates to ensure our offline maps load reliably when drivers enter signal dead zones.
 
 #### 2. Walking Time per Spot
-* **Implemented By:** Member 2
+* **Implemented By: Nicolas Bobadilla
 * **Type:** Type 2. Direct User Experience
 * **Question:** What is the walking time from each available spot to the entrance of the user's destination building?
 * **Data Source:** Parking floor plan with spot/entrance coordinates, combined with user destination. Displayed on spot cards in search.
