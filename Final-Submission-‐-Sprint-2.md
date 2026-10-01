@@ -581,10 +581,4 @@ Persona Lead Timing | | Telemetry Logging Pipeline
 
 - **ProfileView:** shows the signed-in user (initials, name, email) and the sign-out button, which clears the Keychain session.
 
-**Repository and pull requests:**
 
-- iOS repository: https://github.com/nbobadillah/Parkwise
-- PR — Sprint 2 integration (teammates' views merged into `develop`): `feature/integracion-sprint2`
-- PR — Backend authentication (iOS): `feature/auth-backend`
-- PR — GPS location sensor: `feature/location-sensor`
-- PR — Backend auth fixes (Moviles-Backend): `feature/auth-backend`
