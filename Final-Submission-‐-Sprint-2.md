@@ -14,9 +14,10 @@ The following six Business Questions (BQs) have been selected and implemented in
 #### 2. Walking Time per Spot
 * **Implemented By: Nicolas Bobadilla
 * **Type:** Type 2. Direct User Experience
-* **Question:** What is the walking time from each available spot to the entrance of the user's destination building?
-* **Data Source:** Parking floor plan with spot/entrance coordinates, combined with user destination. Displayed on spot cards in search.
-* **Rationale:** Displaying walking minutes from a spot to a specific building helps drivers quickly pick a space that fits their class schedule and destination.
+* **Question:** What is the walking time from each available spot, or from the driver's current position, to the parked car or the destination entrance?
+* **Data Source:** Phone GPS (CoreLocation) combined with the parked car coordinates saved on the device and the walkMinutes value that Moviles-Backend returns for each spot. Every time a walking time is shown, the app sends a walking_time_viewed event (spotCode, levelCode, minutes) to POST /api/v1/telemetry. The event is aggregated in GET /api/v1/analytics/summary.
+* **Rationale:** Drivers pick a spot by how far they will have to walk to class. Showing minutes instead of meters answers that directly, and the telemetry tells us how often drivers rely on it and which levels produce the longest walks.
+
 
 #### 3. Filter Usage Distribution
 * **Implemented By:** Member 3
