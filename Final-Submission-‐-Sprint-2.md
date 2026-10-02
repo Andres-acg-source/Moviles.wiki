@@ -1,3 +1,22 @@
+Listo: Android pasó de 2 diagramas a 6, más detallados que los de iOS, y sin líneas cruzadas. Los 13 diagramas de la wiki se dibujan bien, y los nombres de clases que aparecen son los del código de Moviles-Dart.
+
+- **A. Arquitectura Android:** ahora va por capas igual que el de Nicolás (View, ViewModel, Domain, Infrastructure y dispositivo), con las clases reales de cada capa.
+- **B. Cinco secuencias de Android**, una por cada requisito:
+  - **B.1 Login y restaurar sesión:** autenticación.
+  - **B.2 Mapa en vivo y modo offline:** BQ1, Repository y Circuit Breaker.
+  - **B.3 Reserva, cuenta regresiva y check-in:** BQ6 y el aviso de reserva por vencer (context-aware).
+  - **B.4 Find my car:** el sensor GPS.
+  - **B.5 Campus lleno y parqueaderos cercanos:** BQ4, Navigate y Notify me.
+- **Pipeline:** ahora tiene 5 etapas en filas ordenadas y muestra las tablas reales de PostgreSQL. Le agregué un bullet que dice qué BQ va al equipo y cuál al conductor.
+- **Diagram Rationale:** todos los diagramas tienen ese título, igual que los de Nicolás. La guía dice que un diagrama sin rationale no cuenta.
+- **3.3:** las filas de Rodrigo, Andrés y Fabio dicen en qué diagrama se ve su patrón.
+- **4.1:** agregué una lista de vistas por persona, como la que tiene Nicolás.
+
+Lo de Nicolás está intacto: los diagramas C, D y E, su fila de patrones con el bloque de detalle, y la sección 4.4. Lo comparé línea por línea con la versión anterior.
+
+Revisa que el link del repo de Android (`Andres-acg-source/Moviles-Dart`) sea el correcto. Péguenlo antes de las 5 a.m.; después de esa hora nadie puede tocar la wiki.
+
+````markdown
 # 1. Business Questions
 
 ## 1.1 Overview
@@ -29,18 +48,54 @@ ParkWise is not connected to the university's parking gates or to any external l
 Both apps send telemetry events, and the backend records reservations, check-ins, unmet-demand queries and the occupancy snapshots of the simulator while it serves the apps. Everything is stored in one PostgreSQL database, and each BQ is computed with a SQL query when its endpoint is called. The Type 2 answers go back to the driver inside the app, and the others are returned by the analytics summary.
 
 ```mermaid
-flowchart LR
-    Apps["1. Collection<br/>iOS and Android apps"] --> Ingest["2. Ingestion<br/>backend endpoints"]
-    Ingest --> DB[("3. Storage<br/>PostgreSQL on Neon")]
-    Sim["Occupancy simulator"] --> DB
-    DB --> SQL["4. Aggregation<br/>one SQL query per BQ"]
-    SQL --> Team["5. Team<br/>/analytics/summary<br/>BQ1, BQ3, BQ4, BQ5"]
-    SQL --> Driver["5. Driver<br/>inside the app<br/>BQ2, BQ6"]
+flowchart TD
+    subgraph Collect["1. Collection (phone)"]
+        direction TB
+        Droid["Android app<br/>TelemetryClient"]
+        IOS["iOS app<br/>TelemetryService"]
+        Queue[("Offline queue<br/>max 200 events")]
+    end
+
+    subgraph Ingest["2. Ingestion (Moviles-Backend)"]
+        direction TB
+        Tel["POST /telemetry"]
+        Ops["/levels and<br/>/reservations"]
+        Sim["Occupancy<br/>simulator"]
+    end
+
+    subgraph Store["3. Storage (PostgreSQL on Neon)"]
+        direction TB
+        Events[("telemetry_events")]
+        Res[("reservations")]
+        Unmet[("unmet_demand")]
+        Snap[("occupancy_snapshots")]
+    end
+
+    subgraph Agg["4. Aggregation (one SQL query per BQ)"]
+        direction TB
+        Q1["BQ1 load time"]
+        Q3["BQ3 filter usage"]
+        Q4["BQ4 unmet demand"]
+        Q5["BQ5 reservation window"]
+        Q2["BQ2 walking minutes"]
+        Q6["BQ6 lead time"]
+    end
+
+    subgraph Use["5. Consumption"]
+        direction TB
+        Team["Team<br/>GET /analytics/summary"]
+        Driver["Driver<br/>inside the app"]
+    end
+
+    Collect --> Ingest --> Store --> Agg --> Use
 ```
+
+**Diagram Rationale**
 
 - Collection: both apps keep the events in a local queue of at most 200 events (UserDefaults in iOS, Hive in Android) and send them when there is a connection, so the events produced underground are not lost.
 - Ingestion: `POST /api/v1/telemetry` validates each event and saves the user taken from the JWT when there is one. The levels and reservations endpoints record their own data while they serve the apps, and the simulator saves one snapshot per level every 15 minutes. Simulated records are marked with `source = sim`.
 - Storage and aggregation: one PostgreSQL database on Neon for both platforms, and one SQL query per BQ. With our volume, a separate warehouse or batch jobs would only add infrastructure.
+- Consumption: BQ1, BQ3, BQ4 and BQ5 are returned to the team by `GET /analytics/summary`. BQ2 and BQ6 are Type 2, so their answer goes back to the driver inside the app (`walkMinutes` on every spot and `GET /recommendations/lead-time`).
 - Privacy: the summary requires a session and only returns aggregated values. User ids never leave the backend, and the zone of BQ4 is rounded on the phone before it is sent.
 
 | BQ | Data collected | How it is computed |
@@ -74,7 +129,7 @@ flowchart LR
     Sim --> DB
 ```
 
-Rationale
+**Diagram Rationale**
 
 - MVVM in both apps: views only draw the state of their ViewModel, so the logic can be tested without a screen and both platforms share the same structure.
 - One shared backend: accounts, reservations and occupancy are the same on iOS and Android, and it is the single place where the analytics data is collected.
@@ -98,56 +153,296 @@ Main endpoints of the backend
 
 The components communicate over HTTP with JSON. Without connection (levels P2 and P3), each app shows the last copy it saved on the device and keeps its telemetry in the local queue until the network returns.
 
-### A. Android App Architecture (Flutter, MVVM with ports and adapters)
+### A. Android App Architecture (Flutter · MVVM + Ports and Adapters)
+
+Repository: https://github.com/Andres-acg-source/Moviles-Dart
 
 ```mermaid
 flowchart TD
-    Screens["Screens"] --> VMs["ViewModels<br/>(ChangeNotifier)"]
-    VMs --> Ports["Domain ports"]
-    Ports -.->|implemented by| Adapters["Adapters<br/>HTTP, GPS, network, maps"]
-    Adapters --> Api["ApiClient<br/>+ CircuitBreaker"]
-    Adapters --> Hive[("Hive<br/>cache and events")]
-    Api --> Secure[("Secure storage<br/>JWT")]
-    Api --> Backend["Moviles-Backend"]
+    subgraph Views["View Layer (Flutter widgets)"]
+        AuthViews["Login · Register<br/>Profile"]
+        ParkViews["Home · Level map<br/>Find a spot"]
+        ResViews["Reserve · Find my car<br/>No spots · Offline"]
+    end
+
+    subgraph VMs["ViewModel Layer (ChangeNotifier + Provider)"]
+        AuthVM["AuthViewModel<br/>ProfileViewModel"]
+        ParkVM["HomeViewModel<br/>LevelMapViewModel<br/>FindSpotViewModel"]
+        ResVM["ReserveViewModel<br/>FindMyCarViewModel<br/>NoSpotsViewModel<br/>OfflineViewModel"]
+    end
+
+    subgraph Domain["Domain Layer (ports)"]
+        AuthPort["AuthRepository"]
+        ParkPort["ParkingRepository<br/>Telemetry"]
+        ResPort["ReservationRepository<br/>VehicleLocator"]
+        DevPort["LocationProvider<br/>ConnectivityPort<br/>DirectionsLauncher"]
+    end
+
+    subgraph Infra["Infrastructure Layer (adapters)"]
+        HttpAuth["HttpAuthRepository<br/>SessionStore"]
+        HttpData["HttpParkingRepository<br/>HttpReservationRepository<br/>HttpVehicleLocator<br/>TelemetryClient"]
+        DevAdapters["GeolocatorLocationProvider<br/>ConnectivityPlusAdapter<br/>UrlLauncherDirections"]
+    end
+
+    Secure[("Secure storage<br/>JWT")]
+    Api["ApiClient<br/>+ CircuitBreaker"]
+    Hive[("Hive<br/>cache, car, events")]
+    Phone["GPS · Network<br/>Google Maps"]
+    Backend["Moviles-Backend"]
+
+    AuthViews --> AuthVM --> AuthPort
+    ParkViews --> ParkVM --> ParkPort
+    ResViews --> ResVM --> ResPort
+    ResVM --> DevPort
+    AuthPort -. implemented by .-> HttpAuth
+    ParkPort -. implemented by .-> HttpData
+    ResPort -. implemented by .-> HttpData
+    DevPort -. implemented by .-> DevAdapters
+    HttpAuth --> Secure
+    HttpAuth --> Api
+    HttpData --> Api
+    HttpData --> Hive
+    DevAdapters --> Phone
+    Api -->|HTTPS / JSON| Backend
 ```
 
-- Each screen has a ViewModel (`ChangeNotifier`) and draws only its state. The ViewModels depend on ports from the domain, not on packages, and all the implementations are created in `app/dependencies.dart`.
-- The adapters wrap the backend and the device: HTTP repositories, GPS, network status and the maps app. The mocks of the visual prototype implement the same ports and are used in the tests.
-- The JWT is kept in `flutter_secure_storage`, never in Hive.
+**Diagram Rationale**
 
-### B. Android Live Occupancy and Offline Fallback Sequence
+- MVVM: each screen only draws the state of its ViewModel (`ChangeNotifier`, given to the widgets with `provider`) and forwards the driver's actions. The screens have no HTTP, storage or GPS code.
+- Ports and adapters: the ViewModels depend on interfaces of the domain layer (ports), never on a package. Each adapter wraps one technology (HTTP, Hive, `geolocator`, `connectivity_plus`, `url_launcher`), so it can be replaced without touching the ViewModels, and the tests use the mocks of the visual prototype, which implement the same ports.
+- One composition root: every implementation is created in `app/dependencies.dart`. `AppDependencies.mock()` builds the same app with the mock data.
+- One network client: every HTTP adapter goes through `ApiClient`, which adds the JWT, applies the 4 second timeout and the circuit breaker, and turns errors into `ApiException` or `NetworkException` in one place. A 401 closes the session through `onUnauthorized`.
+- Storage by sensitivity: the JWT goes to `flutter_secure_storage` (encrypted by Android), while the cached levels and spots, the open reservation, the parked car and the telemetry queue go to Hive.
+
+### B. Android Interaction Sequences
+
+These sequences show how the components of diagram A work together in the main flows of the Android app. Each one covers requirements of section 4.1.
+
+#### B.1 Login and Session Restore
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Driver
+    participant Gate as AuthGate
+    participant VM as AuthViewModel
+    participant Repo as HttpAuthRepository
+    participant Store as SessionStore
+    participant API as Moviles-Backend
+
+    Gate->>VM: restoreSession() on launch
+    VM->>Repo: cachedUser()
+    Repo->>Store: read JWT + user
+    alt Token saved
+        VM->>Repo: me()
+        Repo->>API: GET /auth/me (Bearer JWT)
+        alt 200 OK
+            API-->>Repo: user
+            Repo-->>VM: AppUser
+            VM-->>Gate: authenticated → Home
+        else 401 Invalid token
+            Repo->>Store: clear session and cache
+            VM-->>Gate: unauthenticated → Login
+        else No connection
+            VM-->>Gate: cached user → Home (offline)
+        end
+    else No token
+        VM-->>Gate: unauthenticated → Login
+    end
+
+    Driver->>VM: Sign in (email, password)
+    VM->>Repo: login()
+    Repo->>API: POST /auth/login
+    API-->>Repo: token + user
+    Repo->>Store: save JWT + user
+    VM-->>Gate: authenticated → Home
+```
+
+**Diagram Rationale**
+
+- The token is validated against `/auth/me` when the app opens, so an expired JWT sends the driver to login once instead of failing on every request.
+- Without connection the app opens with the saved user (`offlineSession`), because P2 and P3 have no signal and the driver still needs the saved data.
+- On a 401 or a logout the JWT and the Hive cache are deleted, so the next account does not see the previous reservation or parked car.
+- After a successful login or restore the app sends `app_opened` once, which BQ3 uses to count active users.
+
+#### B.2 Live Map and Offline Fallback
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Driver
     participant VM as LevelMapViewModel
-    participant Repo as ParkingRepository
+    participant Repo as HttpParkingRepository
     participant Api as ApiClient
     participant Hive as Hive cache
-    participant API as Backend
+    participant API as Moviles-Backend
+    participant Tel as TelemetryClient
 
-    Driver->>VM: Open level P2
-    VM->>Repo: getSpots("P2")
+    Driver->>VM: Opens level P2
+    VM->>Repo: getSpots("P2", destination)
     Repo->>Api: GET /levels/P2/spots
     alt Backend answers
-        Api->>API: Request (4 s timeout)
+        Api->>API: request (4 s timeout)
         API-->>Api: 200 spots
-        Api-->>Repo: Spots
-        Repo->>Hive: Save copy
-        Repo-->>VM: Live spots
+        Api-->>Repo: spots
+        Repo->>Hive: save copy with time
+        Repo-->>VM: live spots
     else No signal or circuit open
-        Api-->>Repo: Network error
-        Repo->>Hive: Read last copy
-        Hive-->>Repo: Spots + time
-        Repo-->>VM: Cached spots
-        VM-->>Driver: Offline banner
+        Api-->>Repo: network error
+        Repo->>Hive: read last copy
+        Hive-->>Repo: spots + time
+        Repo-->>VM: cached spots
+    end
+    VM-->>Driver: grid (offline banner if cached)
+    VM->>Tel: map_loaded (BQ1)
+    loop Every 5 s while the map is visible
+        VM->>Repo: getSpots("P2")
+        Repo-->>VM: updated spots
     end
 ```
 
+**Diagram Rationale**
+
 - Every request has a 4 second timeout. After three network failures in a row the circuit breaker opens for 30 seconds and the repository answers at once from the Hive cache. HTTP errors like 409 do not count as failures.
-- The offline banner shows the time of the saved copy, and the data reloads by itself when the network returns.
+- The offline banner shows the time of the saved copy, and the data reloads by itself when the network returns (`ConnectivityAware`).
 - The map refreshes every 5 seconds only while it is visible and the app is in the foreground.
+- BQ1: `map_loaded` measures from the moment the level is selected until the grid is painted, with `success`, `errorType`, `deviceModel`, `osVersion` and `platform`. A map served from the cache is reported as `success: false` with `errorType: offline_cache`.
+
+#### B.3 Reservation, Countdown and Check-in
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Driver
+    participant VM as ReserveViewModel
+    participant Repo as HttpReservationRepository
+    participant API as Moviles-Backend
+    participant GPS as LocationProvider
+    participant Car as HttpVehicleLocator
+
+    VM->>Repo: leadTime()
+    Repo->>API: GET /recommendations/lead-time
+    API-->>VM: best time to reserve (BQ6)
+    Driver->>VM: Confirm spot P1-B-01
+    VM->>Repo: create(spotId)
+    Repo->>API: POST /reservations
+    alt 201 Created
+        API-->>Repo: reservation + expiresAt
+        Repo-->>VM: reservation (copy in Hive)
+        VM-->>Driver: countdown from expiresAt
+    else 409 Conflict
+        API-->>Repo: 409
+        Repo-->>VM: error
+        VM-->>Driver: "Spot taken, choose another"
+    end
+    opt 3 minutes left
+        VM->>GPS: current position
+        GPS-->>VM: distance to campus
+        VM-->>Driver: warning if more than 1 km away
+    end
+    Driver->>VM: I parked
+    VM->>Repo: checkIn(id)
+    Repo->>API: POST /reservations/:id/check-in
+    API-->>Repo: fulfilled
+    VM->>GPS: current position
+    VM->>Car: saveLocation(level, spot, position)
+```
+
+**Diagram Rationale**
+
+- BQ6: the Reserve screen shows the best time to reserve for this driver, computed by the backend from their own reservations.
+- The countdown uses the `expiresAt` set by the server, not a local timer, so it is the same on both apps and stays correct if the app is closed.
+- The backend answers 409 for different reasons, and the ViewModel shows a specific message for each one: spot taken, reservation already active or reservation expired.
+- Context-aware: with 3 minutes left, if the location permission was already granted and the driver is more than 1 km from campus, the app warns that the hold is about to expire. It never asks for the permission in the middle of the countdown.
+- At check-in the phone saves the level, the spot and the GPS position of the car, because inside P2 and P3 the GPS may not work later. The open reservation is also kept in Hive for the Offline screen.
+
+#### B.4 Find My Car (GPS sensor)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Driver
+    participant VM as FindMyCarViewModel
+    participant Car as HttpVehicleLocator
+    participant API as Moviles-Backend
+    participant Hive as Hive cache
+    participant GPS as LocationProvider
+
+    Driver->>VM: Opens Find my car
+    VM->>Car: getParkedVehicle()
+    Car->>API: GET /vehicle
+    alt Backend answers
+        API-->>VM: level, spot and zone
+    else No signal
+        Car-->>VM: network error (offline)
+    end
+    VM->>Car: savedLocation()
+    Car->>Hive: read position saved at check-in
+    Hive-->>VM: car position
+    VM->>GPS: checkAccess()
+    opt Permission not granted
+        VM-->>Driver: card explaining why GPS is needed
+        Driver->>VM: Allow location
+        VM->>GPS: requestAccess()
+    end
+    alt GPS signal
+        loop Each new position
+            GPS-->>VM: my position
+            VM-->>Driver: distance and walking minutes
+        end
+    else No signal underground
+        VM->>GPS: lastKnownPosition()
+        VM-->>Driver: last position, level and spot
+    end
+```
+
+**Diagram Rationale**
+
+- Two sources: the level and spot come from the backend (`GET /vehicle`) and the position comes from the phone. If one of them fails, the other one still helps the driver.
+- The permission is explained in a card before the system dialog appears, and if it was denied forever the card opens the phone settings.
+- The live position comes from a stream, and the distance and walking minutes (1.3 m/s) are computed on the phone, so they work without network.
+- Underground the GPS may never answer (5 second limit), so the app uses the last known position and says so on screen.
+- The saved position is deleted when the backend says there is no parked car, and it is ignored if its level and spot do not match, because the same spot code exists on several levels.
+
+#### B.5 Campus Full and Nearby Lots
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Driver
+    participant Home as HomeViewModel
+    participant NS as NoSpotsViewModel
+    participant Repo as HttpParkingRepository
+    participant API as Moviles-Backend
+    participant Maps as DirectionsLauncher
+
+    Home->>Repo: getLevels(zone)
+    Repo->>API: GET /levels?zone=4.60,-74.07
+    API-->>Home: campusFull = true (BQ4 record)
+    Home-->>Driver: opens No campus spots
+    NS->>Repo: getNearbyLots()
+    Repo->>API: GET /nearby-lots
+    API-->>NS: nearby lots
+    NS-->>Driver: lots sorted by walking minutes
+    alt Navigate
+        Driver->>NS: Navigate to the closest lot
+        NS->>Maps: openDirections(lot)
+        Maps-->>Driver: route in Google Maps
+    else Notify me
+        Driver->>NS: Notify me
+        loop Every 30 s while the campus is full
+            NS->>Repo: getLevels()
+        end
+        NS-->>Driver: "A spot just opened up"
+    end
+```
+
+**Diagram Rationale**
+
+- Context-aware: `campusFull` comes from the backend. Home opens the No campus spots screen once, when the campus becomes full.
+- BQ4: the zone is rounded on the phone to two decimals (about 1 km) before it is sent, and the backend records the unmet demand only when every level is full.
+- The lots are sorted by walking minutes and the closest one is highlighted. Directions open in Google Maps through the `DirectionsLauncher` port, so the ViewModel does not depend on `url_launcher`.
+- Notify me checks the campus every 30 seconds only while it is on and the app is open. A copy from the cache is ignored because it cannot show that a spot was freed, and the check stops when a spot opens or the driver logs out.
 
 ### C. iOS App Architecture (SwiftUI · MVVM + Services)
 
@@ -339,6 +634,8 @@ sequenceDiagram
     end
 ```
 
+**Diagram Rationale**
+
 - The reservation runs in one transaction. The `UPDATE` only changes the spot if it is still free, so when two requests arrive at the same time only one gets 201 and the other gets 409. Two unique indexes back this up: one active reservation per user and one open reservation per spot.
 - The countdown uses the `expiresAt` set by the server, so it is the same on both platforms and stays correct if the app is closed.
 - The check-in replaces the gate sensor we do not have, and its time is the arrival time used by BQ5 and BQ6.
@@ -354,6 +651,8 @@ flowchart LR
     Res --> Snap["Snapshot<br/>every 15 min"]
 ```
 
+**Diagram Rationale**
+
 - Only the drivers who do not use ParkWise are simulated, and the simulator never overwrites a reservation or a check-in made from the apps.
 - The profile follows a university day in Bogotá time (about 95% between 8:00 and 11:00, lower at lunch, at night and on weekends). P1 fills first.
 - On the first start, the simulator generates four weeks of history, so the forecast and BQ5 have data from day one.
@@ -362,9 +661,9 @@ flowchart LR
 
 | Team Member | Tactic and Quality Attribute | Design Pattern | Layer | Why |
 | :--- | :--- | :--- | :--- | :--- |
-| Rodrigo García (Android) | Modifiability: use an intermediary and defer binding | Adapter | Infrastructure (Android) and backend services | The ViewModels use the `LocationProvider` port instead of the `geolocator` plugin, and the backend reads occupancy through `OccupancySource` instead of the simulator, chosen by configuration at startup. A fake GPS or real gate data can replace them without touching the code that uses them. |
-| Andrés Cáceres (Android) | Performance and availability: maintain multiple copies of data | Repository | Repository layer (Android) | P2 and P3 have no signal. `ParkingRepository` saves every answer in Hive with its time and returns that copy when the backend cannot be reached, so the ViewModels never know where the data came from. |
-| Fabio Higuera (Android) | Availability: detect faults with a timeout and recover | Circuit Breaker | Network client (Android) | Underground, every request would wait for its timeout. After three failures in a row the breaker stops calling the backend for 30 seconds, so the app answers at once from the cache. |
+| Rodrigo García (Android) | Modifiability: use an intermediary and defer binding | Adapter | Infrastructure (Android) and backend services | The ViewModels use the `LocationProvider` port instead of the `geolocator` plugin, and the backend reads occupancy through `OccupancySource` instead of the simulator, chosen by configuration at startup. A fake GPS or real gate data can replace them without touching the code that uses them. See diagram A. |
+| Andrés Cáceres (Android) | Performance and availability: maintain multiple copies of data | Repository | Repository layer (Android) | P2 and P3 have no signal. `ParkingRepository` saves every answer in Hive with its time and returns that copy when the backend cannot be reached, so the ViewModels never know where the data came from. See diagram B.2. |
+| Fabio Higuera (Android) | Availability: detect faults with a timeout and recover | Circuit Breaker | Network client (Android) | Underground, every request would wait for its timeout. After three failures in a row the breaker stops calling the backend for 30 seconds, so the app answers at once from the cache. See diagram B.2. |
 | **Nicolas Bobadilla (iOS)** | **Security:** Authenticate actors (JWT) & protect stored credentials (Keychain) | **Facade** | Service Layer (iOS) | **Why:** `BackendAuthService`, `BackendParkingService` and `LocationService` expose a few simple methods (`signIn`, `restoreSession`, `levels`, `spots`, `recommendedLevel`, `start`, `walkingMinutes`) and hide `URLSession`, the Keychain, the disk cache and `CLLocationManager`. The views and ViewModels don't depend on those frameworks, and the implementation can change, as it did from Firebase to our backend, without touching the UI. |
 | Julián Bohórquez (iOS) | Correctness under concurrency: resource locking | Observer | ViewModel layer (iOS) | The lock is the conditional update in the backend (section F). **The app waits for its answer, shows the 409 messages, and `ReservationViewModel` publishes the status and the countdown to every view that observes it.** |
 | Felipe Sales (iOS) | Availability: graceful degradation without network | Strategy | ViewModel layer (iOS, Find Spot) | **Each filter is an interchangeable strategy (`SpotFilter`), so adding or removing one, as BQ3 may decide, does not change the search code. Without network, the view keeps the last spots received with an offline banner.** |
@@ -398,7 +697,11 @@ The occupancy of the spots is simulated by the backend. Reservations, check-ins,
 | e. Authentication | Email and password with JWT | Rodrigo: login and register. Andrés: session restored at startup, also without network. Fabio: profile with history, and back to login when the token expires. |
 | f. External service | Live spots and reservations on Moviles-Backend | Rodrigo: check-in and "I left". Andrés: levels and spots refreshed every 5 seconds. Fabio: reservation with countdown and the 409 cases. |
 
-Views: Rodrigo García (Login, Register, Find a spot, Reserve), Andrés Cáceres (Home, Level map) and Fabio Higuera (No campus spots, Find my car, Offline, Profile).
+**Views implemented (Android):**
+
+- **Rodrigo García:** Login and Register (inline validation and backend errors), Find a spot (filters and recommended spot) and Reserve (countdown, check-in and best time to reserve).
+- **Andrés Cáceres:** Home (level summary, destination, forecast and recommended level) and Level map (live grid per zone with the offline banner).
+- **Fabio Higuera:** No campus spots (nearby lots, directions and Notify me), Find my car (distance and walking minutes), Offline (saved copy and open reservation) and Profile (history and sign out).
 
 ## 4.2 iOS App (Swift)
 
@@ -455,3 +758,4 @@ The first version of the backend saved everything in a local JSON file. Nicolas 
 - **HomeView** (with `HomeViewModel`): live level summary from the backend and the recommended-level card with the editable arrival time.
 
 - **ParkingMapView** (with `ParkingMapViewModel`): live spot grid per level, refreshed every 5 seconds while visible, with the walking time of the selected spot.
+````
