@@ -15,7 +15,7 @@ The following six Business Questions (BQs) have been selected and implemented in
 * **Implemented By:** Nicolas Bobadilla (iOS)
 * **Type:** Type 2. Direct User Experience
 * **Question:** What is the walking time from each available spot, or from the driver's current position, to the parked car or the destination entrance?
-* **Data Source:** Phone GPS (CoreLocation) combined with the parked car coordinates saved on the device and the `walkMinutes` value that Moviles-Backend returns for each spot. Every time a walking time is shown, the app sends a `walking_time_viewed` event (`spotCode`, `levelCode`, `minutes`) to `POST /api/v1/telemetry`. The event is aggregated in `GET /api/v1/analytics/summary`.
+* **Data Source:** The `walkMinutes` value that Moviles-Backend returns for every spot in `GET /api/v1/levels/:code/spots` (computed from the spot-to-building distance at 1.3 m/s plus one minute per underground level), combined with the phone's GPS (CoreLocation) and the parked car coordinates saved on the device. Every time the driver opens a spot on the live map and sees its walking time, the iOS app sends a `walking_time_viewed` event (`spotCode`, `levelCode`, `minutes`, `source`) to `POST /api/v1/telemetry`; events are queued on the device while there is no signal. The backend aggregates them in the `walkingTime` section of `GET /api/v1/analytics/summary` (views and average minutes, total and by level).
 * **Rationale:** Drivers pick a spot by how far they will have to walk to class. Showing minutes instead of meters answers that directly, and the telemetry tells us how often drivers rely on it and which levels produce the longest walks.
 
 
@@ -331,13 +331,18 @@ flowchart TD
         FeatureViews["Home · Map · FindSpot · FindCar · Reserve"]
     end
 
-    subgraph ViewModels["ViewModel Layer (ObservableObject)"]
+    subgraph ViewModels["ViewModel Layer (@MainActor ObservableObject)"]
         AuthVM["AuthViewModel"]
+        HomeVM["HomeViewModel"]
+        MapVM["ParkingMapViewModel"]
     end
 
-    subgraph Services["Service Layer"]
+    subgraph Services["Service Layer (behind protocols)"]
         AuthService["BackendAuthService (AuthServicing)"]
+        ParkingService["BackendParkingService (ParkingServicing)"]
+        Telemetry["TelemetryService (offline queue)"]
         APIClient["APIClient (URLSession)"]
+        Cache["ResponseCache"]
         SessionStore["KeychainSessionStore"]
         LocationService["LocationService (CoreLocation)"]
         ParkedCarStore["ParkedCarStore"]
@@ -345,20 +350,32 @@ flowchart TD
 
     subgraph Device["Device"]
         Keychain[("Keychain - JWT")]
-        Defaults[("UserDefaults - user & parked car")]
+        Defaults[("UserDefaults - user, parked car, pending events")]
+        Caches[("Caches - levels & spots JSON")]
         GPS["GPS sensor"]
     end
 
-    Backend["Moviles-Backend (Node.js / Express REST + JWT)"]
+    Backend["Moviles-Backend (Node.js / Express REST + JWT + PostgreSQL)"]
 
     LoginView --> AuthVM
     ProfileView --> AuthVM
+    FeatureViews --> HomeVM
+    FeatureViews --> MapVM
     AuthVM --> AuthService
+    HomeVM --> ParkingService
+    MapVM --> ParkingService
+    MapVM --> Telemetry
     AuthService --> APIClient
     AuthService --> SessionStore
+    ParkingService --> APIClient
+    ParkingService --> Cache
+    Telemetry --> APIClient
     SessionStore --> Keychain
     SessionStore --> Defaults
+    Cache --> Caches
+    Telemetry --> Defaults
     APIClient -->|HTTPS / JSON| Backend
+    APIClient -.->|401 → sessionExpired| AuthVM
     FeatureViews --> LocationService
     FeatureViews --> ParkedCarStore
     LocationService --> GPS
@@ -371,6 +388,9 @@ flowchart TD
 - Service layer behind protocols: `AuthViewModel` depends on the `AuthServicing` protocol, not on a concrete class. We replaced Firebase with our own backend without touching the views or the ViewModel, and a mock service can be injected for tests.
 - One shared backend: the iOS app and the Android (Flutter) app use the same `Moviles-Backend` REST API, so accounts and data are shared between platforms.
 - Sensitive data stays on the device in secure storage: the JWT goes to the Keychain, never to UserDefaults.
+- Every screen with logic has its own ViewModel (`HomeViewModel`, `ParkingMapViewModel`), and every request goes through the single `APIClient`. When an authenticated request receives a 401, `APIClient` posts a `sessionExpired` notification so the session can be closed in one place.
+- Offline-first reads: `BackendParkingService` saves every successful levels and spots response to a JSON file in the Caches folder with its date. If the network fails (P2/P3 have no signal), it returns that copy marked as `fromCache` instead of an error.
+- No third-party dependencies: only Apple frameworks (Foundation, SwiftUI, CoreLocation, Security and UIKit).
 
 ### D. iOS Login & Session Restore Sequence
 
@@ -416,6 +436,49 @@ sequenceDiagram
 - Offline tolerance: if there is no connection when the app opens (levels P2/P3 have no signal), the app keeps the cached user instead of sending the driver back to the login screen.
 - Errors are mapped once in the service (401 → wrong credentials, 409 → email already registered, network → no connection), so the views only show a message.
 
+### E. iOS Live Map & Offline Fallback Sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Driver
+    participant View as ParkingMapView
+    participant VM as ParkingMapViewModel
+    participant S as BackendParkingService
+    participant C as ResponseCache
+    participant API as Moviles-Backend
+    participant T as TelemetryService
+
+    Driver->>View: Opens level P2
+    View->>VM: .task(id: "P2") → run(levelCode: "P2")
+    VM->>S: spots(level: "P2")
+    S->>API: GET /api/v1/levels/P2/spots (Bearer JWT)
+    alt 200 OK
+        API-->>S: [Spot] with status, mine, walkMinutes
+        S->>C: save copy with date
+        S-->>VM: Fetched(fromCache: false)
+    else No connection (underground)
+        S->>C: load last copy
+        C-->>S: cached spots + date
+        S-->>VM: Fetched(fromCache: true)
+    end
+    VM-->>View: zones (free / reserved / taken / you)
+    VM->>T: map_loaded (levelCode, durationMs, success, deviceModel, osVersion, platform)
+    loop Every 5 seconds while the view is visible
+        VM->>S: spots(level: "P2")
+        S-->>VM: updated spots
+        VM-->>View: refreshed grid
+    end
+    Driver->>View: Leaves the map
+    View-->>VM: task cancelled → refresh stops
+```
+
+**Diagram Rationale**
+
+- Live data with a bounded cost: the map refreshes every 5 seconds only while it is on screen. SwiftUI's `.task(id:)` cancels the loop when the driver leaves the map or changes level, so the app never polls in the background.
+- The grid is built from the backend spots: they are grouped by zone and laid out in rows of six, keeping the original design. `mine == true` is drawn as "You".
+- BQ1 instrumentation: `durationMs` is measured from the moment the level is selected until its spots arrive, and a cached or failed load is reported with `success: false` and its `errorType`.
+
 
 ## 3. Design Patterns and Architectural Tactics
 
@@ -430,7 +493,7 @@ Team Implementation Matrix
 | **Member 4** | **Interoperability:** Data Normalization | **Adapter** | Model / API Layer | **Why:** External gate sensors and partner lot APIs return disparate JSON structures. The Adapter pattern translates third-party schemas into clean internal domain models, protecting client code from external API drift. |
 | **Member 5** | **Scalability & Concurrency:** Atomic Locking | **Factory** | Backend Controller | **Why:** High arrival bursts (7:30–9:00 AM) cause race conditions for popular spots. The Factory pattern safely instantiates Redis connection pools to execute atomic `SETNX` spot locks and prevent double-booking. |
 | **Member 6** | **Reliability:** Failure Isolation | **Circuit Breaker** | Network Client | **Why:** Hanging HTTP connections during signal loss freeze the mobile app. The Circuit Breaker trips after 1.5s of network latency, immediately serving cached local models to keep the app responsive. |
-| **Nicolas Bobadilla (iOS)** | **Security:** Authenticate actors (JWT) & protect stored credentials (Keychain) | **Facade** | Service Layer (iOS) | **Why:** `BackendAuthService` and `LocationService` expose a few simple methods (`signIn`, `restoreSession`, `start`, `walkingMinutes`) and hide `URLSession`, the Keychain and `CLLocationManager`. The views and ViewModels don't depend on those frameworks, and the implementation can change, as it did from Firebase to our backend, without touching the UI. |
+| **Nicolas Bobadilla (iOS)** | **Security:** Authenticate actors (JWT) & protect stored credentials (Keychain) | **Facade** | Service Layer (iOS) | **Why:** `BackendAuthService`, `BackendParkingService` and `LocationService` expose a few simple methods (`signIn`, `restoreSession`, `levels`, `spots`, `recommendedLevel`, `start`, `walkingMinutes`) and hide `URLSession`, the Keychain, the disk cache and `CLLocationManager`. The views and ViewModels don't depend on those frameworks, and the implementation can change, as it did from Firebase to our backend, without touching the UI. |
 
 **Member 1 — Availability & Offline Resilience**
 
@@ -494,13 +557,13 @@ Team Implementation Matrix
 
 **Nicolas Bobadilla (iOS) — Security & Service Layer**
 
-- Layer: Service Layer of the iOS app (`BackendAuthService`, `APIClient`, `KeychainSessionStore`, `LocationService`, `ParkedCarStore`)
+- Layer: Service Layer of the iOS app (`BackendAuthService`, `BackendParkingService`, `APIClient`, `ResponseCache`, `KeychainSessionStore`, `TelemetryService`, `LocationService`, `ParkedCarStore`)
 
 - Architectural Tactic: Security. Users authenticate with a JWT signed by the backend (7-day expiry), passwords are stored as salted scrypt hashes on the server, and the token is kept in the iOS Keychain (`AfterFirstUnlockThisDeviceOnly`).
 
 - Architectural contribution: the MVVM Service layer of the iOS app (View → ViewModel → Service → Backend) and the backend `/auth` endpoints (`register`, `login`, `me`).
 
-- Design Pattern: Facade (with dependency injection through the `AuthServicing` and `SessionStoring` protocols)
+- Design Pattern: Facade (with dependency injection through the `AuthServicing`, `ParkingServicing` and `SessionStoring` protocols, so mocks can replace them in tests)
 
 - Rationale: One entry point per concern keeps security-sensitive code (tokens, hashing, Keychain) in a single place that can be reviewed and tested, instead of spread across the views.
 
@@ -565,11 +628,19 @@ Persona Lead Timing | | Telemetry Logging Pipeline
 | Requirement | Feature | Contribution |
 | :--- | :--- | :--- |
 | **a. Sensor** | Find My Car with GPS (CoreLocation) | `LocationService` (location permission, live location, distance and walking time) and `ParkedCarStore` (saves the car position on the device) |
-| **b. Type 2 BQ** | Walking Time per Spot (BQ2) | Walking-time calculation (`walkingMinutes`) and `walking_time_viewed` telemetry event |
-| **e. Authentication** | Email/password login with JWT | `BackendAuthService`, `AuthViewModel`, `KeychainSessionStore`, `LoginView`, `RegisterView`, `ProfileView`; backend `/auth/register`, `/auth/login`, `/auth/me` |
-| **f. External service** | Moviles-Backend REST API | `APIClient`, the shared HTTP client the iOS app uses for every backend request |
+| **b. Type 2 BQ** | Walking Time per Spot (BQ2) | Walking minutes from the backend shown on the live map and the `walking_time_viewed` telemetry event, aggregated by the backend |
+| **c. Context-aware** | Offline data in P2/P3 | `ResponseCache`: levels and spots are saved with their date and served as `fromCache` when there is no signal; the session and pending telemetry events also survive without connection |
+| **d. Smart feature** | Recommended level for the arrival time | Home card with `GET /recommendations/level`: arrival time defaults to now + 20 minutes and the driver can change it; the app suggests the level with the lowest predicted occupancy |
+| **e. Authentication** | Email/password login with JWT | `BackendAuthService`, `AuthViewModel`, `KeychainSessionStore`, `LoginView`, `RegisterView`, `ProfileView`; backend `/auth/register`, `/auth/login`, `/auth/me`; `sessionExpired` notification on 401 |
+| **f. External service** | Moviles-Backend REST API (live data) | `APIClient` and `BackendParkingService`: levels, spots, buildings, predictions, recommended level and nearby lots from the shared backend, so what Android reserves is visible on iOS |
 
 - **Authentication (e):** register, login and logout against our own REST backend. The JWT is stored in the Keychain and the session is restored automatically on launch through `GET /api/v1/auth/me`. In the backend, Nicolas fixed user persistence (registered users were not saved to disk), added `/auth/me` and the optional `name` field, and wrote the automated auth tests.
+
+- **Live data (f) and offline cache (c):** Home loads the level summary from `GET /levels` (and switches to the full-campus view when `campusFull` is true), and the map loads the spots of the selected level from `GET /levels/:code/spots`, refreshing every 5 seconds while it is visible. Each successful response is cached on disk; without signal the app shows the last copy instead of failing.
+
+- **Recommended level (d):** `HomeViewModel` asks `GET /recommendations/level` for the arrival time chosen by the driver (now + 20 minutes by default) and shows the level with the lowest predicted occupancy and its expected percentage.
+
+- **Analytics instrumentation:** besides BQ2, the iOS app sends `map_loaded` (level, duration, success, error type, device model, OS version, platform) for BQ1 and `app_opened` with the session token for BQ3. Telemetry is sent with the token, queued on the device without signal, and retried when the backend answers 429.
 
 - **Sensor (a):** `LocationService` wraps the phone's GPS (CoreLocation). It asks for "When In Use" permission, publishes the live location, and calculates the distance and walking minutes (1.3 m/s) to any coordinate. `ParkedCarStore` saves where the car was parked (coordinates, accuracy, level, spot and time) so Find My Car still works after the app is closed. Since GPS barely works underground, the position is captured when the driver parks or at the entrance, and inside P2/P3 the app shows the last saved position together with the spot code.
 
@@ -580,6 +651,21 @@ Persona Lead Timing | | Telemetry Logging Pipeline
 - **RegisterView:** account creation (name, email, password and confirmation). The button stays disabled until the form is valid and the passwords match.
 
 - **ProfileView:** shows the signed-in user (initials, name, email) and the sign-out button, which clears the Keychain session.
+
+- **HomeView** (with `HomeViewModel`): live level summary from the backend and the recommended-level card with the editable arrival time.
+
+- **ParkingMapView** (with `ParkingMapViewModel`): live spot grid per level, refreshed every 5 seconds while visible, with the walking time of the selected spot.
+
+**Repository and pull requests:**
+
+- iOS repository: https://github.com/nbobadillah/Parkwise
+- [PR #2 — Sprint 2 integration (teammates' views)](https://github.com/nbobadillah/Parkwise/pull/2)
+- [PR #3 — Backend authentication](https://github.com/nbobadillah/Parkwise/pull/3)
+- [PR #4 — GPS location sensor](https://github.com/nbobadillah/Parkwise/pull/4)
+- [PR #5 — BQ2 walking time telemetry](https://github.com/nbobadillah/Parkwise/pull/5)
+- [PR #6 — Live data: models, parking service with offline cache, live map and recommended level](https://github.com/nbobadillah/Parkwise/pull/6)
+- [Moviles-Backend PR #2 — Auth fixes (`/auth/me`, user persistence) and BQ2 walking-time analytics](https://github.com/Andres-acg-source/Moviles-Backend/pull/2)
+
 
 
 
