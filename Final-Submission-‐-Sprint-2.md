@@ -1,22 +1,3 @@
-Listo: Android pasó de 2 diagramas a 6, más detallados que los de iOS, y sin líneas cruzadas. Los 13 diagramas de la wiki se dibujan bien, y los nombres de clases que aparecen son los del código de Moviles-Dart.
-
-- **A. Arquitectura Android:** ahora va por capas igual que el de Nicolás (View, ViewModel, Domain, Infrastructure y dispositivo), con las clases reales de cada capa.
-- **B. Cinco secuencias de Android**, una por cada requisito:
-  - **B.1 Login y restaurar sesión:** autenticación.
-  - **B.2 Mapa en vivo y modo offline:** BQ1, Repository y Circuit Breaker.
-  - **B.3 Reserva, cuenta regresiva y check-in:** BQ6 y el aviso de reserva por vencer (context-aware).
-  - **B.4 Find my car:** el sensor GPS.
-  - **B.5 Campus lleno y parqueaderos cercanos:** BQ4, Navigate y Notify me.
-- **Pipeline:** ahora tiene 5 etapas en filas ordenadas y muestra las tablas reales de PostgreSQL. Le agregué un bullet que dice qué BQ va al equipo y cuál al conductor.
-- **Diagram Rationale:** todos los diagramas tienen ese título, igual que los de Nicolás. La guía dice que un diagrama sin rationale no cuenta.
-- **3.3:** las filas de Rodrigo, Andrés y Fabio dicen en qué diagrama se ve su patrón.
-- **4.1:** agregué una lista de vistas por persona, como la que tiene Nicolás.
-
-Lo de Nicolás está intacto: los diagramas C, D y E, su fila de patrones con el bloque de detalle, y la sección 4.4. Lo comparé línea por línea con la versión anterior.
-
-Revisa que el link del repo de Android (`Andres-acg-source/Moviles-Dart`) sea el correcto. Péguenlo antes de las 5 a.m.; después de esa hora nadie puede tocar la wiki.
-
-````markdown
 # 1. Business Questions
 
 ## 1.1 Overview
@@ -758,4 +739,3 @@ The first version of the backend saved everything in a local JSON file. Nicolas 
 - **HomeView** (with `HomeViewModel`): live level summary from the backend and the recommended-level card with the editable arrival time.
 
 - **ParkingMapView** (with `ParkingMapViewModel`): live spot grid per level, refreshed every 5 seconds while visible, with the walking time of the selected spot.
-````
