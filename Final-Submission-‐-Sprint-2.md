@@ -30,48 +30,12 @@ Both apps send telemetry events, and the backend records reservations, check-ins
 
 ```mermaid
 flowchart LR
-    subgraph Devices["1. Collection on the device"]
-        IOS["iOS app<br/>TelemetryService<br/>offline queue in UserDefaults"]
-        DROID["Android app<br/>TelemetryClient<br/>offline queue in Hive"]
-    end
-
-    subgraph Backend["Moviles-Backend (Node.js and Express)"]
-        subgraph Ingestion["2. Ingestion"]
-            TEL["POST /api/v1/telemetry"]
-            OPS["Levels and reservations endpoints"]
-            SIM["Occupancy simulator"]
-        end
-        STORE[("3. PostgreSQL on Neon<br/>events, reservations, unmet demand,<br/>occupancy snapshots, spot catalog")]
-        subgraph Processing["4. Aggregation per BQ (SQL)"]
-            AGG1["BQ1 load time and failures"]
-            AGG3["BQ3 filter usage"]
-            AGG4["BQ4 unmet demand"]
-            AGG5["BQ5 reservation policy"]
-            AGG2["BQ2 walking minutes"]
-            AGG6["BQ6 personal lead time"]
-        end
-        SUM["GET /api/v1/analytics/summary"]
-        UX["GET /api/v1/levels/:code/spots<br/>GET /api/v1/recommendations/lead-time"]
-    end
-
-    subgraph Consumption["5. Consumption"]
-        TEAM["Team and university<br/>Types 1, 3, 4 and Mixed"]
-        USER["Driver in the app<br/>Type 2"]
-    end
-
-    IOS --> TEL
-    DROID --> TEL
-    IOS --> OPS
-    DROID --> OPS
-    TEL --> STORE
-    OPS --> STORE
-    SIM --> STORE
-    STORE --> AGG1 & AGG3 & AGG4 & AGG5
-    STORE --> AGG2 & AGG6
-    AGG1 & AGG3 & AGG4 & AGG5 --> SUM
-    AGG2 & AGG6 --> UX
-    SUM --> TEAM
-    UX --> USER
+    Apps["1. Collection<br/>iOS and Android apps"] --> Ingest["2. Ingestion<br/>backend endpoints"]
+    Ingest --> DB[("3. Storage<br/>PostgreSQL on Neon")]
+    Sim["Occupancy simulator"] --> DB
+    DB --> SQL["4. Aggregation<br/>one SQL query per BQ"]
+    SQL --> Team["5. Team<br/>/analytics/summary<br/>BQ1, BQ3, BQ4, BQ5"]
+    SQL --> Driver["5. Driver<br/>inside the app<br/>BQ2, BQ6"]
 ```
 
 - Collection: both apps keep the events in a local queue of at most 200 events (UserDefaults in iOS, Hive in Android) and send them when there is a connection, so the events produced underground are not lost.
@@ -100,34 +64,14 @@ The parking data is simulated. The backend includes an occupancy simulator that 
 
 ```mermaid
 flowchart LR
-    subgraph Android["Android app (Flutter), MVVM"]
-        direction TB
-        AV["Screens (widgets)"] --> AVM["ViewModels (ChangeNotifier)"] --> AR["Ports and adapters<br/>(repositories and device services)"]
-        AR <--> AL[("Hive and secure storage")]
+    Android["Android app<br/>Flutter, MVVM"] -->|HTTPS + JSON| Routes
+    IOS["iOS app<br/>SwiftUI, MVVM"] -->|HTTPS + JSON| Routes
+    subgraph Backend["Moviles-Backend on Render"]
+        Routes["Routes<br/>+ JWT"] --> Services["Services"]
+        Services -.->|OccupancySource| Sim["Occupancy<br/>simulator"]
     end
-
-    subgraph IOSApp["iOS app (SwiftUI), MVVM"]
-        direction TB
-        IV["Views (SwiftUI)"] --> IVM["ViewModels (ObservableObject)"] --> IS["Services"]
-        IS <--> IL[("Keychain and UserDefaults")]
-    end
-
-    subgraph Backend["Moviles-Backend (Node.js and Express)"]
-        direction TB
-        R["Routes and JWT middleware<br/>/auth, /levels, /reservations, /predictions,<br/>/recommendations, /telemetry, /analytics, /sim"]
-        S["Services<br/>auth, catalog, reservations, predictions, analytics"]
-        OS["OccupancySource interface"]
-        SIMU["Occupancy simulator"]
-        DB[("PostgreSQL on Neon<br/>users, spots, reservations, events, snapshots")]
-        R --> S
-        S --> DB
-        S --> OS
-        SIMU -. implements .-> OS
-        SIMU --> DB
-    end
-
-    Android -->|HTTP and JSON| Backend
-    IOSApp -->|HTTP and JSON| Backend
+    Services --> DB[("PostgreSQL<br/>on Neon")]
+    Sim --> DB
 ```
 
 Rationale
@@ -158,49 +102,13 @@ The components communicate over HTTP with JSON. Without connection (levels P2 an
 
 ```mermaid
 flowchart TD
-    subgraph Presentation["Presentation (screens and ViewModels)"]
-        Screens["Login, Register, Profile, Home, Level map,<br/>Find a spot, Find my car, Reserve, No spots, Offline"]
-        VMs["One ViewModel per screen (ChangeNotifier)"]
-    end
-
-    subgraph Domain["Domain"]
-        Ports["Ports: AuthRepository, ParkingRepository, ReservationRepository,<br/>VehicleLocator, LocationProvider, ConnectivityPort,<br/>PreferencesStore, Telemetry, DirectionsLauncher"]
-        Entities["Entities: ParkingLevel, ParkingSpot, Reservation, Building,<br/>NearbyLot, ParkedVehicle, CarLocation, AppUser"]
-    end
-
-    subgraph Infrastructure["Infrastructure (adapters)"]
-        Http["HttpParkingRepository, HttpReservationRepository,<br/>HttpAuthRepository, HttpVehicleLocator"]
-        Api["ApiClient with CircuitBreaker"]
-        Geo["GeolocatorLocationProvider (geolocator)"]
-        Net["ConnectivityPlusAdapter (connectivity_plus)"]
-        Maps["UrlLauncherDirections (url_launcher)"]
-        Tel["TelemetryClient"]
-        Session["SessionStore"]
-    end
-
-    subgraph Device["Device"]
-        Hive[("Hive: cache of levels, spots and the open reservation,<br/>parked car, destination, event queue")]
-        Secure[("flutter_secure_storage: JWT")]
-        GPS["GPS sensor"]
-    end
-
-    Backend["Moviles-Backend (REST and JWT)"]
-
-    Screens --> VMs
-    VMs --> Ports
-    Ports --> Entities
-    Http -. implements .-> Ports
-    Geo -. implements .-> Ports
-    Net -. implements .-> Ports
-    Maps -. implements .-> Ports
-    Http --> Api
-    Http <--> Hive
-    Tel --> Api
-    Tel <--> Hive
-    Session <--> Secure
-    Api --> Session
-    Geo --> GPS
-    Api -->|HTTP and JSON| Backend
+    Screens["Screens"] --> VMs["ViewModels<br/>(ChangeNotifier)"]
+    VMs --> Ports["Domain ports"]
+    Ports -.->|implemented by| Adapters["Adapters<br/>HTTP, GPS, network, maps"]
+    Adapters --> Api["ApiClient<br/>+ CircuitBreaker"]
+    Adapters --> Hive[("Hive<br/>cache and events")]
+    Api --> Secure[("Secure storage<br/>JWT")]
+    Api --> Backend["Moviles-Backend"]
 ```
 
 - Each screen has a ViewModel (`ChangeNotifier`) and draws only its state. The ViewModels depend on ports from the domain, not on packages, and all the implementations are created in `app/dependencies.dart`.
@@ -213,39 +121,27 @@ flowchart TD
 sequenceDiagram
     autonumber
     actor Driver
-    participant View as LevelMapScreen
     participant VM as LevelMapViewModel
     participant Repo as ParkingRepository
-    participant CB as ApiClient with CircuitBreaker
-    participant Cache as Hive cache
-    participant API as Moviles-Backend
+    participant Api as ApiClient
+    participant Hive as Hive cache
+    participant API as Backend
 
-    Driver->>View: Opens level P2
-    View->>VM: selectLevel("P2")
-    VM->>Repo: getSpots("P2", destination)
-    Repo->>CB: GET /api/v1/levels/P2/spots
-    alt Circuit closed and the backend answers
-        CB->>API: HTTP request (4 s timeout)
-        API-->>CB: 200 spots with status and walkMinutes
-        CB-->>Repo: spots
-        Repo->>Cache: save copy with timestamp
-        Repo-->>VM: live spots
-        VM-->>View: notifyListeners(), grid in color
-    else Circuit closed and the request fails
-        CB->>API: HTTP request (4 s timeout)
-        API--xCB: no answer (no signal underground)
-        CB->>CB: count failure (opens after 3 in a row)
-        CB-->>Repo: network error
-        Repo->>Cache: read last copy of P2
-        Cache-->>Repo: spots and timestamp
-        Repo-->>VM: cached spots, offline
-        VM-->>View: offline banner with the time of the copy
-    else Circuit open
-        CB-->>Repo: fail fast, no request sent
-        Repo->>Cache: read last copy of P2
-        Cache-->>Repo: spots and timestamp
-        Repo-->>VM: cached spots, offline
-        VM-->>View: offline banner with the time of the copy
+    Driver->>VM: Open level P2
+    VM->>Repo: getSpots("P2")
+    Repo->>Api: GET /levels/P2/spots
+    alt Backend answers
+        Api->>API: Request (4 s timeout)
+        API-->>Api: 200 spots
+        Api-->>Repo: Spots
+        Repo->>Hive: Save copy
+        Repo-->>VM: Live spots
+    else No signal or circuit open
+        Api-->>Repo: Network error
+        Repo->>Hive: Read last copy
+        Hive-->>Repo: Spots + time
+        Repo-->>VM: Cached spots
+        VM-->>Driver: Offline banner
     end
 ```
 
@@ -420,40 +316,26 @@ sequenceDiagram
     autonumber
     actor Driver
     participant App as App (Android or iOS)
-    participant VM as Reservation ViewModel
     participant API as Moviles-Backend
-    participant Res as Reservation service
     participant DB as PostgreSQL
-    participant Other as Other users' apps
 
-    Driver->>App: Selects spot P1-B-01 and taps "Reserve"
-    App->>VM: reserve("P1-B-01")
-    VM->>API: POST /api/v1/reservations {spotId: "P1-B-01"} (Bearer JWT)
-    API->>Res: create(userId, "P1-B-01")
-    Res->>DB: BEGIN
-    Res->>DB: UPDATE spots SET status = reserved WHERE id = P1-B-01 AND status = free
-    alt 1 row updated and the user has no active reservation
-        Res->>DB: INSERT reservation (expiresAt = now + 15 min)
-        Res->>DB: COMMIT
-        Res-->>API: reservation
-        API-->>VM: 201 {id, spotId, expiresAt}
-        VM-->>App: countdown from expiresAt
-        Other->>API: GET /api/v1/levels/P1/spots (every 5 s)
-        API-->>Other: P1-B-01 reserved
-    else 0 rows updated, or the user already has an active reservation
-        Res->>DB: ROLLBACK
-        Res-->>API: conflict
-        API-->>VM: 409 Conflict
-        VM-->>App: "Spot taken, choose another"
+    Driver->>App: Reserve spot P1-B-01
+    App->>API: POST /reservations
+    API->>DB: Update the spot only if it is free
+    alt The spot was free
+        API->>DB: Insert reservation (15 min)
+        API-->>App: 201 + expiresAt
+        App-->>Driver: Countdown
+    else Someone took it first
+        API-->>App: 409 Conflict
+        App-->>Driver: "Spot taken, choose another"
     end
-
-    alt Driver arrives and taps "I parked"
+    alt Driver arrives
         Driver->>App: I parked
-        App->>API: POST /api/v1/reservations/{id}/check-in
-        API->>DB: reservation fulfilled, spot occupied
-        App->>App: save the GPS position of the car
-    else The countdown reaches zero
-        Note over Res,DB: Next simulator tick: reservation expired, spot free again
+        App->>API: POST /reservations/:id/check-in
+        API->>DB: Reservation fulfilled
+    else Countdown reaches zero
+        Note over API,DB: The simulator expires it and frees the spot
     end
 ```
 
@@ -464,21 +346,12 @@ sequenceDiagram
 ### G. Occupancy Simulation
 
 ```mermaid
-flowchart TD
-    Tick["Every 60 seconds"] --> Expire["Expire reservations whose hold ended"]
-    Expire --> Level["For each level P1, P2, P3"]
-    Level --> Target["Target = hourly profile of the weekday, plus or minus 5%"]
-    Target --> Free["Consider only spots without a user and without an open reservation"]
-    Free --> Compare{"Occupied spots compared with the target"}
-    Compare -->|below| Fill["Occupy random free spots (source = sim)"]
-    Compare -->|above| Release["Free random spots occupied by sim"]
-    Compare -->|equal| Drivers["Simulated drivers create reservations,<br/>some check in and some let them expire"]
-    Fill --> Drivers
-    Release --> Drivers
-    Drivers --> Snap{"New 15 minute slot?"}
-    Snap -->|yes| Save["Save an occupancy snapshot per level"]
-    Snap -->|no| Wait["Wait for the next tick"]
-    Save --> Wait
+flowchart LR
+    Tick["Every 60 s"] --> Expire["Expire old<br/>reservations"]
+    Expire --> Target["Target per level<br/>(hourly profile)"]
+    Target --> Adjust["Occupy or free<br/>sim spots"]
+    Adjust --> Res["Simulated<br/>reservations"]
+    Res --> Snap["Snapshot<br/>every 15 min"]
 ```
 
 - Only the drivers who do not use ParkWise are simulated, and the simulator never overwrites a reservation or a check-in made from the apps.
