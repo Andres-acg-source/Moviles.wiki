@@ -683,59 +683,32 @@ The occupancy of the spots is simulated by the backend. Reservations, check-ins,
 - **Rodrigo García:** Login and Register (inline validation and backend errors), Find a spot (filters and recommended spot) and Reserve (countdown, check-in and best time to reserve).
 - **Andrés Cáceres:** Home (level summary, destination, forecast and recommended level) and Level map (live grid per zone with the offline banner).
 - **Fabio Higuera:** No campus spots (nearby lots, directions and Notify me), Find my car (distance and walking minutes), Offline (saved copy and open reservation) and Profile (history and sign out).
-
 ## 4.2 iOS App (Swift)
 
 | Requirement | Feature | Contribution |
 | :--- | :--- | :--- |
-| a. Sensor | Find My Car with GPS | Nicolas: `LocationService` and `ParkedCarStore`. **Julián: permission explanation and car position saved at check-in. Felipe: `FindCarView` with live distance and walking minutes.** |
-| b. Type 2 BQ | Walking time per spot (BQ2) | Nicolas: walking minutes on the live map and `walking_time_viewed`. **Julián: destination building selector. Felipe: Find Spot list sorted by walking minutes.** |
-| c. Context-aware | Offline data and campus full | Nicolas: levels and spots cached on disk and the session kept without connection. **Julián: `CampusFullView` with the nearby lots. Felipe: offline banner with `NWPathMonitor`.** |
-| d. Smart feature | Recommendations and forecast | Nicolas: recommended level for the arrival time. **Julián: forecast from `/predictions`. Felipe: recommended spot for the selected filter.** |
-| e. Authentication | Email and password with JWT | Nicolas: `BackendAuthService`, Keychain session, Login, Register and Profile. **Julián: sign-out on 401. Felipe: signed-in user on Home and history on Profile.** |
-| f. External service | Live data and reservations on Moviles-Backend | Nicolas: `APIClient` and `BackendParkingService`. **Julián: reservation with countdown and 409. Felipe: check-in and "I left".** |
+| a. Sensor | Find My Car with GPS (CoreLocation) | Nicolas: `LocationService` (location permission, live location, distance and walking time) and `ParkedCarStore` (saves the car position on the device). **Julián: permission explanation and car position saved at check-in. Felipe: `FindCarView` with live distance and walking minutes.** |
+| b. Type 2 BQ | Walking time per spot (BQ2) | Nicolas: walking minutes from the backend shown on the live map and the `walking_time_viewed` telemetry event, aggregated by the backend. **Julián: destination building selector. Felipe: Find Spot list sorted by walking minutes.** |
+| c. Context-aware | Offline data and campus full | Nicolas: `ResponseCache` saves levels and spots with their date and serves them as `fromCache` when there is no signal; the session and pending telemetry events also survive without connection. **Julián: `CampusFullView` with the nearby lots. Felipe: offline banner with `NWPathMonitor`.** |
+| d. Smart feature | Recommendations and forecast | Nicolas: Home card with `GET /recommendations/level`; the arrival time defaults to now + 20 minutes, the driver can change it, and the app suggests the level with the lowest predicted occupancy. **Julián: forecast from `/predictions`. Felipe: recommended spot for the selected filter.** |
+| e. Authentication | Email and password with JWT | Nicolas: `BackendAuthService`, `AuthViewModel` and `KeychainSessionStore`; register, login and logout against `/auth`, session restored on launch with `GET /auth/me`, and `sessionExpired` notification on 401. **Julián: logout clears the saved reservation and parked car, so the next account does not see them. Felipe: signed-in user on Home and history on Profile.** |
+| f. External service | Live data and reservations on Moviles-Backend | Nicolas: `APIClient` and `BackendParkingService`: levels, spots, buildings, predictions, recommended level and nearby lots from the shared backend, so what Android reserves is visible on iOS. **Julián: reservation with countdown and 409. Felipe: check-in and "I left".** |
 
-Views: Nicolas Bobadilla (Login, Register, Profile, Home, Parking map), Julián Bohórquez (Campus full, Reserve spot) and Felipe Sales (Find spot, Find car).
+- **Sensor (a):** since GPS barely works underground, the position is captured when the driver parks or at the entrance, and inside P2/P3 the app shows the last saved position together with the spot code.
+- **Analytics instrumentation:** besides BQ2, the iOS app sends `map_loaded` (level, duration, success, error type, device model, OS version, platform) for BQ1 and `app_opened` with the session token for BQ3. Telemetry is sent with the token, queued on the device without signal, and retried when the backend answers 429. **Felipe: `filter_applied` from Find Spot (BQ3). Julián: rounded zone sent with `GET /levels` (BQ4).**
+
+**Views implemented (iOS):**
+
+- **Nicolas Bobadilla:** Login (inline validation, loading state and error banners mapped from the backend), Register (the button stays disabled until the form is valid and the passwords match), Profile (signed-in user and sign out, which clears the Keychain session), Home (live level summary and recommended-level card with the editable arrival time) and Parking map (live spot grid per level, refreshed every 5 seconds while visible, with the walking time of the selected spot).
+- **Julián Bohórquez:** **Campus full (nearby lots) and Reserve spot (countdown and 409 messages).**
+- **Felipe Sales:** **Find spot (filters and list sorted by walking minutes) and Find car (distance and walking minutes).**
 
 ## 4.3 Shared Backend
 
-The first version of the backend saved everything in a local JSON file. Nicolas Bobadilla fixed the user persistence and added `/auth/me` and the BQ2 summary. In this sprint Rodrigo García moved it to PostgreSQL on Neon and deployed it on Render, with:
+The first version of the backend saved everything in a local JSON file. Nicolas Bobadilla fixed the user persistence (registered users were not saved to disk) and added `/auth/me`, the optional `name` field, the BQ2 summary and the automated auth tests. In this sprint Rodrigo García moved it to PostgreSQL on Neon and deployed it on Render, with:
 
 - Database with versioned migrations and an initial seed: levels P1, P2 and P3 (156 spots), four destination buildings and two nearby lots.
 - Security: JWT required in production, passwords hashed with scrypt and rate limits on login, register and telemetry.
 - Atomic reservations with expiration after 15 minutes, check-in, release, history and parked vehicle.
 - Occupancy simulator, forecast, recommendations and one SQL query per BQ.
 - 48 automated tests and the API contract in `docs/API.md`, which both apps follow.
-
-## 4.4 iOS App — Features Implemented by Nicolas Bobadilla
-
-| Requirement | Feature | Contribution |
-| :--- | :--- | :--- |
-| **a. Sensor** | Find My Car with GPS (CoreLocation) | `LocationService` (location permission, live location, distance and walking time) and `ParkedCarStore` (saves the car position on the device) |
-| **b. Type 2 BQ** | Walking Time per Spot (BQ2) | Walking minutes from the backend shown on the live map and the `walking_time_viewed` telemetry event, aggregated by the backend |
-| **c. Context-aware** | Offline data in P2/P3 | `ResponseCache`: levels and spots are saved with their date and served as `fromCache` when there is no signal; the session and pending telemetry events also survive without connection |
-| **d. Smart feature** | Recommended level for the arrival time | Home card with `GET /recommendations/level`: arrival time defaults to now + 20 minutes and the driver can change it; the app suggests the level with the lowest predicted occupancy |
-| **e. Authentication** | Email/password login with JWT | `BackendAuthService`, `AuthViewModel`, `KeychainSessionStore`, `LoginView`, `RegisterView`, `ProfileView`; backend `/auth/register`, `/auth/login`, `/auth/me`; `sessionExpired` notification on 401 |
-| **f. External service** | Moviles-Backend REST API (live data) | `APIClient` and `BackendParkingService`: levels, spots, buildings, predictions, recommended level and nearby lots from the shared backend, so what Android reserves is visible on iOS |
-
-- **Authentication (e):** register, login and logout against our own REST backend. The JWT is stored in the Keychain and the session is restored automatically on launch through `GET /api/v1/auth/me`. In the backend, Nicolas fixed user persistence (registered users were not saved to disk), added `/auth/me` and the optional `name` field, and wrote the automated auth tests.
-
-- **Live data (f) and offline cache (c):** Home loads the level summary from `GET /levels` (and switches to the full-campus view when `campusFull` is true), and the map loads the spots of the selected level from `GET /levels/:code/spots`, refreshing every 5 seconds while it is visible. Each successful response is cached on disk; without signal the app shows the last copy instead of failing.
-
-- **Recommended level (d):** `HomeViewModel` asks `GET /recommendations/level` for the arrival time chosen by the driver (now + 20 minutes by default) and shows the level with the lowest predicted occupancy and its expected percentage.
-
-- **Analytics instrumentation:** besides BQ2, the iOS app sends `map_loaded` (level, duration, success, error type, device model, OS version, platform) for BQ1 and `app_opened` with the session token for BQ3. Telemetry is sent with the token, queued on the device without signal, and retried when the backend answers 429.
-
-- **Sensor (a):** `LocationService` wraps the phone's GPS (CoreLocation). It asks for "When In Use" permission, publishes the live location, and calculates the distance and walking minutes (1.3 m/s) to any coordinate. `ParkedCarStore` saves where the car was parked (coordinates, accuracy, level, spot and time) so Find My Car still works after the app is closed. Since GPS barely works underground, the position is captured when the driver parks or at the entrance, and inside P2/P3 the app shows the last saved position together with the spot code.
-
-**Views implemented (iOS):**
-
-- **LoginView:** email and password sign-in with inline validation, a loading state and error banners mapped from the backend (wrong credentials, no connection).
-
-- **RegisterView:** account creation (name, email, password and confirmation). The button stays disabled until the form is valid and the passwords match.
-
-- **ProfileView:** shows the signed-in user (initials, name, email) and the sign-out button, which clears the Keychain session.
-
-- **HomeView** (with `HomeViewModel`): live level summary from the backend and the recommended-level card with the editable arrival time.
-
-- **ParkingMapView** (with `ParkingMapViewModel`): live spot grid per level, refreshed every 5 seconds while visible, with the walking time of the selected spot.
