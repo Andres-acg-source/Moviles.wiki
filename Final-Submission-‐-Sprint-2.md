@@ -705,7 +705,7 @@ The occupancy of the spots is simulated by the backend. Reservations, check-ins,
 
 ## 4.3 Shared Backend
 
-The first version of the backend saved everything in a local JSON file. Nicolas Bobadilla fixed the user persistence (registered users were not saved to disk) and added `/auth/me`, the optional `name` field, the BQ2 summary and the automated auth tests. In this sprint Rodrigo García moved it to PostgreSQL on Neon and deployed it on Render, with:
+ PostgreSQL on Neon and deployed it on Render, with:
 
 - Database with versioned migrations and an initial seed: levels P1, P2 and P3 (156 spots), four destination buildings and two nearby lots.
 - Security: JWT required in production, passwords hashed with scrypt and rate limits on login, register and telemetry.
