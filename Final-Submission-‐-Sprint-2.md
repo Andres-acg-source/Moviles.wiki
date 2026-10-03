@@ -1,3 +1,11 @@
+**Repositories**
+
+| Component | Repository |
+| :--- | :--- |
+| Android app (Flutter) | https://github.com/Rodri45/Moviles-Dart |
+| iOS app (SwiftUI) | https://github.com/nbobadillah/Parkwise |
+| Shared backend (Node.js) | https://github.com/Andres-acg-source/Moviles-Backend |
+
 # 1. Business Questions
 
 ## 1.1 Overview
@@ -12,8 +20,8 @@ ParkWise is not connected to the university's parking gates or to any external l
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | BQ1 | What is the loading time of the interactive floor map and the rate of failed loads, by device model, OS version and parking level (P1, P2, P3)? | Type 1 | Yes | P2 and P3 have weak or no signal. Knowing which levels and phones load slowly or fail tells us where to improve the cache and the timeouts. | Andrés Cáceres | `map_loaded` event in both apps, `GET /analytics/summary` |
 | BQ2 | What is the walking time from each available spot, or from the driver's current position, to the parked car or the destination entrance? | Type 2 | Yes | Drivers pick a spot by how far they will have to walk to class. Showing minutes instead of meters answers that directly, and the telemetry tells us how often drivers rely on it and which levels produce the longest walks. | Nicolas Bobadilla | `walkMinutes` of every spot, `walking_time_viewed` event, live map in iOS |
-| BQ3 | How many times per month does an active user apply each filter (Available, VIP, Electric, Accessible), and what percentage of users has never used one of them? | Type 3 | Yes | Each filter takes space and code. A filter that is almost never used can be merged with another or removed. | Felipe Sales | `filter_applied` and `app_opened` events from Android, **`filter_applied` from Find Spot in iOS**, `GET /analytics/summary` |
-| BQ4 | How many availability queries find no free spot on campus, by time slot and by the user's origin zone? | Type 4 | Yes (changed) | It measures the demand the campus cannot absorb, which could support more capacity, transport incentives or agreements with nearby lots. | Julián Bohórquez | Rounded zone sent to `GET /levels` from Android, **rounded zone sent from the iOS app**, `GET /analytics/summary` |
+| BQ3 | How many times per month does an active user apply each filter (Available, VIP, Electric, Accessible), and what percentage of users has never used one of them? | Type 3 | Yes | Each filter takes space and code. A filter that is almost never used can be merged with another or removed. | Felipe Sales | `filter_applied` and `app_opened` events from Android, **`filter_applied` from Find Spot in iOS** \*(por completar), `GET /analytics/summary` |
+| BQ4 | How many availability queries find no free spot on campus, by time slot and by the user's origin zone? | Type 4 | Yes (changed) | It measures the demand the campus cannot absorb, which could support more capacity, transport incentives or agreements with nearby lots. | Julián Bohórquez | Rounded zone sent to `GET /levels` from Android, **rounded zone sent from the iOS app** \*(por completar), `GET /analytics/summary` |
 | BQ5 | Given the predicted occupancy and the no-show rate per level and time slot, what reservation window and how many held spots maximize fulfilled reservations? | Type * (3 and 4) | Yes (changed) | It balances guaranteed spots against spots that stay empty because the driver never arrived. | Fabio Higuera | Reservations and snapshots, `GET /analytics/summary` |
 | BQ6 | How far in advance should this specific user reserve so the reservation is still valid on arrival, based on their own travel history? | Type 2 | Yes | It prevents expired reservations and spots held longer than needed. | Rodrigo García | `GET /recommendations/lead-time`, Reserve screen in Android |
 
@@ -136,7 +144,7 @@ The components communicate over HTTP with JSON. Without connection (levels P2 an
 
 ### A. Android App Architecture (Flutter · MVVM + Ports and Adapters)
 
-Repository: https://github.com/Andres-acg-source/Moviles-Dart
+Repository: https://github.com/Rodri45/Moviles-Dart
 
 ```mermaid
 flowchart TD
@@ -646,8 +654,8 @@ flowchart LR
 | Andrés Cáceres (Android) | Performance and availability: maintain multiple copies of data | Repository | Repository layer (Android) | P2 and P3 have no signal. `ParkingRepository` saves every answer in Hive with its time and returns that copy when the backend cannot be reached, so the ViewModels never know where the data came from. See diagram B.2. |
 | Fabio Higuera (Android) | Availability: detect faults with a timeout and recover | Circuit Breaker | Network client (Android) | Underground, every request would wait for its timeout. After three failures in a row the breaker stops calling the backend for 30 seconds, so the app answers at once from the cache. See diagram B.2. |
 | **Nicolas Bobadilla (iOS)** | **Security:** Authenticate actors (JWT) & protect stored credentials (Keychain) | **Facade** | Service Layer (iOS) | **Why:** `BackendAuthService`, `BackendParkingService` and `LocationService` expose a few simple methods (`signIn`, `restoreSession`, `levels`, `spots`, `recommendedLevel`, `start`, `walkingMinutes`) and hide `URLSession`, the Keychain, the disk cache and `CLLocationManager`. The views and ViewModels don't depend on those frameworks, and the implementation can change, as it did from Firebase to our backend, without touching the UI. |
-| Julián Bohórquez (iOS) | Correctness under concurrency: resource locking | Observer | ViewModel layer (iOS) | The lock is the conditional update in the backend (section F). **The app waits for its answer, shows the 409 messages, and `ReservationViewModel` publishes the status and the countdown to every view that observes it.** |
-| Felipe Sales (iOS) | Availability: graceful degradation without network | Strategy | ViewModel layer (iOS, Find Spot) | **Each filter is an interchangeable strategy (`SpotFilter`), so adding or removing one, as BQ3 may decide, does not change the search code. Without network, the view keeps the last spots received with an offline banner.** |
+| Julián Bohórquez (iOS) | Correctness under concurrency: resource locking | Observer | ViewModel layer (iOS) | The lock is the conditional update in the backend (section F). **The app waits for its answer, shows the 409 messages, and `ReservationViewModel` publishes the status and the countdown to every view that observes it.** \*(por completar) |
+| Felipe Sales (iOS) | Availability: graceful degradation without network | Strategy | ViewModel layer (iOS, Find Spot) | **Each filter is an interchangeable strategy (`SpotFilter`), so adding or removing one, as BQ3 may decide, does not change the search code. Without network, the view keeps the last spots received with an offline banner.** \*(por completar) |
 
 #### Nicolas Bobadilla (iOS) — Security & Service Layer
 
@@ -683,29 +691,32 @@ The occupancy of the spots is simulated by the backend. Reservations, check-ins,
 - **Rodrigo García:** Login and Register (inline validation and backend errors), Find a spot (filters and recommended spot) and Reserve (countdown, check-in and best time to reserve).
 - **Andrés Cáceres:** Home (level summary, destination, forecast and recommended level) and Level map (live grid per zone with the offline banner).
 - **Fabio Higuera:** No campus spots (nearby lots, directions and Notify me), Find my car (distance and walking minutes), Offline (saved copy and open reservation) and Profile (history and sign out).
+
 ## 4.2 iOS App (Swift)
 
 | Requirement | Feature | Contribution |
 | :--- | :--- | :--- |
-| a. Sensor | Find My Car with GPS (CoreLocation) | Nicolas: `LocationService` (location permission, live location, distance and walking time) and `ParkedCarStore` (saves the car position on the device). **Julián: permission explanation and car position saved at check-in. Felipe: `FindCarView` with live distance and walking minutes.** |
-| b. Type 2 BQ | Walking time per spot (BQ2) | Nicolas: walking minutes from the backend shown on the live map and the `walking_time_viewed` telemetry event, aggregated by the backend. **Julián: destination building selector. Felipe: Find Spot list sorted by walking minutes.** |
-| c. Context-aware | Offline data and campus full | Nicolas: `ResponseCache` saves levels and spots with their date and serves them as `fromCache` when there is no signal; the session and pending telemetry events also survive without connection. **Julián: `CampusFullView` with the nearby lots. Felipe: offline banner with `NWPathMonitor`.** |
-| d. Smart feature | Recommendations and forecast | Nicolas: Home card with `GET /recommendations/level`; the arrival time defaults to now + 20 minutes, the driver can change it, and the app suggests the level with the lowest predicted occupancy. **Julián: forecast from `/predictions`. Felipe: recommended spot for the selected filter.** |
-| e. Authentication | Email and password with JWT | Nicolas: `BackendAuthService`, `AuthViewModel` and `KeychainSessionStore`; register, login and logout against `/auth`, session restored on launch with `GET /auth/me`, and `sessionExpired` notification on 401. **Julián: logout clears the saved reservation and parked car, so the next account does not see them. Felipe: signed-in user on Home and history on Profile.** |
-| f. External service | Live data and reservations on Moviles-Backend | Nicolas: `APIClient` and `BackendParkingService`: levels, spots, buildings, predictions, recommended level and nearby lots from the shared backend, so what Android reserves is visible on iOS. **Julián: reservation with countdown and 409. Felipe: check-in and "I left".** |
+| a. Sensor | Find My Car with GPS (CoreLocation) | Nicolas: `LocationService` (location permission, live location, distance and walking time) and `ParkedCarStore` (saves the car position on the device). **Julián: permission explanation and car position saved at check-in.** \*(por completar) **Felipe: `FindCarView` with live distance and walking minutes.** \*(por completar) |
+| b. Type 2 BQ | Walking time per spot (BQ2) | Nicolas: walking minutes from the backend shown on the live map and the `walking_time_viewed` telemetry event, aggregated by the backend. **Julián: destination building selector.** \*(por completar) **Felipe: Find Spot list sorted by walking minutes.** \*(por completar) |
+| c. Context-aware | Offline data and campus full | Nicolas: `ResponseCache` saves levels and spots with their date and serves them as `fromCache` when there is no signal; the session and pending telemetry events also survive without connection. **Julián: `CampusFullView` with the nearby lots.** \*(por completar) **Felipe: offline banner with `NWPathMonitor`.** \*(por completar) |
+| d. Smart feature | Recommendations and forecast | Nicolas: Home card with `GET /recommendations/level`; the arrival time defaults to now + 20 minutes, the driver can change it, and the app suggests the level with the lowest predicted occupancy. **Julián: forecast from `/predictions`.** \*(por completar) **Felipe: recommended spot for the selected filter.** \*(por completar) |
+| e. Authentication | Email and password with JWT | Nicolas: `BackendAuthService`, `AuthViewModel` and `KeychainSessionStore`; register, login and logout against `/auth`, session restored on launch with `GET /auth/me`, and `sessionExpired` notification on 401. **Julián: logout clears the saved reservation and parked car, so the next account does not see them.** \*(por completar) **Felipe: signed-in user on Home and history on Profile.** \*(por completar) |
+| f. External service | Live data and reservations on Moviles-Backend | Nicolas: `APIClient` and `BackendParkingService`: levels, spots, buildings, predictions, recommended level and nearby lots from the shared backend, so what Android reserves is visible on iOS. **Julián: reservation with countdown and 409.** \*(por completar) **Felipe: check-in and "I left".** \*(por completar) |
 
 - **Sensor (a):** since GPS barely works underground, the position is captured when the driver parks or at the entrance, and inside P2/P3 the app shows the last saved position together with the spot code.
-- **Analytics instrumentation:** besides BQ2, the iOS app sends `map_loaded` (level, duration, success, error type, device model, OS version, platform) for BQ1 and `app_opened` with the session token for BQ3. Telemetry is sent with the token, queued on the device without signal, and retried when the backend answers 429. **Felipe: `filter_applied` from Find Spot (BQ3). Julián: rounded zone sent with `GET /levels` (BQ4).**
+- **Analytics instrumentation:** besides BQ2, the iOS app sends `map_loaded` (level, duration, success, error type, device model, OS version, platform) for BQ1 and `app_opened` with the session token for BQ3. Telemetry is sent with the token, queued on the device without signal, and retried when the backend answers 429. **Felipe: `filter_applied` from Find Spot (BQ3).** \*(por completar) **Julián: rounded zone sent with `GET /levels` (BQ4).** \*(por completar)
 
 **Views implemented (iOS):**
 
 - **Nicolas Bobadilla:** Login (inline validation, loading state and error banners mapped from the backend), Register (the button stays disabled until the form is valid and the passwords match), Profile (signed-in user and sign out, which clears the Keychain session), Home (live level summary and recommended-level card with the editable arrival time) and Parking map (live spot grid per level, refreshed every 5 seconds while visible, with the walking time of the selected spot).
-- **Julián Bohórquez:** **Campus full (nearby lots) and Reserve spot (countdown and 409 messages).**
-- **Felipe Sales:** **Find spot (filters and list sorted by walking minutes) and Find car (distance and walking minutes).**
+- **Julián Bohórquez:** **Campus full (nearby lots) and Reserve spot (countdown and 409 messages).** \*(por completar)
+- **Felipe Sales:** **Find spot (filters and list sorted by walking minutes) and Find car (distance and walking minutes).** \*(por completar)
 
 ## 4.3 Shared Backend
 
- PostgreSQL on Neon and deployed it on Render, with:
+Repository: https://github.com/Andres-acg-source/Moviles-Backend
+
+PostgreSQL on Neon and deployed it on Render, with:
 
 - Database with versioned migrations and an initial seed: levels P1, P2 and P3 (156 spots), four destination buildings and two nearby lots.
 - Security: JWT required in production, passwords hashed with scrypt and rate limits on login, register and telemetry.
