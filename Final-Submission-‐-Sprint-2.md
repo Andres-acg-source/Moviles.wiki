@@ -711,7 +711,7 @@ The occupancy of the spots is simulated by the backend. Reservations, check-ins,
 
 - **Nicolas Bobadilla:** Login (inline validation, loading state and error banners mapped from the backend), Register (the button stays disabled until the form is valid and the passwords match), Profile (signed-in user and sign out, which clears the Keychain session), Home (live level summary and recommended-level card with the editable arrival time) and Parking map (live spot grid per level, refreshed every 5 seconds while visible, with the walking time of the selected spot).
 - **Julián Bohórquez:** Campus full (real nearby lots from the backend, dropping any availability figures or badges the contract doesn't provide) and Reserve spot (Confirm reservation creates a real reservation, live countdown from the server's expiresAt, distinct messages for both 409 cases, check-in/release actions on the same button, and history pulled from the backend).
-- **Felipe Sales:** Find spot (filters and list sorted by walking minutes) and Find car (distance and walking minutes).
+- **Felipe Sales:** Find Spot (filter selection for Available, VIP, Electric and Accessible spots, filtering, recommended spot based on the shortest walking time, search by spot code/zone/level, and results sorted by walking minutes) and Find Car (the parked car location, the current distance to the car, the time walking estimation, level and spot information, and fallback to the locally stored parking position when backend data is unavailable for network disconection).
 
 ## 4.3 Shared Backend
 
