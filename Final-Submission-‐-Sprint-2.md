@@ -1,10 +1,11 @@
-**Repositories**
+**Repositories and project tracking**
 
-| Component | Repository |
+| Item | Link |
 | :--- | :--- |
 | Android app (Flutter) | https://github.com/Rodri45/Moviles-Dart |
 | iOS app (SwiftUI) | https://github.com/nbobadillah/Parkwise |
 | Backend | https://github.com/Andres-acg-source/Moviles-Backend |
+| Sprint 2 milestone (closed issues) | https://github.com/Andres-acg-source/Moviles/milestone/7?closed=1 |
 
 # 1. Business Questions
 
