@@ -726,4 +726,4 @@ PostgreSQL on Neon and deployed it on Render, with:
 
 # 5. Ethics Video
 
-### [CLICK HERE TO GO TO THE ETHICS VIDEO](https://uniandes-my.sharepoint.com/:v:/g/personal/l_sales_uniandes_edu_co/IQCNHSgwu3fhRo7ooOiUb1GRAXd4OknuAz88TKS01JidNGk)
+### [CLICK HERE TO GO TO THE ETHICS VIDEO FOR THE SPRINT #2](https://uniandes-my.sharepoint.com/:v:/g/personal/l_sales_uniandes_edu_co/IQCNHSgwu3fhRo7ooOiUb1GRAXd4OknuAz88TKS01JidNGk)
