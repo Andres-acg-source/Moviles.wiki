@@ -723,3 +723,7 @@ PostgreSQL on Neon and deployed it on Render, with:
 - Security: JWT required in production, passwords hashed with scrypt and rate limits on login, register and telemetry.
 - Atomic reservations with expiration after 15 minutes, check-in, release, history and parked vehicle.
 - Occupancy simulator, forecast, recommendations and one SQL query per BQ.
+
+# 5. Ethics Video
+
+### [CLICK HERE TO GO TO THE ETHICS VIDEO](https://uniandes-my.sharepoint.com/:v:/g/personal/l_sales_uniandes_edu_co/IQCNHSgwu3fhRo7ooOiUb1GRAXd4OknuAz88TKS01JidNGk)
