@@ -722,4 +722,3 @@ PostgreSQL on Neon and deployed it on Render, with:
 - Security: JWT required in production, passwords hashed with scrypt and rate limits on login, register and telemetry.
 - Atomic reservations with expiration after 15 minutes, check-in, release, history and parked vehicle.
 - Occupancy simulator, forecast, recommendations and one SQL query per BQ.
-- 48 automated tests and the API contract in `docs/API.md`, which both apps follow.
