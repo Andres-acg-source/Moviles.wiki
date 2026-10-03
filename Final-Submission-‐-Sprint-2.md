@@ -4,7 +4,7 @@
 | :--- | :--- |
 | Android app (Flutter) | https://github.com/Rodri45/Moviles-Dart |
 | iOS app (SwiftUI) | https://github.com/nbobadillah/Parkwise |
-| Shared backend (Node.js) | https://github.com/Andres-acg-source/Moviles-Backend |
+| Backend | https://github.com/Andres-acg-source/Moviles-Backend |
 
 # 1. Business Questions
 
