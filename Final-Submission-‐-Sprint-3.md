@@ -116,8 +116,8 @@ All the business questions are in one dashboard at `https://parkwise-api-a1f0.on
 
 | BQ | Data collected | How it is computed |
 | :--- | :--- | :--- |
-| BQ7 | `availability_viewed` when Find a spot shows the spots, `spot_selected`, `reserve_confirm_tapped`, `reserve_failed` with its reason, and the reservations created by users | The unit is one user on one Bogotá day. A step only counts if the previous one happened that day. The last step comes from the reservations table, so a lost or repeated event cannot change it. Count per step, share kept from the previous step, step with the biggest drop, reasons of the failures and the last 14 days |
-| BQ8 | `forecast_viewed` (`platform`, `screen`, `arrivalSlot`, `source`) when the driver opens the forecast or changes the arrival time, the live views of BQ1 and BQ7, and the reservations with check-in | One user on one Bogotá day. The day is planned if the forecast was viewed before the first live view, and live only if not. It ended parked if a reservation of that day was checked in. Share of each group and parking rate of each group, by platform, last 28 days |
+| BQ7 | `availability_viewed` when Find a spot or the Level map shows spots that come from the server, `spot_selected`, `reserve_confirm_tapped`, `reserve_failed` with its reason, and the reservations created by users | The unit is one user on one Bogotá day. A step only counts if the previous one happened that day. The last step comes from the reservations table, so a lost or repeated event cannot change it. Count per step, share kept from the previous step, step with the biggest drop, reasons of the failures and the last 14 days |
+| BQ8 | `forecast_viewed` (`platform`, `source`) when Home shows the forecast or the driver changes the arrival time, `availability_viewed` and the successful loads of `map_loaded`, and the reservations with check-in. Every event carries the time it happened on the phone, so an event that waited in the queue keeps its day | One user on one Bogotá day. The day is planned if the forecast was viewed before the first live view, and live only if not. It ended parked if a reservation of that day was checked in. Share of each group and parking rate of each group |
 | BQ9 | `lot_redirected` (`lotId`) when the driver taps Navigate, and `lot_arrival_confirmed` (`lotId`, `parked`, `minutesAfter`) when the driver answers the question | Per lot and hour of the redirect: redirects, answers, confirmed as parked, and the share parked among the answers, last 28 days |
 | BQ10 | Occupancy snapshots of the last four weeks, and `forecast_viewed` from iOS | The prediction is the average occupancy of the same weekday and 15-minute slot in the four previous weeks. To check it, every snapshot of the last 7 days is compared with the prediction it had, and the average error is shown per level |
 | BQ11 | `reservation_request` (`action`, `durationMs`, `success`, `status`, `deviceModel`, `osVersion`), `reserve_opened` and `app_crash` (`screen`, `deviceModel`, `osVersion`) | Median and 90th percentile of the response time per action, share of failed requests, and crashes per 100 openings of the Reserve screen, by device and OS version |
@@ -163,9 +163,9 @@ These are the strategies we use, with the names we give them in the tables:
 | Find a spot | Rodrigo García | EC1, EC3 | The list comes from the last copy of the three levels, with its time. Filters, search and the recommended spot are computed on the phone, and the driver can still choose a spot and go to Reserve. | Network, then saved copy. Local computation | The driver can still decide where to go, and the time of the copy says how old it is. |
 | Reserve | Rodrigo García | EC1, EC2, EC5 | "I parked" and "I left" are saved in a local queue and the screen shows the result at once. A banner says how many actions are waiting. The queue is sent in order when the signal returns. The countdown keeps running with the time set by the server. Creating a reservation needs the server, so the button is off and the chosen spot stays selected. | Local queue with optimistic update. Online only for new reservations | The check-in happens where there is no signal, so it cannot depend on it. A new reservation is different: two phones could take the same spot, so only the server can confirm it. |
 | Home | Andrés Cáceres | EC1, EC4, EC5 | The level summary and the forecast of the day come from the phone, with the time they were saved. The recommended level for the chosen arrival time is computed on the phone from the saved forecast, so changing the time still works. Everything reloads by itself when the signal returns. | Network, then saved copy. Local computation | The forecast changes slowly, so a copy from the same morning is still useful to plan the arrival. |
-| Level map | Andrés Cáceres | EC1, EC3, EC5 | The map shows the saved copy of the level with its time. The refresh every 5 seconds stops while there is no signal and starts again when it returns. The level chips mark which levels are saved on the phone, and a level that was never saved shows a message asking to open it once with signal. | Prefetch. Network, then saved copy | P2 and P3 are where the map matters most and where there is no signal. When Home opens with signal the three levels are downloaded, so they are already on the phone when the driver goes down. Asking every 5 seconds without signal only spends battery. |
-| Forecast *(new)* | Andrés Cáceres | EC1, EC4 | Hour by hour forecast of the three levels for today with the arrival time selector. Without signal it reads the saved file and shows when it was saved. | Saved copy first. Local computation | The driver can plan the trip before leaving, even from a place with poor signal. |
-| Accessible and EV spots *(new)* | Andrés Cáceres | EC1, EC4 | How often an accessible and a charging spot are free, by level and time slot, comes from the copy saved on the phone with its date. The Accessible and Electric filters of the map show the same value for the current slot. | Network, then saved copy | This data changes from week to week, so an old copy still helps the driver decide whether to come by car. |
+| Level map | Andrés Cáceres | EC1, EC3, EC5 | The map shows the saved copy of the level with its time. The refresh every 5 seconds pauses while there is no signal and starts again when it returns. The map opens on the last level the driver used, which is marked in the level chips. When Home opens with signal the three levels are downloaded, so P2 and P3 are already on the phone when the driver goes down. | Prefetch. Network, then saved copy | P2 and P3 are where the map matters most and where there is no signal. Asking every 5 seconds without signal only spends battery. |
+| Forecast *(new)* | Andrés Cáceres | EC1, EC4 | Opened from the forecast card in Home. Hour by hour forecast of the three levels for the chosen arrival time, with the predicted occupancy of each level and the recommended one. Without signal it reads the forecast saved in a file for that date and shows when it was saved. | Network, then saved copy. Local computation | The driver can plan the trip before leaving, even from a place with poor signal. |
+| Accessible and EV spots *(new)* | Andrés Cáceres | EC1, EC4 | Two entries in Home open the spots of the three levels already filtered to accessible or charging spots, with the recommended one first. Without signal the list comes from the saved copy with its time, and the filter and the recommendation are computed on the phone. | Network, then saved copy. Local computation | A driver with reduced mobility or an electric car can only use a few spots, so seeing only those, even underground, saves time. |
 | No campus spots | Fabio Higuera | EC1, EC3, EC5 | The nearby lots come from the copy saved in SQLite, with their photos from the image cache. Navigate still opens Google Maps with the address, and the redirect is saved on the phone and sent later. The question "Did you park here?" of BQ9 can be answered without signal. Notify me pauses without signal, says so, and continues when the signal returns. | Saved copy first. Local queue | When the campus is full the driver is at the gate, in a hurry and with weak signal. The lots change rarely, so the saved copy is reliable. |
 | Find my car | Fabio Higuera | EC1, EC4 | Level, spot and the position saved at check-in come from the phone when the backend cannot be reached. Distance and walking minutes come from the GPS, which does not need data. Underground the app uses the last known position and says so. A check-in still waiting in the queue already counts as parked. | Saved data first. Sensor without network | This view is used exactly underground, so it must not depend on the network. |
 | Offline | Fabio Higuera | EC1, EC4, EC5 | Shows the saved summary of the levels, the open reservation, the saved map of its level and how many actions are waiting to be sent. It closes by itself when the signal returns. | Saved data first | It is the screen the driver reaches from Home without signal, and it puts together what still works. |
@@ -227,7 +227,33 @@ sequenceDiagram
 - Only one sending runs at a time. The signal returning, the app opening and the Reserve screen loading can all ask to send at the same moment, and without that rule an action could be sent twice.
 - A network error keeps the action in the queue. Any other answer from the server removes it, because sending it again would fail again, and the driver is told what happened.
 
-*(screenshots of each view without signal, Android and iOS)*
+## 3.5 Screenshots without signal
+
+Each view with the phone in airplane mode.
+
+#### Android · Rodrigo García · Login, Register, Find a spot and Reserve
+
+*(pending)*
+
+#### Android · Andrés Cáceres · Home, Level map, Forecast and Accessible and EV spots
+
+*(pending)*
+
+#### Android · Fabio Higuera · No campus spots, Find my car, Offline and Profile
+
+*(pending)*
+
+#### iOS · Nicolas Bobadilla · Login, Register, Home and Parking map
+
+*(pending)*
+
+#### iOS · Julián Bohórquez · Reserve spot, Campus full, Forecast and Find car
+
+*(pending)*
+
+#### iOS · Felipe Sales · Find spot, Offline, Accessible and EV spots and Profile
+
+*(pending)*
 
 ---
 
@@ -237,18 +263,19 @@ sequenceDiagram
 
 | What | Where | Type | Owner | Why |
 | :--- | :--- | :--- | :--- | :--- |
-| Queue of "I parked" and "I left" made without signal | SQLite, table `pending_actions` in `parkwise.db` | Relational database | Rodrigo García | The queue needs an id that keeps the order, a delete by id when an action is sent and a count for the banner. Those are simple SQL operations. |
-| Copy of the reservation history | SQLite, table `reservation_history` | Relational database | Rodrigo García | The history is read sorted by date and updated one row at a time. It is also what Profile shows without signal. |
+| Queue of "I parked" and "I left" made without signal | SQLite, table `pending_actions` in `parkwise_local.db` | Relational database | Rodrigo García | The queue needs an id that keeps the order, a delete by id when an action is sent and a count for the banner. Those are simple SQL operations. |
+| Copy of the reservation history | SQLite, table `reservation_history`, one copy per account | Relational database | Andrés Cáceres | The history is read sorted by date, with an index per account, and updated one row at a time. Reserve and Profile show it without signal. A driver never sees the copy of another account, and it is deleted when signing out. |
 | Nearby lots with the time they were saved | SQLite, table `nearby_lots` | Relational database | Fabio Higuera | The list is read sorted by walking minutes and replaced when it is older than one day. |
 | Redirects waiting for the answer of the driver | SQLite, table `lot_redirects` | Relational database | Fabio Higuera | A redirect is created when the driver taps Navigate and closed hours later with the answer. It needs to be found by lot and date, which is a query on a table. |
-| Forecast of the day | JSON file in the documents folder of the app | Local file | Andrés Cáceres | It is one document that is always read and written whole, once per morning. A file is enough and it can be read without opening any database. |
+| Forecast for the arrival date | JSON file `forecast.json` in the private folder of the app, saved with its date | Local file | Andrés Cáceres | It is one document that is always written and read whole. It is replaced every time the server answers and read when there is no signal, and a copy from another date is never shown. |
 | Arrival time and last level opened | SharedPreferences | Preferences | Andrés Cáceres | Two small values that must be ready when Home and the map open. |
+| Last position of the parked car | JSON file `parked_vehicle.json` in the private folder of the app | Local file | Andrés Cáceres | One small document written whole when the car is saved and read by Find my car without signal. It is written to a temporary file first and then renamed, so a cut never leaves half a file. |
 | Photos of the nearby lots | Folder of the image cache | Local files | Fabio Higuera | The images are files, so they are saved as files, with an index that knows when each one was used. |
 | Register draft | Hive, box `drafts` | Key-value | Rodrigo García | One small value per form, read synchronously when the screen opens. |
-| Levels and spots, parked car and telemetry queue | Hive | Key-value | Sprint 2 | One copy per key, written every time the server answers. |
+| Levels and spots, and the telemetry queue | Hive | Key-value | Sprint 2 | One copy per key, written every time the server answers. |
 | Session token | `flutter_secure_storage` | Encrypted preferences (Android Keystore) | Sprint 2 | The JWT is a credential, so it goes to encrypted storage and never to Hive or SQLite. |
 
-The SQLite code is in `lib/infrastructure/storage/`, behind ports of the domain layer, so the ViewModels never use SQL directly. The tables of the nearby lots arrive in version 2 of `parkwise.db`, which upgrades the database of a phone that already had version 1.
+The SQLite code is in `lib/infrastructure/storage/`, behind ports of the domain layer, so the ViewModels never use SQL directly. There is one database, `parkwise_local.db`, and all its versions are in `LocalDatabase`: version 1 has the history, version 2 adds the queue and version 3 adds the tables of the nearby lots. A phone that already had an older version is upgraded without losing what it had saved.
 
 ## 4.2 iOS
 
@@ -269,7 +296,7 @@ flowchart LR
         direction TB
         A1[("SQLite<br/>actions, history, lots, redirects")]
         A2[("Hive<br/>copies, drafts, events")]
-        A3[("Files<br/>forecast, images")]
+        A3[("Files<br/>forecast, car, images")]
         A4[("SharedPreferences<br/>arrival time, level")]
         A5[("Secure storage<br/>JWT")]
     end
@@ -296,10 +323,10 @@ flowchart LR
 | Strategy | Where | Owner | Why |
 | :--- | :--- | :--- | :--- |
 | `Isolate.run` | Find a spot. Filtering, searching, sorting the spots of the three levels and choosing the recommended spot run in a short-lived background isolate | Rodrigo García | The work runs again on every filter and every letter typed. In a background isolate the UI isolate only draws, and on a low-end phone it does not drop frames. The function is pure, so a test checks that it gives the same answer in any isolate. |
-| `compute` for decoding JSON | Level map. The answer of the spots of a level is decoded in a background isolate | Andrés Cáceres | The map asks for its level every 5 seconds while it is open. Decoding the answer outside the UI isolate keeps the scroll of the grid smooth. |
-| Future with handlers | Reserve, best time to reserve (`leadTime().then(...).catchError(...)`). Home, prefetch of the three levels, where each level has its own handler | Rodrigo García, Andrés Cáceres | The advice and the prefetch are optional. The screen does not wait for them, and a level that fails does not cancel the other two. |
+| `compute` for decoding JSON | Every answer of 4 KB or more, such as the spots of a level and the forecast, is decoded in a background isolate. Smaller answers are decoded directly | Andrés Cáceres | The map asks for its level every 5 seconds while it is open. Decoding those answers outside the UI isolate keeps the scroll of the grid smooth, and small answers do not pay the cost of starting an isolate. |
+| Future with handlers | Reserve, best time to reserve (`leadTime().then(...).catchError(...)`) | Rodrigo García | The advice is optional, so the screen does not wait for it, and if it fails the previous advice stays. |
 | `async` / `await` | Reserve, confirm and check-in. No campus spots, loading the lots and sending the redirects | Rodrigo García, Fabio Higuera | These steps depend on the answer of the previous one, so the code waits for it and handles each error case in order. |
-| `Future.wait` | Find a spot and Home ask for the three levels at the same time. Reserve loads the reservation, the history and the advice together | Rodrigo García, Andrés Cáceres | The requests do not depend on each other, so the screen waits for the slowest one instead of the sum. |
+| `Future.wait` | Find a spot and Home ask for the three levels at the same time, and in Home each level handles its own error, so a level that fails does not cancel the other two. Reserve loads the reservation, the history and the advice together | Rodrigo García, Andrés Cáceres | The requests do not depend on each other, so the screen waits for the slowest one instead of the sum. |
 | Streams | Connectivity changes in every view. State of the queue, listened to by Reserve and Offline. GPS positions in Find my car. Refresh of the map as a periodic stream that pauses without signal | Rodrigo García, Fabio Higuera, Andrés Cáceres | The views react to changes instead of asking all the time. |
 | One sending at a time | The queue keeps the `Future` of the sending in progress, and a second call gets the same one | Rodrigo García | The signal returning, the app opening and the screen loading can ask to send at the same moment. Without this rule an action could be sent twice. |
 | Search generations and wait after typing | Find a spot ignores the answer of an old search when a newer one started, and waits 150 ms after the last letter | Rodrigo García | Answers from the isolate can arrive out of order. The list on screen always matches the last search. |
@@ -331,6 +358,12 @@ flowchart LR
 - `maxEntries = 16`: there are four filters, so a destination has 2⁴ = 16 combinations, and all of them fit.
 - `ttl = 30 s`: spots change in minutes. Within 30 seconds, turning a filter on and off shows the list at once without asking for the three levels again. After that the entry counts as a miss.
 - Only answers from the server go into memory. A copy read from disk without signal is never stored as if it were fresh, and pull to refresh skips the memory.
+
+**LRU of decoded answers in `LocalCache`** (Andrés Cáceres, `lib/infrastructure/storage/local_cache.dart`)
+
+- Every answer saved in Hive is also kept decoded in memory, in a `LinkedHashMap` of at most 32 entries, so reading it again does not decode the JSON again.
+- The key includes the level and the filters, so there are more possible keys than entries. When the limit is passed, the least recently used entry is removed, and the next read gets it back from Hive.
+- Hive is still the copy that survives closing the app. The memory only saves work.
 
 **Image cache for the photos of the nearby lots** (Fabio Higuera, `cached_network_image`)
 
@@ -381,7 +414,7 @@ Both apps keep all the features of Sprint 2: login and register with JWT, live m
 | Member | New in Sprint 3 |
 | :--- | :--- |
 | Rodrigo García | BQ7 and its events. Dashboard with all the questions. Login and Register without signal with the register draft. Find a spot with the ranking in a background isolate and the LRU cache. Reserve with the queue of actions in SQLite and the optimistic update. |
-| Andrés Cáceres | BQ8 and `forecast_viewed`. Home and Forecast without signal from the saved file, with the recommended level computed on the phone. Prefetch of the three levels and the map paused without signal. New Forecast and Accessible and EV spots views, and the BQ12 value inside the map filters. |
+| Andrés Cáceres | BQ8 with `forecast_viewed` and the time of each event. Home and Forecast without signal from the saved file, with the recommended level computed on the phone. Prefetch of the three levels and the map paused without signal. New Forecast and Accessible and EV spots views. Reservation history in SQLite per account, the parked car in a file and the LRU of `LocalCache`. |
 | Fabio Higuera | BQ9 with the question "Did you park here?". No campus spots with the lots in SQLite, their photos with an image cache and Notify me paused without signal. Find my car, Offline and Profile working from the data saved on the phone. |
 
 **Views (Android):**
