@@ -449,7 +449,7 @@ Both apps keep all the features of Sprint 2: login and register with JWT, live m
 - Dashboard at `/dashboard/` with the twelve questions, served by the backend itself.
 - One SQL query per new question, BQ7 to BQ12, in `src/analytics/`, added to `GET /analytics/summary`.
 - Free accessible and charging spots saved in every occupancy snapshot, and `GET /special-spots/availability` for the iOS app.
-- Photos of the nearby lots served by the backend, taken by the team.
+- Photos of the nearby lots served by the backend.
 - Automated tests for every new question and for the dashboard.
 
 ---
