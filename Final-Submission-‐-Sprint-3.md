@@ -251,10 +251,9 @@ Each view with the phone in airplane mode.
 
 #### iOS · Nicolas Bobadilla · Login, Register, Home and Parking map
 
-| Parking map | Login | Register | Home |
+| Login | Register | Home | Parking map |
 | :---: | :---: | :---: | :---: |
-| <img width="200" alt="Parking map without signal" src="https://github.com/user-attachments/assets/043eb33d-a6d7-4c1a-b05a-526887a59d15" /> | <img width="200" alt="Login without signal" src="https://github.com/user-attachments/assets/9cd8d669-53dc-4bc3-91c0-55762f43a89b" /> | <img width="200" alt="Register without signal" src="https://github.com/user-attachments/assets/e30afa3e-8994-4633-b830-5aafe1eaeb49" /> | <img width="200" alt="Home without signal" src="https://github.com/user-attachments/assets/9bed969c-0315-4d51-9138-dced154e07f4" /> |
-
+| <img width="200" alt="Login without signal" src="https://github.com/user-attachments/assets/e30afa3e-8994-4633-b830-5aafe1eaeb49" /> | <img width="200" alt="Register without signal" src="https://github.com/user-attachments/assets/9bed969c-0315-4d51-9138-dced154e07f4" /> | <img width="200" alt="Home without signal" src="https://github.com/user-attachments/assets/043eb33d-a6d7-4c1a-b05a-526887a59d15" /> | <img width="200" alt="Parking map without signal" src="https://github.com/user-attachments/assets/9cd8d669-53dc-4bc3-91c0-55762f43a89b" /> |
 #### iOS · Julián Bohórquez · Reserve spot, Campus full, Forecast and Find car
 
 *(pending)*
