@@ -233,19 +233,27 @@ Each view with the phone in airplane mode.
 
 #### Android · Rodrigo García · Login, Register, Find a spot and Reserve
 
-*(pending)*
+| Find a spot | Reserve | Login | Register |
+| :---: | :---: | :---: | :---: |
+| <img width="200" alt="Find a spot without signal" src="https://github.com/user-attachments/assets/b7cb9f84-b385-49cf-87e8-e4595930e055" /> | <img width="200" alt="Reserve without signal" src="https://github.com/user-attachments/assets/3642360b-00ee-470b-943a-563da18cc951" /> | <img width="200" alt="Login without signal" src="https://github.com/user-attachments/assets/94b79f4d-ac48-49ed-9629-b4f984ec9999" /> | <img width="200" alt="Register without signal" src="https://github.com/user-attachments/assets/57f1960b-f831-4235-95f6-d1cc03dcaa3e" /> |
 
 #### Android · Andrés Cáceres · Home, Level map, Forecast and Accessible and EV spots
 
-*(pending)*
+| Home | Level map | Forecast | Accessible and EV spots |
+| :---: | :---: | :---: | :---: |
+| <img width="200" alt="Home without signal" src="https://github.com/user-attachments/assets/ce8338b2-1d81-4dc7-90e4-f1c1fd3f4951" /> | <img width="200" alt="Level map without signal" src="https://github.com/user-attachments/assets/94996271-8da2-4ad0-bab9-ce778f00ab8f" /> | <img width="200" alt="Forecast without signal" src="https://github.com/user-attachments/assets/5e7d807b-5e0d-4714-b09d-081500829c76" /> | <img width="200" alt="Accessible and EV spots without signal" src="https://github.com/user-attachments/assets/4c414c42-3856-49ff-b842-05ad81ebb4d4" /> |
 
 #### Android · Fabio Higuera · No campus spots, Find my car, Offline and Profile
 
-*(pending)*
+| Find my car | Profile | Offline |
+| :---: | :---: | :---: |
+| <img width="200" alt="Find my car without signal" src="https://github.com/user-attachments/assets/466f4c46-737e-4656-b1f5-eda16fc0b078" /> | <img width="200" alt="Profile without signal" src="https://github.com/user-attachments/assets/5a0a65bf-bc1f-46bc-99a9-662cb5faa1d7" /> | <img width="200" alt="Offline view" src="https://github.com/user-attachments/assets/a9b25a30-d4ff-4c70-aa48-cc30019158cc" /> |
 
 #### iOS · Nicolas Bobadilla · Login, Register, Home and Parking map
 
-*(pending)*
+| Parking map | Login | Register | Home |
+| :---: | :---: | :---: | :---: |
+| <img width="200" alt="Parking map without signal" src="https://github.com/user-attachments/assets/043eb33d-a6d7-4c1a-b05a-526887a59d15" /> | <img width="200" alt="Login without signal" src="https://github.com/user-attachments/assets/9cd8d669-53dc-4bc3-91c0-55762f43a89b" /> | <img width="200" alt="Register without signal" src="https://github.com/user-attachments/assets/e30afa3e-8994-4633-b830-5aafe1eaeb49" /> | <img width="200" alt="Home without signal" src="https://github.com/user-attachments/assets/9bed969c-0315-4d51-9138-dced154e07f4" /> |
 
 #### iOS · Julián Bohórquez · Reserve spot, Campus full, Forecast and Find car
 
