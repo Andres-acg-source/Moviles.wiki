@@ -458,4 +458,4 @@ Both apps keep all the features of Sprint 2: login and register with JWT, live m
 
 # 9. Ethics Video
 
-### [CLICK HERE TO GO TO THE ETHICS VIDEO FOR THE SPRINT #3](*(https://uniandes-my.sharepoint.com/:v:/g/personal/l_sales_uniandes_edu_co/IQAYANbb8spRTIvi4seNhatOAYvJKjt0Tfx0EvIiTuvra6Y)*)
+### [CLICK HERE TO GO TO THE ETHICS VIDEO FOR THE SPRINT #3](https://uniandes-my.sharepoint.com/:v:/g/personal/l_sales_uniandes_edu_co/IQAYANbb8spRTIvi4seNhatOAYvJKjt0Tfx0EvIiTuvra6Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=nCZnxE)
