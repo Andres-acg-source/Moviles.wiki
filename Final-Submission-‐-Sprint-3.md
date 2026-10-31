@@ -8,8 +8,7 @@
 | Analytics dashboard | https://parkwise-api-a1f0.onrender.com/dashboard/ |
 | Sprint 3 milestone backend (closed issues) | *https://github.com/Andres-acg-source/Moviles/milestone/8?closed=1* |
 | Sprint 3 milestone FrontEnd Flutter (closed issues) | *https://github.com/Rodri45/Moviles-Dart/milestone/1?closed=1* |
-| Sprint 3 milestone FrontEnd Swift (closed issues) | *https://github.com/nbobadillah/Parkwise/milestone/1?closed=1
-* |
+| Sprint 3 milestone FrontEnd Swift (closed issues) | *https://github.com/nbobadillah/Parkwise/milestone/1?closed=1* |
 
 # 1. Business Questions
 
