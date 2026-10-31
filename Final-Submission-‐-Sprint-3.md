@@ -6,8 +6,8 @@
 | iOS app (SwiftUI) | https://github.com/nbobadillah/Parkwise |
 | Backend | https://github.com/Andres-acg-source/Moviles-Backend |
 | Analytics dashboard | https://parkwise-api-a1f0.onrender.com/dashboard/ |
-| Sprint 3 milestone (closed issues) | *(link to the Sprint 3 milestone)* |
-| Kanban board | *(link to the GitHub project)* |
+| Sprint 3 milestone backend (closed issues) | *https://github.com/Andres-acg-source/Moviles/milestone/8?closed=1* |
+| Sprint 3 milestone FrontEnd Flutter (closed issues) | *https://github.com/Rodri45/Moviles-Dart/milestone/1?closed=1* |
 
 # 1. Business Questions
 
