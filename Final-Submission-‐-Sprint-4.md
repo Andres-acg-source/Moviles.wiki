@@ -605,6 +605,7 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 - **Cache and local storage are separated.** The Hive box that kept the last answers was called `cache`, but it is local storage: it survives closing the app and is what the views show without signal. It is now `OfflineStore` with the box `offline`, and each answer says whether it came from the server or from the phone. The old box is deleted the first time the new version opens.
 - **One real cache in memory per member**, each with a size limit, a time limit and its own structure: LRU (Rodrigo), SparseArray (Andrés) and ArrayMap (Fabio), with tests for each one (section 9).
 - **The LRU of Find a spot was redesigned.** In Sprint 3 the key was only the destination and the filters, so with 16 entries every combination fit and nothing was ever removed, which made it look like storage. Now the search words are part of the key, the cache has 8 entries, and it keeps the result already ranked, so a repeated search does not run the isolate again.
+- **Retry connection now answers without signal.** The TA of Sprint 3 found that Retry connection in the Offline view could be tapped without signal and showed nothing. Now the button shows a progress indicator while it tries, a message says that the saved data stays and updates by itself when there is still no signal, and the time of the last try is shown below the button (pull request #NÚMERO).
 
 **iOS**
 
