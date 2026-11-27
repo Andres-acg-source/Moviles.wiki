@@ -616,7 +616,7 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 
 | Member | Phone | OS version |
 | :--- | :--- | :--- |
-| Rodrigo García | *(pending)* | *(pending)* |
+| Rodrigo García | Samsung Galaxy S24 Ultra (SM-S928B) | Android 17 (API 37) |
 | Andrés Cáceres | *(pending)* | *(pending)* |
 | Fabio Higuera | *(pending)* | *(pending)* |
 | Nicolas Bobadilla | *(pending)* | *(pending)* |
