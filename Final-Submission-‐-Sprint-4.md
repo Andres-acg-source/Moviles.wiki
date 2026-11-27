@@ -181,7 +181,7 @@ Both apps send the same events with the same properties, so each question reads 
 | BQ | Data collected | How it is computed |
 | :--- | :--- | :--- |
 | BQ13 | `spot_search` (`searchId`, `mode` voice or text, `resultCount`, `fromCache`, `offline`) every time Find a spot shows the result of a search, and `spot_selected` with the `searchId` and `mode` of the search it came from | Per platform and mode: searches, share of voice, and share of searches with at least one `spot_selected` with the same `searchId`. A voice search that ended in the keyboard is counted apart |
-| BQ14 | Occupancy snapshots of the last four weeks, `week_viewed` (`level`, `arrivalHour`) and `week_slot_used` (`day`, `hour`, `level`, `predicted`) | `GET /predictions/week` averages the occupancy of the same weekday and hour in the four previous weeks, from 6:00 to 19:00. The card shows the lowest hour of each day per level and how many drivers tapped "Use this time" |
+| BQ14 | Occupancy snapshots of the last four weeks, `week_viewed` (`level`, `arrivalHour`) and `week_slot_used` (`day`, `hour`, `level`, `predicted`) | `GET /predictions/week` averages the occupancy of the same weekday and hour in the four previous weeks, from 6:00 to 19:00. The card finds the arrival hour drivers set most often in Plan your week and shows, for each level, the hour from Monday to Friday with the lowest predicted occupancy within one hour of it, plus the share of views that ended in "Use this time" |
 | BQ15 | Each report saves the spot, the level, the problem type and the state the app was showing for that spot | Per level and hour, last 28 days: reports, reports that contradict the state shown (for example, a spot shown as free and reported as occupied), and the share |
 | BQ16 | `voice_recognition` (`latencyMs`, `outcome` ok, no_match, error, no_permission or offline, `level`, `deviceModel`, `osVersion`) | Median and 90th percentile of the time per device and OS version, and share of failures by cause and by level |
 | BQ17 | Reservations and check-ins per level, searches made with the campus full (BQ4) and the capacity of each level | Per level, weekday and hour, last 28 days: demand against capacity. Slots where demand is higher than capacity are marked |
@@ -217,7 +217,7 @@ Each member built one new view. Each pair built the same view on both platforms,
 
 ## 5.1 How we measured
 
-- Android: Flutter DevTools (Performance, CPU Profiler and Memory) with the app in profile mode, on a real phone, never on an emulator.
+- Android: Flutter DevTools (Performance with Track widget builds, and Memory) and a log printed by the app, with the app in profile mode (`flutter run --profile`) on a real phone, never on an emulator.
 - iOS: Instruments (Time Profiler, SwiftUI and Allocations) on a real iPhone.
 - Each optimization was measured before and after with the same phone, the same data and the same steps on screen. The screenshots and the code of each one are below.
 
@@ -328,7 +328,7 @@ There is no generic message for the whole app. Each view has its own behavior an
 
 | View | Owner | Scenarios | What the app does | Strategy | Why |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Voice search *(Sprint 4)* | Rodrigo García | EC1, EC7, EC5 | The recent searches come from the phone and can be repeated without speaking. If the phone cannot recognize voice without signal, the view says so and opens the keyboard with the words already heard. The search runs on the saved copy of the spots, with its time, and the events wait in the queue. | Saved copy first. Local computation | The driver is in the car and probably underground. The search must still give an answer, and the driver must know why voice did not work. |
+| Voice search *(Sprint 4)* | Rodrigo García | EC1, EC7, EC5 | The recent searches come from the phone and can be repeated without speaking. If the phone cannot recognize voice without signal, the view says why, and Type instead opens the keyboard with the words already heard. The search runs on the saved copy of the spots, with its time, and the events wait in the queue. | Saved copy first. Local computation | The driver is in the car and probably underground. The search must still give an answer, and the driver must know why voice did not work. |
 | Plan your week *(Sprint 4)* | Andrés Cáceres | EC1, EC4, EC5 | Shows the week saved in a file with the date it was saved. Days that were not saved are marked, and the best times only use the saved days. It reloads by itself when the signal returns. | Network, then saved copy. Local computation | The pattern of a week changes slowly, so a copy from the same week is still useful to plan. |
 | Report a problem and My reports *(Sprint 4)* | Fabio Higuera | EC1, EC2, EC5 | Without signal the report and its photo are saved on the phone and shown as "Waiting for signal". They are sent by themselves when the signal returns, one at a time, and My reports shows each state. | Local queue with optimistic update | The problems are found inside the lot, where there is no signal. If the report needed the network, nobody would send it. |
 | Login | Rodrigo García | EC1, EC4, EC5 | The button changes to "Waiting for connection" and a banner explains that signing in needs the server. What was typed stays in the form, and the button turns on by itself when the signal returns. With a saved session the app opens directly. | Online only, with a reason | A login cannot be queued: the password must not be stored and only the server can check it. Telling the driver why avoids repeated taps. |
@@ -388,7 +388,7 @@ Each new view with the phone in airplane mode. The screenshots of the views of S
 | Reports waiting to be sent *(Sprint 4)* | SQLite, table `pending_reports`, and the photo as a file in the private folder of the app | Relational database and local file | Fabio Higuera | The queue needs the order, a delete by id when a report is sent and the state of each one. The photo is binary, so it goes to a file and the row keeps its path. |
 | Week forecast *(Sprint 4)* | JSON file `week_forecast.json` in the private folder of the app, with its date | Local file | Andrés Cáceres | One document with the seven days, always written and read whole. |
 | Report draft *(Sprint 4)* | Hive, box `drafts` | Key-value | Fabio Higuera | One small value read when the screen opens, so a report is not lost if the driver leaves the view. |
-| Recognition language and last search mode *(Sprint 4)* | SharedPreferences | Preferences | Rodrigo García | Two small values that Voice search needs as soon as it opens. |
+| Recognition language *(Sprint 4)* | SharedPreferences | Preferences | Rodrigo García | One small value that Voice search needs as soon as it opens, so it listens in the language the driver chose last time. |
 | Last level of the week planner *(Sprint 4)* | SharedPreferences | Preferences | Andrés Cáceres | One small value read when Plan your week opens. |
 | Last problem type *(Sprint 4)* | SharedPreferences | Preferences | Fabio Higuera | The next report starts with the type the driver used last. |
 | Queue of "I parked" and "I left" made without signal | SQLite, table `pending_actions` in `parkwise_local.db` | Relational database | Rodrigo García | The queue needs an id that keeps the order, a delete by id when an action is sent and a count for the banner. Those are simple SQL operations. |
@@ -452,8 +452,8 @@ flowchart LR
 
 | Strategy | Where | Owner | Why |
 | :--- | :--- | :--- | :--- |
-| Stream *(Sprint 4)* | Voice search. The partial results of the speech recognizer arrive as a `Stream<String>` that the view listens to | Rodrigo García | The words appear while the driver speaks, and the view reacts to each result instead of asking for it. |
-| `Isolate.run` *(Sprint 4)* | Voice search. Interpreting the phrase (level, zone, electric, accessible, VIP, free) and ranking the spots run together in a background isolate | Rodrigo García | The phrase can change the filters and the search at once, and the ranking of three levels runs again. In the background the UI isolate only draws the words as they arrive. |
+| Stream *(Sprint 4)* | Voice search. The speech recognizer sends the partial results and the errors as a `Stream<SpeechUpdate>` that the view model listens to | Rodrigo García | The words appear while the driver speaks, and the view reacts to each result instead of asking for it. |
+| `Isolate.run` *(Sprint 4)* | Voice search interprets the phrase (level, zone, electric, accessible, VIP, free) in a background isolate, and Find a spot ranks the spots of the three levels in another one. While the driver speaks, the phrase is interpreted after a pause of 300 ms, not with every partial result (section 5) | Rodrigo García | The UI isolate only draws the words as they arrive. The pause keeps the chips up to date without starting an isolate for each word. |
 | Future with handlers *(Sprint 4)* | Voice search saves the search with `then` and `catchError` | Rodrigo García | Saving the recent search is not part of the answer, so the screen does not wait for it, and if it fails the search still works. |
 | `Future.wait` with one handler per level *(Sprint 4)* | Plan your week asks for the week of P1, P2 and P3 at the same time | Andrés Cáceres | The three requests are independent, and a level that fails does not cancel the other two. |
 | `compute` *(Sprint 4)* | Plan your week builds the heat map and the best times in a background isolate | Andrés Cáceres | Seven days by fourteen hours by three levels is computed again with every change of level or arrival time. |
@@ -521,7 +521,7 @@ Each member has one cache in memory with a different structure, chosen for the k
 
 - Structure: an array of key hashes kept sorted and a parallel array of values. A key is found with a binary search on the hash, and keys with the same hash are checked one by one. For a few entries it uses less memory than a `HashMap`. When it is full, the entry saved longest ago is removed.
 - History: key is the user id, value the reservation history. `maxEntries = 4` (the accounts that can sign in on one phone in a day) and `ttl = 60 s`. It is cleared when the driver reserves, checks in or leaves, so the history never shows an old state.
-- Reports *(Sprint 4)*: a second ArrayMap where the key is the report id and the value its state, with `maxEntries = 32` and `ttl = 60 s`. My reports reads the states from memory when the driver goes back and forth between the list and a report.
+- Reports *(Sprint 4)*: a second ArrayMap where the key is the id the phone gives each report and the value the report with its state, with `maxEntries = 32` and `ttl = 60 s`. My reports reads the list from memory when the driver goes back and forth between the list and Report a problem, and a report sent in the meantime joins it without asking the server.
 
 **Image caches** (`cached_network_image` with one `CacheManager` per kind of photo)
 
@@ -585,7 +585,7 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 | Nicolas Bobadilla | iOS | *(pending)* |
 | Julián Bohórquez | iOS | *(pending)* |
 | Felipe Sales | iOS | *(pending)* |
-| Backend | Shared | `GET /predictions/week`. `POST /reports`, `GET /reports/mine` and the photo of each report. `imageUrl` in `/buildings` and `/levels`. One SQL query per new question, BQ13 to BQ18, and their cards in the dashboard. Tests for every new route and question. |
+| Backend | Shared | `GET /predictions/week`. `POST /reports`, `GET /reports/mine` and the photo of each report. `imageUrl` in `/buildings` and `/levels`. One SQL query per new question, BQ13 to BQ15, and their cards in the dashboard. Tests for every new route and question. |
 
 ## 10.4 Views per member
 
