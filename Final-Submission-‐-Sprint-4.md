@@ -203,7 +203,7 @@ Each member built one new view. Each pair built the same view on both platforms,
 
 | Voice search | Plan your week | Report a problem | My reports |
 | :---: | :---: | :---: | :---: |
-| *(pending)* | *(pending)* | *(pending)* | *(pending)* |
+| *(pending)* | <img width="738" height="1599" alt="WhatsApp Image 2026-11-26 at 15 26 45" src="https://github.com/user-attachments/assets/25874139-0960-4e07-852f-80fe1d239e53" /> | *(pending)* | *(pending)* |
 
 **iOS**
 
@@ -246,9 +246,9 @@ case SpeechHeard(:final words):
 | | |
 | :--- | :--- |
 | Problem | *(pending)* |
-| Before | *(pending)* |
+| Before | <img width="1600" height="679" alt="WhatsApp Image 2026-11-27 at 13 36 20 (1)" src="https://github.com/user-attachments/assets/6e2bfa80-442d-4367-9be9-e7c7993bbbf1" /> |
 | Change | *(pending)* |
-| After | *(pending)* |
+| After | <img width="1600" height="684" alt="WhatsApp Image 2026-11-27 at 13 36 20" src="https://github.com/user-attachments/assets/0400124f-2926-4b86-937b-4de93074b12e" /> |
 | Result | *(pending)* |
 
 #### Fabio Higuera · *(pending: view)*
@@ -618,7 +618,7 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 | Member | Phone | OS version |
 | :--- | :--- | :--- |
 | Rodrigo García | Samsung Galaxy S24 Ultra (SM-S928B) | Android 17 (API 37) |
-| Andrés Cáceres | *(pending)* | *(pending)* |
+| Andrés Cáceres | Motorola Edge 50 fusion | Android 16  |
 | Fabio Higuera | *(pending)* | *(pending)* |
 | Nicolas Bobadilla | *(pending)* | *(pending)* |
 | Julián Bohórquez | *(pending)* | *(pending)* |
