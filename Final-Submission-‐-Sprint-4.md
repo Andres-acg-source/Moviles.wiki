@@ -223,15 +223,23 @@ Each member built one new view. Each pair built the same view on both platforms,
 
 ## 5.2 Android
 
-#### Rodrigo García · Find a spot and Voice search
+#### Rodrigo García · Voice search
 
 | | |
 | :--- | :--- |
-| Problem | *(pending: what the profiler showed)* |
-| Before | *(pending: DevTools screenshot and value)* |
-| Change | *(pending: code)* |
-| After | *(pending: DevTools screenshot and value)* |
-| Result | *(pending)* |
+| Problem | While the driver speaks, the recognizer sends a new partial result every few hundred milliseconds. Each one started its own background isolate with `Isolate.run` to read the phrase, even in the middle of a word. We added a log that counts, for each phrase, how many times it was interpreted and how many of those results were thrown away. |
+| Before | <img width="1322" height="602" alt="rodri_antes" src="https://github.com/user-attachments/assets/2573ab43-24c6-4ca9-90b6-5634f622d99f" /> "puesto eléctrico en el nivel P2 zona B", three times, in profile mode on a real phone: 15, 15 and 17 interpretations, so 15 to 17 isolates for one phrase. |
+| Change | The words are still drawn as they arrive, but the phrase is only interpreted after a pause of 300 ms: each partial result cancels the timer of the one before. The final result is always interpreted, and the pending one is cancelled when the driver stops, changes the language or leaves the view. The code is below. |
+| After | <img width="1336" height="516" alt="rodri_despues" src="https://github.com/user-attachments/assets/fa43f5df-b5a3-4bd2-b5bf-f09a66470d04" /> The same phrase three times: 2, 3 and 3 interpretations. |
+| Result | From 15.7 to 2.7 isolates per phrase on average, about 83 % less work while the driver speaks. The chips still appear as soon as there is a short pause, and the final result does not change. |
+
+```dart
+case SpeechHeard(:final words):
+  this.words = words;
+  notifyListeners();
+  _previewTimer?.cancel();
+  _previewTimer = Timer(_previewDelay, () => unawaited(_preview(words)));
+```
 
 #### Andrés Cáceres · *(pending: view)*
 
