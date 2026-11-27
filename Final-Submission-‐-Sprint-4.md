@@ -10,7 +10,7 @@
 | Sprint 4 milestone backend | [Final Submission ‐ Sprint 4 in Moviles-Backend](https://github.com/Andres-acg-source/Moviles-Backend/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
 | Sprint 4 milestone FrontEnd Flutter | [Final Submission ‐ Sprint 4 in Moviles-Dart](https://github.com/Rodri45/Moviles-Dart/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
 | Sprint 4 milestone FrontEnd Swift | *(pending: link of the iOS milestone)* |
-| Kanban board | *(pending: link of the "ParkWise Sprint 4" board)* |
+| Kanban board |(https://github.com/users/Rodri45/projects/3) |
 
 # 1. Value Proposition
 
