@@ -241,11 +241,28 @@ case SpeechHeard(:final words):
 
 | | |
 | :--- | :--- |
-| Problem | *(pending)* |
-| Before | <img width="702" height="302" alt="WhatsApp Image 2026-11-27 at 13 36 20 (1)" src="https://github.com/user-attachments/assets/6e2bfa80-442d-4367-9be9-e7c7993bbbf1" /> |
-| Change | *(pending)* |
-| After | <img width="702" height="302" alt="WhatsApp Image 2026-11-27 at 13 36 20" src="https://github.com/user-attachments/assets/0400124f-2926-4b86-937b-4de93074b12e" /> |
-| Result | *(pending)* |
+| Problem | Plan your week listens to its view model, so every notifyListeners rebuilt the heat map in that frame. Changing the level or the arrival time notifies twice, and saving the week file notifies once more, while the 98 cells of the map (7 days by 14 hours) only change when the heat map itself changes. We added a log that counts how many cells of the map are built in each frame. |
+| Before | <img width="702" height="302" alt="WhatsApp Image 2026-11-27 at 13 36 20 (1)" src="https://github.com/user-attachments/assets/6e2bfa80-442d-4367-9be9-e7c7993bbbf1" /> One change built the 98  cells in two or three frames in a row (three lines about 100 ms apart), and every interaction built them again.|
+| Change | The screen keeps the grid widget in its state and makes a new grid only when the rows or the hours change, so Flutter skips the 98 cells in every other rebuild. The code is below. |
+| After | <img width="702" height="302" alt="WhatsApp Image 2026-11-27 at 13 36 20" src="https://github.com/user-attachments/assets/0400124f-2926-4b86-937b-4de93074b12e" /> Every change of the map  builds the 98 cells in one frame, and the rebuilds that do not change the map build no cell at all: the rebuild  lines are now seconds apart. |
+| Result | One change of the map now builds the whole grid once instead of two or three times, and a rebuild of the view model that does not change the map builds no cell. The heat map on the screen does not change. |
+
+``` dart
+List<HeatRow>? _gridRows;
+List<int>? _gridHours;
+Widget _grid = const SizedBox.shrink();
+
+Widget _heatGrid(WeekPlanViewModel week) {
+  final rows = week.heatMap.rows;
+  final hours = week.hours;
+  if (!identical(rows, _gridRows) || !identical(hours, _gridHours)) {
+    _gridRows = rows;
+    _gridHours = hours;
+    _grid = _HeatGrid(hours: hours, rows: rows);
+  }
+  return _grid;
+}
+```
 
 #### Fabio Higuera · Report a problem
 
