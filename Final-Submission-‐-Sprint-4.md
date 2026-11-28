@@ -377,7 +377,7 @@ Each new view with the phone in airplane mode. The screenshots of the views of S
 
 | Voice search (Android) | Plan your week (Android) | Report a problem (Android) | My reports (Android) |
 | :---: | :---: | :---: | :---: |
-| *(pending)* | *(pending)* | <img width="200" alt="image" src="https://github.com/user-attachments/assets/6c0bf135-9453-4947-8ad9-8b42b16f26a7" /> | <img width="200" alt="image" src="https://github.com/user-attachments/assets/77934e8a-e6c1-48ed-bee7-86e13f3ab929" /> |
+| <img width="200" alt="Voice search" src="https://github.com/user-attachments/assets/8521dde3-566a-408e-a2cc-db9ee8265dcf" /> | <img width="200" alt="Plan your week" src="https://github.com/user-attachments/assets/3f49bd4e-7d9a-46d6-8d74-17420a9a2c5f" /> | <img width="200" alt="Report a problem" src="https://github.com/user-attachments/assets/6c0bf135-9453-4947-8ad9-8b42b16f26a7" /> | <img width="200" alt="My reports" src="https://github.com/user-attachments/assets/77934e8a-e6c1-48ed-bee7-86e13f3ab929" /> |
 
 | Voice search (iOS) | Plan your week (iOS) | Report a problem (iOS) | My reports (iOS) |
 | :---: | :---: | :---: | :---: |
