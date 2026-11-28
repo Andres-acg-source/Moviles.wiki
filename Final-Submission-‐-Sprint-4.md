@@ -203,13 +203,13 @@ Each member built one new view. Each pair built the same view on both platforms,
 
 | Voice search | Plan your week | Report a problem | My reports |
 | :---: | :---: | :---: | :---: |
-| *(pending)* | <img width="738" height="1599" alt="WhatsApp Image 2026-11-26 at 15 26 45" src="https://github.com/user-attachments/assets/25874139-0960-4e07-852f-80fe1d239e53" /> | *(pending)* | *(pending)* |
+| *(pending)* | <img width="180"  alt="WhatsApp Image 2026-11-26 at 15 26 45" src="https://github.com/user-attachments/assets/25874139-0960-4e07-852f-80fe1d239e53" /> | *(pending)* | *(pending)* |
 
 **iOS**
 
 | Voice search | Plan your week | Report a problem | My reports |
 | :---: | :---: | :---: | :---: |
-| <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/d8fcd160-df94-4713-a730-f81bdb00f296" /> | *(pending)* | *(pending)* | *(pending)* |
+| <img width="180"  alt="image" src="https://github.com/user-attachments/assets/d8fcd160-df94-4713-a730-f81bdb00f296" /> | *(pending)* | *(pending)* | *(pending)* |
 
 ---
 
