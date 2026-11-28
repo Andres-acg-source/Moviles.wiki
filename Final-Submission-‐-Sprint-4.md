@@ -636,7 +636,6 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 
 - **Cache and local storage are separated** (Nicolas Bobadilla). In the viva, the "Saved answers" of Sprint 3 (`ResponseCache`) were presented as a cache, but they are JSON files on disk that survive closing the app: that is local storage, and section 7.2 now lists it there. The cache in memory of this member is now the LRU of interpreted phrases of Voice search, written by hand with a size limit and explained in section 9.3.
 
-*(pending: changes of Julián and Felipe)*
 
 ---
 
