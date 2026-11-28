@@ -49,9 +49,6 @@ The Sprint 1 problems that the app now covers are PAS 1 (morning uncertainty), P
 | Partner lot referral | The app sends drivers to the nearby lots and asks if they parked there. | BQ9 counts the drivers that each lot receives, which is the basis for a referral fee. |
 | Reservation and payment fees | Not implemented, because there are no payments. | BQ5 and BQ7 show how reservations are used. |
 
-## 1.5 Data collected
-
-*(pending: numbers from the dashboard the day before the delivery: users, telemetry events, reservations, check-ins, reports and occupancy snapshots)*
 
 ---
 
