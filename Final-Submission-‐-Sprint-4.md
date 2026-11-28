@@ -385,7 +385,7 @@ Each new view with the phone in airplane mode. The screenshots of the views of S
 
 | Voice search (iOS) | Plan your week (iOS) | Report a problem (iOS) | My reports (iOS) |
 | :---: | :---: | :---: | :---: |
-| *(pending)* | *(pending)* | *(pending)* | *(pending)* |
+| <img width="180" alt="image" src="https://github.com/user-attachments/assets/20d8b480-aecd-4500-a860-cc856df7ff10" /> | *(pending)* | *(pending)* | *(pending)* |
 
 ---
 
