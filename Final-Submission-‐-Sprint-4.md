@@ -6,9 +6,9 @@
 | iOS app (SwiftUI) | https://github.com/nbobadillah/Parkwise |
 | Backend | https://github.com/Andres-acg-source/Moviles-Backend |
 | Analytics dashboard | https://parkwise-api-a1f0.onrender.com/dashboard/ |
-| Sprint 4 milestone team and wiki | [Final Submission ‐ Sprint 4 in Moviles](https://github.com/Andres-acg-source/Moviles/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
-| Sprint 4 milestone backend | [Final Submission ‐ Sprint 4 in Moviles-Backend](https://github.com/Andres-acg-source/Moviles-Backend/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
-| Sprint 4 milestone FrontEnd Flutter | [Final Submission ‐ Sprint 4 in Moviles-Dart](https://github.com/Rodri45/Moviles-Dart/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
+| Sprint 4 milestone team and wiki | [Final Submission ‐ Sprint 4 in Moviles](https://github.com/Andres-acg-source/Moviles/milestone/9?closed=1) |
+| Sprint 4 milestone backend | [Final Submission ‐ Sprint 4 in Moviles-Backend](https://github.com/Andres-acg-source/Moviles-Backend/milestone/1?closed=1) |
+| Sprint 4 milestone FrontEnd Flutter | [Final Submission ‐ Sprint 4 in Moviles-Dart](https://github.com/Rodri45/Moviles-Dart/milestone/2?closed=1) |
 | Sprint 4 milestone FrontEnd Swift | [Final Submission ‐ Sprint 4 in Parkwise](https://github.com/nbobadillah/Parkwise/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
 | Kanban board |[Kanban](https://github.com/users/Rodri45/projects/3) |
 
