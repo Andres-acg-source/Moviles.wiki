@@ -255,11 +255,11 @@ case SpeechHeard(:final words):
 
 | | |
 | :--- | :--- |
-| Problem | *(pending)* |
-| Before | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/d2839e5e-347c-49db-8ed8-0c4d91b56fee" /> |
-| Change | *(pending)* |
-| After | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/6b25c1f0-91c4-4313-a069-3899988def18" /> |
-| Result | *(pending)* |
+| Problem | The camera gives a photo of several megabytes. The background isolate decoded the whole photo with the `image` package before making it smaller, which took a long time and a lot of memory while the view said "Making the photo smaller on the phone". We added a log with the time and the sizes of each photo. |
+| Before | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/d2839e5e-347c-49db-8ed8-0c4d91b56fee" /> Three photos in profile mode on a real phone: 475, 386 and 580 ms, from about 2903 KB to 251 KB. |
+| Change | image_picker asks the camera for the photo already resized to 1280 px with quality 90. Android does it in native code, so the isolate decodes a photo about ten times smaller. The isolate still compresses it until it is under 300 KB, so what is sent does not change. The code is below. |
+| After | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/6b25c1f0-91c4-4313-a069-3899988def18" /> The same three photos: 196, 179 and 139 ms, from about 277 KB to 198 KB. |
+| Result | The photo is ready about X times faster and the memory peak is about X MB lower. The time of the log does not include the resize that Android does when the camera returns the photo, so the memory chart is shown too. |
 
 ## 5.3 iOS
 
