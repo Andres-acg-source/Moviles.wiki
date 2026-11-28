@@ -241,24 +241,24 @@ case SpeechHeard(:final words):
   _previewTimer = Timer(_previewDelay, () => unawaited(_preview(words)));
 ```
 
-#### Andrés Cáceres · *(pending: view)*
+#### Andrés Cáceres · Plan your week
 
 | | |
 | :--- | :--- |
 | Problem | *(pending)* |
 | Before | <img width="702" height="302" alt="WhatsApp Image 2026-11-27 at 13 36 20 (1)" src="https://github.com/user-attachments/assets/6e2bfa80-442d-4367-9be9-e7c7993bbbf1" /> |
 | Change | *(pending)* |
-| After | <img width="1600" height="684" alt="WhatsApp Image 2026-11-27 at 13 36 20" src="https://github.com/user-attachments/assets/0400124f-2926-4b86-937b-4de93074b12e" /> |
+| After | <img width="702" height="302" alt="WhatsApp Image 2026-11-27 at 13 36 20" src="https://github.com/user-attachments/assets/0400124f-2926-4b86-937b-4de93074b12e" /> |
 | Result | *(pending)* |
 
-#### Fabio Higuera · *(pending: view)*
+#### Fabio Higuera · Report a problem
 
 | | |
 | :--- | :--- |
 | Problem | *(pending)* |
-| Before | *(pending)* |
+| Before | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/d2839e5e-347c-49db-8ed8-0c4d91b56fee" /> |
 | Change | *(pending)* |
-| After | *(pending)* |
+| After | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/6b25c1f0-91c4-4313-a069-3899988def18" /> |
 | Result | *(pending)* |
 
 ## 5.3 iOS
