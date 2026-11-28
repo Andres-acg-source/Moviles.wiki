@@ -274,6 +274,22 @@ Widget _heatGrid(WeekPlanViewModel week) {
 | After | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/6b25c1f0-91c4-4313-a069-3899988def18" /> The same three photos: 196, 179 and 139 ms, from about 277 KB to 198 KB. |
 | Result | The photo is ready about X times faster and the memory peak is about X MB lower. The time of the log does not include the resize that Android does when the camera returns the photo, so the memory chart is shown too. |
 
+```dart
+static const cameraQuality = 90;
+
+@override
+Future<Uint8List?> takePhoto() async {
+  final file = await _picker.pickImage(
+    source: ImageSource.camera,
+    maxWidth: maxPhotoSide.toDouble(),
+    maxHeight: maxPhotoSide.toDouble(),
+    imageQuality: cameraQuality,
+  );
+  if (file == null) return null;
+  return file.readAsBytes();
+}
+```
+
 ## 5.3 iOS
 
 #### Nicolas Bobadilla · Voice search
