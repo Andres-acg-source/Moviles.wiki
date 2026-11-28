@@ -651,7 +651,7 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 | Rodrigo García | Samsung Galaxy S24 Ultra (SM-S928B) | Android 17 (API 37) |
 | Andrés Cáceres | Motorola Edge 50 fusion | Android 16  |
 | Fabio Higuera | *(pending)* | *(pending)* |
-| Nicolas Bobadilla | *(pending)* | *(pending)* |
+| Nicolas Bobadilla | *Iphone 18 Pro Max* | *iOS 27.2* |
 | Julián Bohórquez | *(pending)* | *(pending)* |
 | Felipe Sales | *(pending)* | *(pending)* |
 
