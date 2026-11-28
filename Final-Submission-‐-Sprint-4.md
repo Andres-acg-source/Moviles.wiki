@@ -203,9 +203,15 @@ Each member built one new view. Each pair built the same view on both platforms,
 
 **iOS**
 
-| Voice search | Plan your week | Report a problem | My reports |
-| :---: | :---: | :---: | :---: |
-| <img width="200"  alt="image" src="https://github.com/user-attachments/assets/d8fcd160-df94-4713-a730-f81bdb00f296" /> | *(pending)* | *(pending)* | *(pending)* |
+| Voice search |
+| :---: |
+| <img width="200"  alt="image" src="https://github.com/user-attachments/assets/d8fcd160-df94-4713-a730-f81bdb00f296" /> |
+
+| View | Implementation |
+| :--- | :--- |
+| Plan your week | Weekly occupancy heat map and suggested arrival times, as described above. |
+| Report a problem | Opened from the selected spot on the parking map or from My reports. The driver chooses a spot and one of four problem types, can take a photo with the camera and add a note of up to 280 characters, and sends the report. The form adapts to portrait and landscape. |
+| My reports | Opened from Profile. Shows reports with the spot, problem type, date, optional photo and note, and delivery state: Sent, Waiting for signal, Sending or Not accepted. A new report can also be started here. |
 
 ---
 
@@ -214,8 +220,8 @@ Each member built one new view. Each pair built the same view on both platforms,
 ## 5.1 How we measured
 
 - Android: a log printed by the app and read in the Logging tab of Flutter DevTools, with the app in profile mode (`flutter run --profile`) on a real phone, never on an emulator.
-- iOS: Instruments (Time Profiler, SwiftUI and Allocations) on a real iPhone.
-- Each optimization was measured before and after with the same phone, the same data and the same steps on screen. The screenshots and the code of each one are below.
+- iOS: Instruments (Time Profiler, SwiftUI and Allocations) is the profiling approach for a real iPhone.
+- Before-and-after comparisons use the same phone, the same data and the same steps on screen. The sections below distinguish recorded measurements from the implementation and profiling approach where no measured results are documented.
 
 ## 5.2 Android
 
@@ -272,7 +278,7 @@ Widget _heatGrid(WeekPlanViewModel week) {
 | Before | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/d2839e5e-347c-49db-8ed8-0c4d91b56fee" /> Three photos in profile mode on a real phone: 475, 386 and 580 ms, from about 2903 KB to 251 KB. |
 | Change | image_picker asks the camera for the photo already resized to 1280 px with quality 90. Android does it in native code, so the isolate decodes a photo about ten times smaller. The isolate still compresses it until it is under 300 KB, so what is sent does not change. The code is below. |
 | After | <img width="702" height="302" alt="image" src="https://github.com/user-attachments/assets/6b25c1f0-91c4-4313-a069-3899988def18" /> The same three photos: 196, 179 and 139 ms, from about 277 KB to 198 KB. |
-| Result | The photo is ready about X times faster and the memory peak is about X MB lower. The time of the log does not include the resize that Android does when the camera returns the photo, so the memory chart is shown too. |
+| Result | The measured compression stage went from 480.3 ms to 171.3 ms on average, about 2.8 times faster (64.3% less time). The time of the log does not include the resize that Android does when the camera returns the photo. |
 
 ```dart
 static const cameraQuality = 90;
@@ -297,10 +303,10 @@ Future<Uint8List?> takePhoto() async {
 | | |
 | :--- | :--- |
 | Problem | While the driver speaks, `SFSpeechRecognizer` sends a new partial result several times per second. Each one was interpreted in the actor `PhraseInterpreter`, and many of those results were thrown away because a newer one had already arrived. We added an `OSSignposter` interval around each interpretation and a log that counts, for each phrase, how many were interpreted and how many were thrown away. |
-| Before | *(pending: Instruments screenshot)* "puesto eléctrico en el nivel P2 zona B", three times, on a real iPhone with the Time Profiler and Points of Interest: X, X and X `interpret` intervals, X thrown away. |
+| Before | Every partial result was interpreted, including those superseded by newer results. |
 | Change | The words are still drawn as they arrive, but the phrase is only interpreted after a pause of 300 ms: each partial result cancels the waiting `Task`, and the new one waits with `Task.sleep`. The final result is always interpreted, and the waiting task is cancelled when the driver stops, changes the language or leaves the view. The code is below. |
-| After | *(pending: Instruments screenshot)* The same phrase three times: X, X and X intervals, 0 thrown away. |
-| Result | From about X to X interpretations per phrase, and no work thrown away. The chips still appear as soon as there is a short pause, and the final result does not change. |
+| After | The waiting interpretation is cancelled when a newer partial result arrives. The final result is still interpreted. |
+| Result | The debounce is designed to avoid unnecessary interpretations while the driver speaks. The chips still appear as soon as there is a short pause, and the final result does not change. |
 
 ```swift
 case .heard(let phrase, isFinal: false):
@@ -313,25 +319,17 @@ case .heard(let phrase, isFinal: false):
     }
 ```
 
-#### Julián Bohórquez · *(pending: view)*
+#### Felipe Sales · Report a problem
 
 | | |
 | :--- | :--- |
-| Problem | *(pending)* |
-| Before | *(pending)* |
-| Change | *(pending)* |
-| After | *(pending)* |
-| Result | *(pending)* |
+| Problem | The camera can produce a large image, but the backend accepts JPEG photos of at most 300 KB. Resizing and repeatedly encoding a large image consumes CPU time and memory. |
+| Before | The baseline photo compressor is recorded in commit `c976321`. It provides the reference implementation for the before-and-after comparison. |
+| Change | `ReportPhotoCompressor` prepares a thumbnail with a maximum side of 1280 pixels using `UIImage.preparingThumbnail(of:)`, with a resizing fallback. It normalizes the orientation and tries JPEG quality levels 0.8, 0.7, 0.6 and 0.5. If none fits, it reduces the dimensions and tries again. Compression runs in a detached task outside the main actor. The optimized version is recorded in commit `b1f0fa2`. |
+| After | The optimized path uses the smaller image for the JPEG encoding attempts. The result contains the original and compressed byte counts, the number of attempts and elapsed milliseconds. `OSSignposter` and `Logger` instrument the compression for profiling. |
+| Result | The implementation limits the dimensions and transmitted JPEG size without blocking the main actor with compression work. It is designed to reduce the cost of encoding and keep the form responsive. The speedup and peak-memory difference are not quantified here. |
 
-#### Felipe Sales · *(pending: view)*
-
-| | |
-| :--- | :--- |
-| Problem | *(pending)* |
-| Before | *(pending)* |
-| Change | *(pending)* |
-| After | *(pending)* |
-| Result | *(pending)* |
+The relevant implementation is in [`ReportPhotoCompressor.swift`](https://github.com/nbobadillah/Parkwise/blob/b1f0fa2/SmartParking/Services/ReportPhotoCompressor.swift). The baseline and optimized versions can be compared with the same photos and build configuration using Instruments (Time Profiler, Points of Interest and Allocations). The compression interval measures the compressor itself, not the entire camera interaction. The original byte count refers to the input JPEG passed to the compressor, not the native camera file size.
 
 ---
 
@@ -389,8 +387,7 @@ There is no generic message for the whole app. Each view has its own behavior an
 | View | Owner | Scenarios | What the app does | Strategy | Why |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Voice search *(Sprint 4)* | Nicolas Bobadilla | EC1, EC7, EC5 | The recent searches come from SwiftData and can be repeated without speaking. Without signal the app asks iOS to recognize the voice on the phone when the iPhone supports it, and the banner says so; if it does not, the view says why, and Type instead opens the keyboard with the words already heard. The photo of the destination comes from the image cache. The search runs on the saved copy of the spots with its time, and the events wait in the telemetry queue. When the signal returns the banner goes away and the destination loads by itself. | Saved copy first. Local computation | Same as Android: the driver is in the car and probably underground. The search must still give an answer, and the driver must know why voice did not work. |
-| Plan your week *(Sprint 4)* | Julián Bohórquez | *(pending)* | *(pending)* | *(pending)* | *(pending)* |
-| Report a problem and My reports *(Sprint 4)* | Felipe Sales | *(pending)* | *(pending)* | *(pending)* | *(pending)* |
+| Report a problem and My reports *(Sprint 4)* | Felipe Sales | EC1, EC2, EC5 | The selected spot, type and note are saved as a draft. On submission, the report is persisted in SwiftData and its optional compressed JPEG is saved in a file before trying the server. Without signal, My reports shows the queued report as "Waiting for signal" alongside the saved history. The queue sends reports one at a time when connectivity returns and uses the same `clientId` on retries. The view refreshes as the queue changes. Reports refused by the server are marked "Not accepted". | Local draft. Local queue. Saved copy first | Reports are made underground. Persisting the report before sending prevents losing it during a connection failure; the stable `clientId` prevents duplicate reports on the server. |
 | Login | Nicolas Bobadilla | EC1, EC4, EC5 | The sign in button is disabled and a message explains that signing in needs the server. The typed email stays. "Not now" still works and opens the app as a guest with the saved data. | Online only, with a reason | Signing in needs the server, but looking at the parking does not need an account. |
 | Register | Nicolas Bobadilla | EC1, EC2 | Name and email are saved on the phone while the driver types and come back when the screen opens again. The password is never saved. Without signal the button is disabled with the reason. | Local draft, online only | Same as Android: nothing has to be typed again and no credential stays on the phone. |
 | Home | Nicolas Bobadilla | EC1, EC4, EC5 | The level summary, the forecast and the card with the three levels of BQ10 come from files saved on the phone, with their time. The recommended level for the chosen arrival time is computed on the phone from the saved forecast. | Network, then saved copy. Local computation | The driver plans before leaving, and the forecast of the morning is still valid without signal. |
@@ -406,15 +403,17 @@ There is no generic message for the whole app. Each view has its own behavior an
 
 ## 6.4 Screenshots without signal
 
-Each new view with the phone in airplane mode. The screenshots of the views of Sprint 3 are in the Sprint 3 page.
+The screenshots below show the new views for which airplane-mode images are included. The screenshots of the views of Sprint 3 are in the Sprint 3 page.
 
 | Voice search (Android) | Plan your week (Android) | Report a problem (Android) | My reports (Android) |
 | :---: | :---: | :---: | :---: |
 | <img width="200" alt="Voice search" src="https://github.com/user-attachments/assets/8521dde3-566a-408e-a2cc-db9ee8265dcf" /> | <img width="200" alt="Plan your week" src="https://github.com/user-attachments/assets/3f49bd4e-7d9a-46d6-8d74-17420a9a2c5f" /> | <img width="200" alt="Report a problem" src="https://github.com/user-attachments/assets/6c0bf135-9453-4947-8ad9-8b42b16f26a7" /> | <img width="200" alt="My reports" src="https://github.com/user-attachments/assets/77934e8a-e6c1-48ed-bee7-86e13f3ab929" /> |
 
-| Voice search (iOS) | Plan your week (iOS) | Report a problem (iOS) | My reports (iOS) |
-| :---: | :---: | :---: | :---: |
-| <img width="200" alt="image" src="https://github.com/user-attachments/assets/20d8b480-aecd-4500-a860-cc856df7ff10" /> | *(pending)* | *(pending)* | *(pending)* |
+| Voice search (iOS) |
+| :---: |
+| <img width="200" alt="image" src="https://github.com/user-attachments/assets/20d8b480-aecd-4500-a860-cc856df7ff10" /> |
+
+For the iOS report views, the implemented offline flow is: sign in and load the parking data while online, turn on airplane mode, open Report a problem, choose a saved spot, add an optional photo and note, and send. My reports displays the locally saved report as "Waiting for signal". When airplane mode is turned off and the server accepts the report, its state becomes "Sent". This describes the expected behavior of the implementation rather than a recorded device test.
 
 ---
 
@@ -453,7 +452,10 @@ There is one SQLite database, `parkwise_local.db`, and all its versions are in `
 | Recent voice searches *(Sprint 4)* | SwiftData, model `RecentVoiceSearch` | Relational database (SQLite under SwiftData) | Nicolas Bobadilla | The last ten searches sorted by date. A repeated phrase only updates its date, and the oldest one is deleted when an eleventh one comes in. |
 | Recognition language *(Sprint 4)* | UserDefaults, key `voiceSearch.language` | Preferences | Nicolas Bobadilla | One small value read when Voice search opens. |
 | Photo of the destination building *(Sprint 4)* | Files in `Caches/BuildingImages` | Local files | Nicolas Bobadilla | The disk level of the image cache of the buildings, the same `LotImageCache` of the nearby lots. |
-| *(pending: Sprint 4 storage of Plan your week and Report a problem)* | | | Julián Bohórquez, Felipe Sales | |
+| Reports waiting to be sent *(Sprint 4)* | SwiftData, model `PendingReport`, managed by `PendingReportStore` | Relational database | Felipe Sales | Stores the client UUID, account, spot, problem type, state shown by the app, note, date, photo filename and delivery state. The report is saved before sending, so a connection failure or closing the app does not lose it. |
+| Photos of reports waiting to be sent *(Sprint 4)* | Private files under `Application Support/PendingReports` | Local files | Felipe Sales | The compressed JPEG is written atomically to disk, and SwiftData keeps its filename. It must survive until the report is accepted or removed. |
+| Report draft and last problem type *(Sprint 4)* | UserDefaults, managed by `ReportDraftStore` | Preferences | Felipe Sales | The selected spot, type and note are restored when the form opens again. The last successfully submitted problem type is used as the default for a new form. The photo is persisted as part of submission, not the draft. |
+| Saved report history *(Sprint 4)* | JSON files in `Caches/ReportHistory`, managed by `ReportHistoryCache` | Local files | Felipe Sales | The most recent downloaded history is stored with its timestamp and separated by account. My reports can merge it with local reports without signal. The disk copy is separate from the in-memory ArrayMap and can be purged by the system. |
 | Queue of "I parked" and "I left" made without signal | SwiftData, model `PendingAction` | Relational database (SQLite under SwiftData) | Julián Bohórquez | Same reasons as Android: order, delete by id and count. SwiftData is the Apple framework for this, so the app still has no external dependencies. |
 | Copy of the reservation history | SwiftData, model `StoredReservation` | Relational database | Julián Bohórquez | Read sorted by date and joined with the pending actions to mark "Waiting to send". |
 | Levels, spots, buildings, forecast, recommendation, nearby lots and availability of special spots | JSON files in `Caches/ParkwiseCache` (`ResponseCache`) | Local files | Nicolas Bobadilla | Each answer of the server is one document with its date. In Sprint 2 only levels and spots were saved; now every answer that a view needs without signal is saved. |
@@ -475,9 +477,9 @@ flowchart LR
     end
     subgraph IOS["iOS"]
         direction TB
-        I1[("SwiftData<br/>actions, history")]
-        I2[("Files<br/>server copies, images")]
-        I3[("UserDefaults<br/>drafts, choices, events")]
+        I1[("SwiftData<br/>actions, history, queued reports")]
+        I2[("Files<br/>server copies, images,<br/>report history, queued report photos")]
+        I3[("UserDefaults<br/>drafts, choices, events, last problem type")]
         I4[("Keychain<br/>JWT")]
     end
 ```
@@ -522,7 +524,10 @@ flowchart LR
 | `actor` *(Sprint 4)* | `PhraseInterpreter` reads the phrase (level, zone, spot, electric, accessible, VIP) outside the main actor and keeps the LRU of section 9 | Nicolas Bobadilla | The main actor only draws the words. The actor runs one interpretation at a time, so the LRU is never changed from two threads. |
 | Task cancellation with `Task.sleep` *(Sprint 4)* | While the driver speaks, each partial result cancels the waiting task, and the phrase is interpreted 300 ms after the last one | Nicolas Bobadilla | No work for each word, and the chips still appear as soon as there is a pause (section 5). |
 | `async let` *(Sprint 4)* | Voice search reads the recent searches and the destination building at the same time when it opens | Nicolas Bobadilla | They are independent, so the view waits for the slowest one instead of the sum. |
-| *(pending: Sprint 4 strategies of Plan your week and Report a problem)* | | Julián Bohórquez, Felipe Sales | |
+| `Task.detached` *(Sprint 4)* | `ReportPhotoCompressor` and `ReportFormViewModel` perform JPEG preparation, resizing and compression outside the main actor | Felipe Sales | Image processing is CPU-intensive. The UI can continue to show the compression state and handle interactions while the work runs asynchronously. |
+| `actor` and `@ModelActor` *(Sprint 4)* | `ReportOutbox` coordinates one sending at a time, and `PendingReportStore` isolates SwiftData operations. `ReportHistoryCache` and `ReportPhotoCache` protect their cache state | Felipe Sales | Network changes and report submissions can trigger synchronization at the same time. The outbox guards its drain task, and the actors protect shared state and storage operations. |
+| `async let` *(Sprint 4)* | `ReportSessionCoordinator` reads the local report queue and saved report history concurrently when My reports loads | Felipe Sales | These reads are independent. The history can be assembled without waiting for one local read before starting the other. |
+| Combine and task cancellation *(Sprint 4)* | `ReportSessionCoordinator` reacts to `NetworkMonitor` and restarts synchronization on reconnection. `ReportFormViewModel` cancels outdated photo compression work | Felipe Sales | The queue reacts to connectivity without polling. A photo removed or replaced by the driver cannot overwrite the newer selection when an older task completes. |
 | `async let` | Home asks for the recommendation and the forecast of the three levels at the same time | Nicolas Bobadilla | In Sprint 2 the forecast waited for the recommendation, because it only showed the recommended level. Now Home shows the three levels, so the two requests are independent and Home waits for the slowest one instead of the sum. |
 | `withTaskGroup` | Prefetch of the three levels when Home loads with signal. Find spot asks for the three levels at the same time | Nicolas Bobadilla, Felipe Sales | In Sprint 2 Find spot asked for the levels in a loop, one after the other, which tripled the wait with a weak signal. |
 | GCD, serial `DispatchQueue` | `ResponseCache` writes the files on its own background queue. `NWPathMonitor` reports the network on its own queue and the result is passed to the main actor | Nicolas Bobadilla, Felipe Sales | Writing to disk never blocks the main thread, and the writes of the same file never mix. |
@@ -593,7 +598,20 @@ Each photo is decoded at the size it is shown (`memCacheWidth`), so a large file
 
 **Photo of the destination** (Nicolas Bobadilla): a second `LotImageCache` only for buildings, in `Caches/BuildingImages`, with `countLimit = 10` and `totalCostLimit = 10 MB`. One photo per building, and the buildings do not change.
 
-*(pending: Sprint 4 caches of Plan your week and Report a problem)*
+**ArrayMap for My reports** (Felipe Sales, `ReportArrayMap.swift`, `ReportHistoryCache`)
+
+- Structure: a sorted array of key hashes and a parallel array of entries. Binary search locates the hash, and keys with the same hash are compared to handle collisions. The in-memory structure is separate from the SwiftData queue of unsent reports.
+- Value: the account-specific report history snapshot with its last fetch time. The history cache is isolated by an actor.
+- `maxEntries = 32` and `ttl = 60 s`: a fresh snapshot avoids another network request when the driver returns to My reports. Older snapshots can still be displayed as saved data without signal, but they are not treated as fresh server responses.
+- A report accepted by the server is merged into the saved history. My reports combines the server history with queued local reports using their client UUIDs, avoiding duplicate entries.
+- The cache is separated by account and cleared when the session ends. The persistent report queue is local storage, not a cache.
+
+**Two-level cache for report photos** (Felipe Sales, `ReportPhotoCache.swift`)
+
+- Memory and disk: the actor first checks cached photo data and then the files in `Caches/ReportPhotos` before requesting the JPEG from the authenticated report-photo endpoint.
+- Time limit: 14 days. Entry limit: 50 photos. The limits match the period in which report photos are likely to be reviewed and the maximum server history length.
+- When the connection is unavailable, already downloaded photos can be shown from the cache. The photos of reports waiting to be sent are stored separately in `Application Support/PendingReports`, because losing those files would lose information that has not reached the server.
+- Photos are kept separate by account and cleared at sign-out.
 
 **NSCache for the results of Find spot** (Felipe Sales)
 
@@ -641,9 +659,9 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 | Andrés Cáceres | Android | Plan your week view with the heat map. The three levels with `Future.wait` and the heat map in a background isolate. Week saved in a file, last level in SharedPreferences, SparseArray per day and photos of the levels with an image cache. Saved week without signal. BQ14 and its events. |
 | Fabio Higuera | Android | Report a problem and My reports views. Photo compressed in a background isolate. Queue of reports in SQLite with the photo in a file, draft in Hive and last type in SharedPreferences. ArrayMap of states and photos with an image cache. Reports sent by themselves when the signal returns. BQ15. |
 | Nicolas Bobadilla | iOS | Voice search view. Speech recognition as an `AsyncStream`, the phrase interpreted in an actor with an LRU, recent searches in SwiftData, language in UserDefaults and the photo of the destination with the image cache. Recognition on the phone or keyboard fallback without signal. BQ16 in the backend with its card, and the `voice_recognition`, `spot_search` and `spot_selected` events of iOS. |
-| Julián Bohórquez | iOS | *(pending)* |
-| Felipe Sales | iOS | *(pending)* |
-| Backend | Shared | `GET /predictions/week`. `POST /reports`, `GET /reports/mine` and the photo of each report. `imageUrl` in `/buildings` and `/levels`. One SQL query per new question, BQ13 to BQ17, and their cards in the dashboard. Tests for every new route and question. |
+| Julián Bohórquez | iOS | Plan your week view with the weekly occupancy heat map and suggested arrival times. BQ17 in the backend with its dashboard card showing demand against capacity by level, weekday and hour. |
+| Felipe Sales | iOS | Report a problem and My reports views, integrated with Parking map and Profile. Camera capture and JPEG compression outside the main actor, with an optimized thumbnail path and profiling instrumentation. Queue of reports in SwiftData and private photo files, report draft and last problem type in UserDefaults. Actor-based sequential synchronization, automatic sending on reconnection, account-specific report history, ArrayMap with TTL and a two-level report photo cache. BQ18 in the backend with the platform migration, API documentation, analytics and dashboard card, plus report and analytics tests. |
+| Backend | Shared | `GET /predictions/week`. `POST /reports`, `GET /reports/mine` and the photo of each report. `imageUrl` in `/buildings` and `/levels`. SQL-based analytics for BQ13 to BQ18 and their cards in the dashboard. Tests for every new route and question. |
 
 ## 10.4 Views per member
 
@@ -668,6 +686,7 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 **iOS**
 
 - **Cache and local storage are separated** (Nicolas Bobadilla). In the viva, the "Saved answers" of Sprint 3 (`ResponseCache`) were presented as a cache, but they are JSON files on disk that survive closing the app: that is local storage, and section 7.2 now lists it there. The cache in memory of this member is now the LRU of interpreted phrases of Voice search, written by hand with a size limit and explained in section 9.3.
+- **Report cache and persistent queue are separate** (Felipe Sales). The ArrayMap of My reports has a size limit and a 60-second TTL to avoid repeated requests. The history saved on disk is used when the server cannot be reached, and unsent reports and their photos are stored separately in SwiftData and private files. Reconnection triggers the outbox automatically, with the same client UUID on retries.
 
 
 ---
@@ -680,8 +699,6 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 | Andrés Cáceres | Motorola Edge 50 fusion | Android 16  |
 | Fabio Higuera | Poco X6 Pro | Android 15 |
 | Nicolas Bobadilla | Iphone 18 Pro Max | iOS 27.2 |
-| Julián Bohórquez | *(pending)* | *(pending)* |
-| Felipe Sales | *(pending)* | *(pending)* |
 
 The Android app is shared with the TAs through Firebase App Distribution with the invitation `isis3510-35-android-Sprint4`.
 
@@ -689,4 +706,4 @@ The Android app is shared with the TAs through Firebase App Distribution with th
 
 # 13. Ethics Video
 
-### *(pending: CLICK HERE TO GO TO THE ETHICS VIDEO FOR THE SPRINT #4)*
+### [CLICK HERE TO GO TO THE ETHICS VIDEO FOR THE SPRINT #4](https://uniandes-my.sharepoint.com/:v:/g/personal/l_sales_uniandes_edu_co/IQAHxJRiVYEDQrFZRZgM5oDJAcBw41lwDoFEzynozj21JfA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Z6mVa5)
