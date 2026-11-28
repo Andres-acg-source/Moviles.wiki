@@ -246,7 +246,7 @@ case SpeechHeard(:final words):
 | | |
 | :--- | :--- |
 | Problem | *(pending)* |
-| Before | <img width="1600" height="679" alt="WhatsApp Image 2026-11-27 at 13 36 20 (1)" src="https://github.com/user-attachments/assets/6e2bfa80-442d-4367-9be9-e7c7993bbbf1" /> |
+| Before | <img width="702" height="302" alt="WhatsApp Image 2026-11-27 at 13 36 20 (1)" src="https://github.com/user-attachments/assets/6e2bfa80-442d-4367-9be9-e7c7993bbbf1" /> |
 | Change | *(pending)* |
 | After | <img width="1600" height="684" alt="WhatsApp Image 2026-11-27 at 13 36 20" src="https://github.com/user-attachments/assets/0400124f-2926-4b86-937b-4de93074b12e" /> |
 | Result | *(pending)* |
