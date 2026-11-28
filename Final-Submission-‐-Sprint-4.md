@@ -158,7 +158,6 @@ flowchart TD
 
 The dashboard of Sprint 3 now has a Sprint 4 block with one card per new question, with its owner, type and a table under each chart. It reads the same database as the apps, and it refreshes every 30 seconds while the tab is visible.
 
-*(pending: screenshot of the Sprint 4 block of the dashboard)*
 
 | BQ | Owner | Type | What the card shows |
 | :--- | :--- | :--- | :--- |
@@ -268,7 +267,7 @@ case SpeechHeard(:final words):
 | Before | *(pending: Instruments screenshot)* "puesto eléctrico en el nivel P2 zona B", three times, on a real iPhone with the Time Profiler and Points of Interest: X, X and X `interpret` intervals, X thrown away. |
 | Change | The words are still drawn as they arrive, but the phrase is only interpreted after a pause of 300 ms: each partial result cancels the waiting `Task`, and the new one waits with `Task.sleep`. The final result is always interpreted, and the waiting task is cancelled when the driver stops, changes the language or leaves the view. The code is below. |
 | After | *(pending: Instruments screenshot)* The same phrase three times: X, X and X intervals, 0 thrown away. |
-| Result | *(pending)* From about X to X interpretations per phrase, and no work thrown away. The chips still appear as soon as there is a short pause, and the final result does not change. |
+| Result | From about X to X interpretations per phrase, and no work thrown away. The chips still appear as soon as there is a short pause, and the final result does not change. |
 
 ```swift
 case .heard(let phrase, isFinal: false):
@@ -647,8 +646,8 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 | :--- | :--- | :--- |
 | Rodrigo García | Samsung Galaxy S24 Ultra (SM-S928B) | Android 17 (API 37) |
 | Andrés Cáceres | Motorola Edge 50 fusion | Android 16  |
-| Fabio Higuera | *(pending)* | *(pending)* |
-| Nicolas Bobadilla | *Iphone 18 Pro Max* | *iOS 27.2* |
+| Fabio Higuera | Poco X6 Pro | Android 15 |
+| Nicolas Bobadilla | Iphone 18 Pro Max | iOS 27.2 |
 | Julián Bohórquez | *(pending)* | *(pending)* |
 | Felipe Sales | *(pending)* | *(pending)* |
 
