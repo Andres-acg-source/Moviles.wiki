@@ -9,7 +9,7 @@
 | Sprint 4 milestone team and wiki | [Final Submission ‐ Sprint 4 in Moviles](https://github.com/Andres-acg-source/Moviles/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
 | Sprint 4 milestone backend | [Final Submission ‐ Sprint 4 in Moviles-Backend](https://github.com/Andres-acg-source/Moviles-Backend/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
 | Sprint 4 milestone FrontEnd Flutter | [Final Submission ‐ Sprint 4 in Moviles-Dart](https://github.com/Rodri45/Moviles-Dart/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
-| Sprint 4 milestone FrontEnd Swift | *(pending: link of the iOS milestone)* |
+| Sprint 4 milestone FrontEnd Swift | [Final Submission ‐ Sprint 4 in Parkwise](https://github.com/nbobadillah/Parkwise/issues?q=is%3Aissue%20milestone%3A%22Final%20Submission%20%E2%80%90%20Sprint%204%22) |
 | Kanban board |[Kanban](https://github.com/users/Rodri45/projects/3) |
 
 # 1. Value Proposition
@@ -183,7 +183,7 @@ Both apps send the same events with the same properties, so each question reads 
 | BQ13 | `spot_search` (`searchId`, `mode` voice or text, `resultCount`, `fromCache`, `offline`) every time Find a spot shows the result of a search, and `spot_selected` with the `searchId` and `mode` of the search it came from | Per platform and mode: searches, share of voice, and share of searches with at least one `spot_selected` with the same `searchId`. A voice search that ended in the keyboard is counted apart |
 | BQ14 | Occupancy snapshots of the last four weeks, `week_viewed` (`level`, `arrivalHour`) and `week_slot_used` (`day`, `hour`, `level`, `predicted`) | `GET /predictions/week` averages the occupancy of the same weekday and hour in the four previous weeks, from 6:00 to 19:00. The card finds the arrival hour drivers set most often in Plan your week and shows, for each level, the hour from Monday to Friday with the lowest predicted occupancy within one hour of it, plus the share of views that ended in "Use this time" |
 | BQ15 | Each report saves the spot, the level, the problem type and the state the app was showing for that spot | Per level and hour, last 28 days: reports, reports that contradict the state shown (for example, a spot shown as free and reported as occupied), and the share |
-| BQ16 | `voice_recognition` (`latencyMs`, `outcome` ok, no_match, error, no_permission or offline, `level`, `deviceModel`, `osVersion`) | Median and 90th percentile of the time per device and OS version, and share of failures by cause and by level |
+| BQ16 | `voice_recognition` once per voice attempt, at the final result or the failure (`latencyMs` from the moment it starts listening, `outcome` ok, no_match, error, no_permission or offline, `platform`, `deviceModel`, `osVersion`, and `level` of the open reservation on iOS) | Last 28 days. Median and 90th percentile of `latencyMs` of the attempts that ended `ok`, overall, per platform and per device and OS version (the 10 with most attempts). Every other outcome is a failure: share of failures by cause, platform, device and level (`none` without an open reservation) |
 | BQ17 | Reservations and check-ins per level, searches made with the campus full (BQ4) and the capacity of each level | Per level, weekday and hour, last 28 days: demand against capacity. Slots where demand is higher than capacity are marked |
 | BQ18 | Each report saves the type, whether it has a photo and whether it has a note | Per type and platform: reports, share with a photo and share with a note |
 
@@ -263,15 +263,26 @@ case SpeechHeard(:final words):
 
 ## 5.3 iOS
 
-#### Nicolas Bobadilla · *(pending: view)*
+#### Nicolas Bobadilla · Voice search
 
 | | |
 | :--- | :--- |
-| Problem | *(pending)* |
-| Before | *(pending)* |
-| Change | *(pending)* |
-| After | *(pending)* |
-| Result | *(pending)* |
+| Problem | While the driver speaks, `SFSpeechRecognizer` sends a new partial result several times per second. Each one was interpreted in the actor `PhraseInterpreter`, and many of those results were thrown away because a newer one had already arrived. We added an `OSSignposter` interval around each interpretation and a log that counts, for each phrase, how many were interpreted and how many were thrown away. |
+| Before | *(pending: Instruments screenshot)* "puesto eléctrico en el nivel P2 zona B", three times, on a real iPhone with the Time Profiler and Points of Interest: X, X and X `interpret` intervals, X thrown away. |
+| Change | The words are still drawn as they arrive, but the phrase is only interpreted after a pause of 300 ms: each partial result cancels the waiting `Task`, and the new one waits with `Task.sleep`. The final result is always interpreted, and the waiting task is cancelled when the driver stops, changes the language or leaves the view. The code is below. |
+| After | *(pending: Instruments screenshot)* The same phrase three times: X, X and X intervals, 0 thrown away. |
+| Result | *(pending)* From about X to X interpretations per phrase, and no work thrown away. The chips still appear as soon as there is a short pause, and the final result does not change. |
+
+```swift
+case .heard(let phrase, isFinal: false):
+    words = phrase
+    preview?.cancel()
+    preview = Task { [weak self] in
+        try? await Task.sleep(for: .milliseconds(300))
+        guard !Task.isCancelled else { return }
+        await self?.interpretPreview(phrase)
+    }
+```
 
 #### Julián Bohórquez · *(pending: view)*
 
@@ -348,7 +359,7 @@ There is no generic message for the whole app. Each view has its own behavior an
 
 | View | Owner | Scenarios | What the app does | Strategy | Why |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Voice search *(Sprint 4)* | Nicolas Bobadilla | *(pending)* | *(pending)* | *(pending)* | *(pending)* |
+| Voice search *(Sprint 4)* | Nicolas Bobadilla | EC1, EC7, EC5 | The recent searches come from SwiftData and can be repeated without speaking. Without signal the app asks iOS to recognize the voice on the phone when the iPhone supports it, and the banner says so; if it does not, the view says why, and Type instead opens the keyboard with the words already heard. The photo of the destination comes from the image cache. The search runs on the saved copy of the spots with its time, and the events wait in the telemetry queue. When the signal returns the banner goes away and the destination loads by itself. | Saved copy first. Local computation | Same as Android: the driver is in the car and probably underground. The search must still give an answer, and the driver must know why voice did not work. |
 | Plan your week *(Sprint 4)* | Julián Bohórquez | *(pending)* | *(pending)* | *(pending)* | *(pending)* |
 | Report a problem and My reports *(Sprint 4)* | Felipe Sales | *(pending)* | *(pending)* | *(pending)* | *(pending)* |
 | Login | Nicolas Bobadilla | EC1, EC4, EC5 | The sign in button is disabled and a message explains that signing in needs the server. The typed email stays. "Not now" still works and opens the app as a guest with the saved data. | Online only, with a reason | Signing in needs the server, but looking at the parking does not need an account. |
@@ -410,7 +421,10 @@ There is one SQLite database, `parkwise_local.db`, and all its versions are in `
 
 | What | Where | Type | Owner | Why |
 | :--- | :--- | :--- | :--- | :--- |
-| *(pending: Sprint 4 storage of Voice search, Plan your week and Report a problem)* | | | Nicolas Bobadilla, Julián Bohórquez, Felipe Sales | |
+| Recent voice searches *(Sprint 4)* | SwiftData, model `RecentVoiceSearch` | Relational database (SQLite under SwiftData) | Nicolas Bobadilla | The last ten searches sorted by date. A repeated phrase only updates its date, and the oldest one is deleted when an eleventh one comes in. |
+| Recognition language *(Sprint 4)* | UserDefaults, key `voiceSearch.language` | Preferences | Nicolas Bobadilla | One small value read when Voice search opens. |
+| Photo of the destination building *(Sprint 4)* | Files in `Caches/BuildingImages` | Local files | Nicolas Bobadilla | The disk level of the image cache of the buildings, the same `LotImageCache` of the nearby lots. |
+| *(pending: Sprint 4 storage of Plan your week and Report a problem)* | | | Julián Bohórquez, Felipe Sales | |
 | Queue of "I parked" and "I left" made without signal | SwiftData, model `PendingAction` | Relational database (SQLite under SwiftData) | Julián Bohórquez | Same reasons as Android: order, delete by id and count. SwiftData is the Apple framework for this, so the app still has no external dependencies. |
 | Copy of the reservation history | SwiftData, model `StoredReservation` | Relational database | Julián Bohórquez | Read sorted by date and joined with the pending actions to mark "Waiting to send". |
 | Levels, spots, buildings, forecast, recommendation, nearby lots and availability of special spots | JSON files in `Caches/ParkwiseCache` (`ResponseCache`) | Local files | Nicolas Bobadilla | Each answer of the server is one document with its date. In Sprint 2 only levels and spots were saved; now every answer that a view needs without signal is saved. |
@@ -475,7 +489,11 @@ flowchart LR
 
 | Strategy | Where | Owner | Why |
 | :--- | :--- | :--- | :--- |
-| *(pending: Sprint 4 strategies of Voice search, Plan your week and Report a problem)* | | Nicolas Bobadilla, Julián Bohórquez, Felipe Sales | |
+| `AsyncStream` *(Sprint 4)* | Voice search. The callbacks of `SFSpeechRecognizer` become an `AsyncStream<SpeechUpdate>` in `SpeechRecognizer`, and the view model reads it with `for await` inside a `Task` that is cancelled when the view closes | Nicolas Bobadilla | Same idea as the Stream of Android: the words appear while the driver speaks and the view reacts to each result. Cancelling the task stops the recognizer and frees the microphone. |
+| `actor` *(Sprint 4)* | `PhraseInterpreter` reads the phrase (level, zone, spot, electric, accessible, VIP) outside the main actor and keeps the LRU of section 9 | Nicolas Bobadilla | The main actor only draws the words. The actor runs one interpretation at a time, so the LRU is never changed from two threads. |
+| Task cancellation with `Task.sleep` *(Sprint 4)* | While the driver speaks, each partial result cancels the waiting task, and the phrase is interpreted 300 ms after the last one | Nicolas Bobadilla | No work for each word, and the chips still appear as soon as there is a pause (section 5). |
+| `async let` *(Sprint 4)* | Voice search reads the recent searches and the destination building at the same time when it opens | Nicolas Bobadilla | They are independent, so the view waits for the slowest one instead of the sum. |
+| *(pending: Sprint 4 strategies of Plan your week and Report a problem)* | | Julián Bohórquez, Felipe Sales | |
 | `async let` | Home asks for the recommendation and the forecast of the three levels at the same time | Nicolas Bobadilla | In Sprint 2 the forecast waited for the recommendation, because it only showed the recommended level. Now Home shows the three levels, so the two requests are independent and Home waits for the slowest one instead of the sum. |
 | `withTaskGroup` | Prefetch of the three levels when Home loads with signal. Find spot asks for the three levels at the same time | Nicolas Bobadilla, Felipe Sales | In Sprint 2 Find spot asked for the levels in a loop, one after the other, which tripled the wait with a weak signal. |
 | GCD, serial `DispatchQueue` | `ResponseCache` writes the files on its own background queue. `NWPathMonitor` reports the network on its own queue and the result is passed to the main actor | Nicolas Bobadilla, Felipe Sales | Writing to disk never blocks the main thread, and the writes of the same file never mix. |
@@ -536,7 +554,17 @@ Each photo is decoded at the size it is shown (`memCacheWidth`), so a large file
 
 ## 9.3 iOS
 
-*(pending: Sprint 4 caches of Voice search, Plan your week and Report a problem)*
+**LRU of interpreted phrases** (Nicolas Bobadilla, `PhraseLRU`)
+
+- Structure: a dictionary from each key to a node of a doubly linked list ordered by use. Reading moves the node to the front, and when the cache is full the last node, the least recently used one, is removed. Reading and writing take constant time. It is written by hand and lives inside the actor `PhraseInterpreter`, so only one thread touches it.
+- Key: the language plus the phrase in lower case without accents. Value: the interpreted query (level, zone, spot and filters).
+- `maxEntries = 32`: the ten recent searches and the partial phrases of the last attempts fit.
+- No time limit: the same phrase always means the same thing, so an entry only leaves when it is the least recently used.
+- Repeating a recent search, or saying the same thing again, does not interpret the phrase again.
+
+**Photo of the destination** (Nicolas Bobadilla): a second `LotImageCache` only for buildings, in `Caches/BuildingImages`, with `countLimit = 10` and `totalCostLimit = 10 MB`. One photo per building, and the buildings do not change.
+
+*(pending: Sprint 4 caches of Plan your week and Report a problem)*
 
 **NSCache for the results of Find spot** (Felipe Sales)
 
@@ -553,6 +581,7 @@ Each photo is decoded at the size it is shown (`memCacheWidth`), so a large file
 **Saved answers and prefetch** (Nicolas Bobadilla)
 
 - `ResponseCache` now saves every answer that a view needs without signal, each one with its date, and the three levels are downloaded when Home loads with signal.
+- This is local storage (section 7.2); the cache in memory of this member is the LRU above.
 
 ---
 
@@ -582,10 +611,10 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 | Rodrigo García | Android | Voice search view. Speech recognition as a stream, the phrase interpreted and the spots ranked in a background isolate. Recent searches in SQLite, recognition language in SharedPreferences, LRU shared with Find a spot and the photo of the destination with an image cache. Keyboard fallback without signal. BQ13 and the `voice_recognition` events for BQ16. Every view reloads by itself when the signal returns. |
 | Andrés Cáceres | Android | Plan your week view with the heat map. The three levels with `Future.wait` and the heat map in a background isolate. Week saved in a file, last level in SharedPreferences, SparseArray per day and photos of the levels with an image cache. Saved week without signal. BQ14 and its events. |
 | Fabio Higuera | Android | Report a problem and My reports views. Photo compressed in a background isolate. Queue of reports in SQLite with the photo in a file, draft in Hive and last type in SharedPreferences. ArrayMap of states and photos with an image cache. Reports sent by themselves when the signal returns. BQ15. |
-| Nicolas Bobadilla | iOS | *(pending)* |
+| Nicolas Bobadilla | iOS | Voice search view. Speech recognition as an `AsyncStream`, the phrase interpreted in an actor with an LRU, recent searches in SwiftData, language in UserDefaults and the photo of the destination with the image cache. Recognition on the phone or keyboard fallback without signal. BQ16 in the backend with its card, and the `voice_recognition`, `spot_search` and `spot_selected` events of iOS. |
 | Julián Bohórquez | iOS | *(pending)* |
 | Felipe Sales | iOS | *(pending)* |
-| Backend | Shared | `GET /predictions/week`. `POST /reports`, `GET /reports/mine` and the photo of each report. `imageUrl` in `/buildings` and `/levels`. One SQL query per new question, BQ13 to BQ15, and their cards in the dashboard. Tests for every new route and question. |
+| Backend | Shared | `GET /predictions/week`. `POST /reports`, `GET /reports/mine` and the photo of each report. `imageUrl` in `/buildings` and `/levels`. One SQL query per new question, BQ13 to BQ17, and their cards in the dashboard. Tests for every new route and question. |
 
 ## 10.4 Views per member
 
@@ -609,7 +638,9 @@ Login and register with JWT, live map refreshed every 5 seconds, Find a spot wit
 
 **iOS**
 
-*(pending)*
+- **Cache and local storage are separated** (Nicolas Bobadilla). In the viva, the "Saved answers" of Sprint 3 (`ResponseCache`) were presented as a cache, but they are JSON files on disk that survive closing the app: that is local storage, and section 7.2 now lists it there. The cache in memory of this member is now the LRU of interpreted phrases of Voice search, written by hand with a size limit and explained in section 9.3.
+
+*(pending: changes of Julián and Felipe)*
 
 ---
 
